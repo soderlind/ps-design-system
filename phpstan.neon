@@ -1,0 +1,28 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    level: 8
+    paths:
+        - includes
+    excludePaths:
+        - vendor
+        - tests
+        - node_modules
+    
+    # WordPress stubs
+    scanDirectories:
+        - vendor/php-stubs/wordpress-stubs
+    
+    # Ignore missing WordPress functions/classes (handled by stubs)
+    ignoreErrors:
+        # Action Scheduler functions
+        - '#Function as_schedule_single_action not found#'
+        - '#Function as_unschedule_action not found#'
+        - '#Function as_has_scheduled_action not found#'
+        - '#Function as_get_scheduled_actions not found#'
+        - '#Function as_enqueue_async_action not found#'
+    
+    # Report unmatched ignored errors
+    reportUnmatchedIgnoredErrors: false

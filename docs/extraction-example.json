@@ -1,0 +1,991 @@
+{
+	"meta": {
+		"schemaVersion": "1.0",
+		"generatedAt": "2026-02-04T12:00:00Z",
+		"theme": {
+			"name": "Example Block Theme",
+			"version": "1.2.3",
+			"author": "Example Studio",
+			"stylesheet": "example-block-theme",
+			"template": "example-block-theme",
+			"isChildTheme": false,
+			"paths": {
+				"themeRoot": "wp-content/themes/example-block-theme"
+			}
+		},
+		"site": {
+			"wpVersion": "6.5.0",
+			"phpVersion": "8.2",
+			"locale": "en_US"
+		},
+		"mode": "local-only",
+		"notes": "Demo extraction for pipeline testing."
+	},
+	"sources": {
+		"themeJson": {
+			"present": true,
+			"path": "wp-content/themes/example-block-theme/theme.json",
+			"hash": "sha256:aaaabbbbcccc1111222233334444555566667777888899990000abcdabcdabcd"
+		},
+		"cssFiles": [
+			{
+				"path": "wp-content/themes/example-block-theme/style.css",
+				"hash": "sha256:1111bbbb2222cccc3333dddd4444eeee5555ffff6666aaaa7777888899990000",
+				"bytes": 48312,
+				"role": "style-css"
+			},
+			{
+				"path": "wp-content/themes/example-block-theme/assets/css/main.css",
+				"hash": "sha256:abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd",
+				"bytes": 210344,
+				"role": "global"
+			}
+		],
+		"templateFiles": [
+			{
+				"path": "wp-content/themes/example-block-theme/templates/index.html",
+				"hash": "sha256:aaa111bbb222ccc333ddd444eee555fff6660009998887776665554443332221",
+				"type": "block-template"
+			},
+			{
+				"path": "wp-content/themes/example-block-theme/parts/header.html",
+				"hash": "sha256:bbb111ccc222ddd333eee444fff555000666999888777666555444333222111a",
+				"type": "block-part"
+			}
+		],
+		"phpFiles": [
+			{
+				"path": "wp-content/themes/example-block-theme/functions.php",
+				"hash": "sha256:9999aaaa8888bbbb7777cccc6666dddd5555eeee4444ffff3333000011112222"
+			}
+		],
+		"runtimeSampling": {
+			"enabled": true,
+			"sampledUrl": "https://example.local/",
+			"viewportPresets": [
+				"mobile",
+				"tablet",
+				"desktop"
+			],
+			"hash": "sha256:runtime-sample-demo-hash"
+		}
+	},
+	"tokens": {
+		"raw": {
+			"colors": [
+				{
+					"value": "#ffffff",
+					"count": 312,
+					"files": [
+						"style.css",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						"body",
+						".site",
+						".wp-site-blocks"
+					]
+				},
+				{
+					"value": "#0f172a",
+					"count": 188,
+					"files": [
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						"body",
+						"p",
+						".wp-block-paragraph"
+					]
+				},
+				{
+					"value": "#2563eb",
+					"count": 97,
+					"files": [
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						"a",
+						".wp-block-button__link",
+						".is-style-outline .wp-block-button__link"
+					]
+				},
+				{
+					"value": "#f1f5f9",
+					"count": 81,
+					"files": [
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".card",
+						".wp-block-group.is-style-card",
+						".has-surface-background-color"
+					]
+				},
+				{
+					"value": "rgba(15,23,42,0.12)",
+					"count": 55,
+					"files": [
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".card",
+						"hr",
+						"input",
+						".wp-block-separator"
+					]
+				}
+			],
+			"fontFamilies": [
+				{
+					"value": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+					"count": 64,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						"body",
+						".editor-styles-wrapper"
+					]
+				}
+			],
+			"fontSizes": [
+				{
+					"value": "0.875rem",
+					"count": 21,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".is-small-text",
+						"small"
+					]
+				},
+				{
+					"value": "1rem",
+					"count": 90,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						"body",
+						"p"
+					]
+				},
+				{
+					"value": "1.125rem",
+					"count": 24,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".lead",
+						".wp-block-paragraph.is-style-lead"
+					]
+				},
+				{
+					"value": "1.5rem",
+					"count": 16,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						"h3",
+						".wp-block-heading"
+					]
+				},
+				{
+					"value": "2.25rem",
+					"count": 12,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						"h1"
+					]
+				}
+			],
+			"fontWeights": [
+				{
+					"value": "400",
+					"count": 44,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						"body",
+						"p"
+					]
+				},
+				{
+					"value": "600",
+					"count": 20,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						"h1",
+						"h2",
+						".wp-block-heading"
+					]
+				}
+			],
+			"lineHeights": [
+				{
+					"value": "1.6",
+					"count": 28,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						"body",
+						"p"
+					]
+				},
+				{
+					"value": "1.2",
+					"count": 14,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						"h1",
+						"h2",
+						"h3"
+					]
+				}
+			],
+			"spacing": [
+				{
+					"value": "0.25rem",
+					"count": 18,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".gap-1"
+					]
+				},
+				{
+					"value": "0.5rem",
+					"count": 40,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".gap-2",
+						".stack-xs"
+					]
+				},
+				{
+					"value": "0.75rem",
+					"count": 26,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".stack-sm"
+					]
+				},
+				{
+					"value": "1rem",
+					"count": 76,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".container",
+						".wp-block-group"
+					]
+				},
+				{
+					"value": "1.5rem",
+					"count": 44,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".section",
+						".stack-md"
+					]
+				},
+				{
+					"value": "2rem",
+					"count": 29,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".section-lg"
+					]
+				},
+				{
+					"value": "3rem",
+					"count": 14,
+					"files": [
+						"theme.json",
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".hero",
+						".stack-xl"
+					]
+				}
+			],
+			"radii": [
+				{
+					"value": "6px",
+					"count": 31,
+					"files": [
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						"button",
+						"input",
+						".wp-block-button__link"
+					]
+				},
+				{
+					"value": "12px",
+					"count": 17,
+					"files": [
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".card",
+						".wp-block-group.is-style-card"
+					]
+				}
+			],
+			"shadows": [
+				{
+					"value": "0 1px 2px rgba(0,0,0,0.06)",
+					"count": 11,
+					"files": [
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".card.is-elevated"
+					]
+				},
+				{
+					"value": "0 8px 24px rgba(0,0,0,0.10)",
+					"count": 7,
+					"files": [
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".modal",
+						".dropdown"
+					]
+				}
+			],
+			"borders": [
+				{
+					"value": "1px solid rgba(15,23,42,0.12)",
+					"count": 22,
+					"files": [
+						"assets/css/main.css"
+					],
+					"sampleSelectors": [
+						".card",
+						"input",
+						".wp-block-separator"
+					]
+				}
+			],
+			"breakpoints": [
+				{
+					"query": "(min-width: 480px)",
+					"count": 6,
+					"files": [
+						"assets/css/main.css"
+					]
+				},
+				{
+					"query": "(min-width: 768px)",
+					"count": 12,
+					"files": [
+						"assets/css/main.css"
+					]
+				},
+				{
+					"query": "(min-width: 1024px)",
+					"count": 14,
+					"files": [
+						"assets/css/main.css"
+					]
+				},
+				{
+					"query": "(min-width: 1280px)",
+					"count": 5,
+					"files": [
+						"assets/css/main.css"
+					]
+				}
+			]
+		},
+		"normalized": {
+			"color": {
+				"background": {
+					"value": "#ffffff",
+					"confidence": 0.95,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "body background-color"
+						}
+					]
+				},
+				"surface": {
+					"value": "#f1f5f9",
+					"confidence": 0.8,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": ".card background-color"
+						}
+					]
+				},
+				"text": {
+					"value": "#0f172a",
+					"confidence": 0.9,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "body color"
+						}
+					]
+				},
+				"muted": {
+					"value": "rgba(15,23,42,0.70)",
+					"confidence": 0.45,
+					"sources": [
+						{
+							"type": "runtime",
+							"path": "runtime-sampling",
+							"locator": "computed: .is-muted"
+						}
+					]
+				},
+				"primary": {
+					"value": "#2563eb",
+					"confidence": 0.9,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "a color / button background"
+						}
+					]
+				},
+				"primaryHover": {
+					"value": "#1d4ed8",
+					"confidence": 0.6,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": ".wp-block-button__link:hover"
+						}
+					]
+				},
+				"border": {
+					"value": "rgba(15,23,42,0.12)",
+					"confidence": 0.85,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "borders"
+						}
+					]
+				},
+				"focusRing": {
+					"value": "rgba(37,99,235,0.35)",
+					"confidence": 0.7,
+					"sources": [
+						{
+							"type": "runtime",
+							"path": "runtime-sampling",
+							"locator": "computed: :focus-visible ring"
+						}
+					]
+				}
+			},
+			"typography": {
+				"fontFamily": {
+					"sans": {
+						"value": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+						"confidence": 0.95,
+						"sources": [
+							{
+								"type": "theme.json",
+								"path": "theme.json",
+								"locator": "settings.typography.fontFamilies"
+							}
+						]
+					}
+				},
+				"fontSize": {
+					"1": {
+						"value": "0.875rem",
+						"confidence": 0.9,
+						"sources": [
+							{
+								"type": "theme.json",
+								"path": "theme.json",
+								"locator": "settings.typography.fontSizes"
+							}
+						]
+					},
+					"2": {
+						"value": "1rem",
+						"confidence": 0.95,
+						"sources": [
+							{
+								"type": "css",
+								"path": "assets/css/main.css",
+								"locator": "body font-size"
+							}
+						]
+					},
+					"3": {
+						"value": "1.125rem",
+						"confidence": 0.75,
+						"sources": [
+							{
+								"type": "css",
+								"path": "assets/css/main.css",
+								"locator": ".lead font-size"
+							}
+						]
+					},
+					"4": {
+						"value": "1.5rem",
+						"confidence": 0.7,
+						"sources": [
+							{
+								"type": "css",
+								"path": "assets/css/main.css",
+								"locator": "h3 font-size"
+							}
+						]
+					},
+					"5": {
+						"value": "1.875rem",
+						"confidence": 0.45,
+						"sources": [
+							{
+								"type": "runtime",
+								"path": "runtime-sampling",
+								"locator": "computed: h2"
+							}
+						]
+					},
+					"6": {
+						"value": "2.25rem",
+						"confidence": 0.7,
+						"sources": [
+							{
+								"type": "css",
+								"path": "assets/css/main.css",
+								"locator": "h1 font-size"
+							}
+						]
+					}
+				},
+				"fontWeight": {
+					"regular": {
+						"value": "400",
+						"confidence": 0.95,
+						"sources": [
+							{
+								"type": "css",
+								"path": "assets/css/main.css",
+								"locator": "body font-weight"
+							}
+						]
+					},
+					"semibold": {
+						"value": "600",
+						"confidence": 0.8,
+						"sources": [
+							{
+								"type": "css",
+								"path": "assets/css/main.css",
+								"locator": "headings font-weight"
+							}
+						]
+					}
+				},
+				"lineHeight": {
+					"body": {
+						"value": "1.6",
+						"confidence": 0.9,
+						"sources": [
+							{
+								"type": "css",
+								"path": "assets/css/main.css",
+								"locator": "body line-height"
+							}
+						]
+					},
+					"heading": {
+						"value": "1.2",
+						"confidence": 0.75,
+						"sources": [
+							{
+								"type": "css",
+								"path": "assets/css/main.css",
+								"locator": "h1-h3 line-height"
+							}
+						]
+					}
+				}
+			},
+			"space": {
+				"1": {
+					"value": "0.25rem",
+					"confidence": 0.8,
+					"sources": [
+						{
+							"type": "theme.json",
+							"path": "theme.json",
+							"locator": "settings.spacing.spacingSizes"
+						}
+					]
+				},
+				"2": {
+					"value": "0.5rem",
+					"confidence": 0.9,
+					"sources": [
+						{
+							"type": "theme.json",
+							"path": "theme.json",
+							"locator": "settings.spacing.spacingSizes"
+						}
+					]
+				},
+				"3": {
+					"value": "0.75rem",
+					"confidence": 0.65,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "utility spacing"
+						}
+					]
+				},
+				"4": {
+					"value": "1rem",
+					"confidence": 0.95,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "container padding"
+						}
+					]
+				},
+				"5": {
+					"value": "1.5rem",
+					"confidence": 0.8,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "section spacing"
+						}
+					]
+				},
+				"6": {
+					"value": "2rem",
+					"confidence": 0.7,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "section-lg"
+						}
+					]
+				},
+				"7": {
+					"value": "3rem",
+					"confidence": 0.6,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "hero spacing"
+						}
+					]
+				}
+			},
+			"radius": {
+				"sm": {
+					"value": "6px",
+					"confidence": 0.9,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "buttons/inputs"
+						}
+					]
+				},
+				"md": {
+					"value": "12px",
+					"confidence": 0.75,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "cards"
+						}
+					]
+				}
+			},
+			"shadow": {
+				"1": {
+					"value": "0 1px 2px rgba(0,0,0,0.06)",
+					"confidence": 0.6,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": ".card.is-elevated"
+						}
+					]
+				},
+				"2": {
+					"value": "0 8px 24px rgba(0,0,0,0.10)",
+					"confidence": 0.45,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": ".modal/.dropdown"
+						}
+					]
+				}
+			},
+			"border": {
+				"default": {
+					"value": "1px solid rgba(15,23,42,0.12)",
+					"confidence": 0.85,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "borders"
+						}
+					]
+				}
+			},
+			"breakpoint": {
+				"sm": {
+					"value": "480px",
+					"confidence": 0.8,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "@media (min-width:480px)"
+						}
+					]
+				},
+				"md": {
+					"value": "768px",
+					"confidence": 0.9,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "@media (min-width:768px)"
+						}
+					]
+				},
+				"lg": {
+					"value": "1024px",
+					"confidence": 0.9,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "@media (min-width:1024px)"
+						}
+					]
+				},
+				"xl": {
+					"value": "1280px",
+					"confidence": 0.7,
+					"sources": [
+						{
+							"type": "css",
+							"path": "assets/css/main.css",
+							"locator": "@media (min-width:1280px)"
+						}
+					]
+				}
+			}
+		}
+	},
+	"inventory": {
+		"selectors": {
+			".wp-block-button__link": {
+				"count": 21,
+				"files": [
+					"assets/css/main.css"
+				],
+				"likelyRole": "button"
+			},
+			".wp-block-navigation a": {
+				"count": 9,
+				"files": [
+					"assets/css/main.css"
+				],
+				"likelyRole": "nav"
+			},
+			"input[type=\"text\"]": {
+				"count": 12,
+				"files": [
+					"assets/css/main.css"
+				],
+				"likelyRole": "input"
+			},
+			".wp-block-group.is-style-card": {
+				"count": 7,
+				"files": [
+					"assets/css/main.css"
+				],
+				"likelyRole": "card"
+			},
+			"h1, h2, h3": {
+				"count": 5,
+				"files": [
+					"assets/css/main.css"
+				],
+				"likelyRole": "heading"
+			}
+		},
+		"blocks": {
+			"used": [
+				"core/group",
+				"core/paragraph",
+				"core/heading",
+				"core/navigation",
+				"core/site-title",
+				"core/site-logo",
+				"core/button",
+				"core/columns",
+				"core/column"
+			],
+			"styles": [
+				{
+					"blockName": "core/group",
+					"styleName": "card"
+				},
+				{
+					"blockName": "core/paragraph",
+					"styleName": "lead"
+				}
+			]
+		},
+		"componentsGuess": [
+			{
+				"name": "Button",
+				"confidence": 0.92,
+				"evidenceSelectors": [
+					".wp-block-button__link"
+				]
+			},
+			{
+				"name": "Input",
+				"confidence": 0.78,
+				"evidenceSelectors": [
+					"input[type=\"text\"]"
+				]
+			},
+			{
+				"name": "Card",
+				"confidence": 0.7,
+				"evidenceSelectors": [
+					".wp-block-group.is-style-card"
+				]
+			},
+			{
+				"name": "Navbar",
+				"confidence": 0.6,
+				"evidenceSelectors": [
+					".wp-block-navigation a"
+				]
+			}
+		]
+	},
+	"evidence": {
+		"tokenEvidence": [
+			{
+				"subject": "color.primary",
+				"kind": "token",
+				"source": {
+					"type": "css",
+					"path": "assets/css/main.css",
+					"locator": ".wp-block-button__link background-color"
+				},
+				"detail": "Primary blue used on links and primary buttons."
+			},
+			{
+				"subject": "typography.fontFamily.sans",
+				"kind": "token",
+				"source": {
+					"type": "theme.json",
+					"path": "theme.json",
+					"locator": "settings.typography.fontFamilies"
+				},
+				"detail": "Inter declared as primary sans family."
+			}
+		],
+		"componentEvidence": [
+			{
+				"subject": "Button",
+				"kind": "component",
+				"source": {
+					"type": "css",
+					"path": "assets/css/main.css",
+					"locator": ".wp-block-button__link"
+				},
+				"detail": "Defines padding, background, border radius, hover/focus behavior."
+			}
+		]
+	},
+	"aiHints": {
+		"strictNoInvent": true,
+		"preferredNaming": "mixed",
+		"targetPlatforms": [
+			"web",
+			"native",
+			"email"
+		]
+	}
+}

@@ -1,0 +1,424 @@
+/**
+ * PS Design System Admin Styles
+ *
+ * @package Soderlind\DesignSystem
+ */
+
+/* ==========================================================================
+   Variables
+   ========================================================================== */
+
+:root {
+	--ps-ds-primary: #2271b1;
+	--ps-ds-primary-hover: #135e96;
+	--ps-ds-success: #00a32a;
+	--ps-ds-warning: #dba617;
+	--ps-ds-error: #d63638;
+	--ps-ds-gray-100: #f6f7f7;
+	--ps-ds-gray-200: #dcdcde;
+	--ps-ds-gray-600: #50575e;
+	--ps-ds-border-radius: 4px;
+}
+
+/* ==========================================================================
+   General Layout
+   ========================================================================== */
+
+.ps-ds-admin {
+	max-width: 900px;
+}
+
+.ps-ds-admin h1 {
+	margin-bottom: 20px;
+}
+
+.ps-ds-admin h2.title {
+	margin-top: 2em;
+	padding-top: 1em;
+	border-top: 1px solid var(--ps-ds-gray-200);
+}
+
+.ps-ds-admin h2.title:first-of-type {
+	margin-top: 0;
+	padding-top: 0;
+	border-top: none;
+}
+
+/* ==========================================================================
+   Generate Page
+   ========================================================================== */
+
+.ps-ds-generate-form {
+	background: #fff;
+	border: 1px solid var(--ps-ds-gray-200);
+	border-radius: var(--ps-ds-border-radius);
+	padding: 20px;
+	margin-bottom: 20px;
+}
+
+.ps-ds-generate-form .form-table th {
+	width: 150px;
+	padding-left: 0;
+}
+
+.ps-ds-generate-form .form-table td {
+	padding-left: 0;
+}
+
+.ps-ds-generate-form .submit {
+	margin-top: 20px;
+	padding-top: 20px;
+	border-top: 1px solid var(--ps-ds-gray-200);
+}
+
+.ps-ds-warning {
+	color: var(--ps-ds-error);
+}
+
+/* Progress Bar */
+.ps-ds-progress {
+	background: #fff;
+	border: 1px solid var(--ps-ds-gray-200);
+	border-radius: var(--ps-ds-border-radius);
+	padding: 30px;
+	text-align: center;
+}
+
+.ps-ds-progress h2 {
+	margin: 0 0 20px;
+}
+
+.ps-ds-progress-bar {
+	width: 100%;
+	height: 24px;
+	background: var(--ps-ds-gray-100);
+	border-radius: 12px;
+	overflow: hidden;
+	margin-bottom: 15px;
+}
+
+.ps-ds-progress-fill {
+	height: 100%;
+	background: linear-gradient(90deg, var(--ps-ds-primary) 0%, #4f94d4 100%);
+	border-radius: 12px;
+	transition: width 0.3s ease;
+}
+
+.ps-ds-status {
+	color: var(--ps-ds-gray-600);
+}
+
+.ps-ds-status-text {
+	font-weight: 500;
+}
+
+.ps-ds-status-detail {
+	display: block;
+	font-size: 13px;
+	margin-top: 5px;
+	opacity: 0.8;
+}
+
+/* Animated progress */
+.ps-ds-progress.ps-ds-extracting .ps-ds-progress-fill {
+	animation: ps-ds-pulse 2s ease-in-out infinite;
+}
+
+@keyframes ps-ds-pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.7; }
+}
+
+/* Results */
+.ps-ds-results {
+	background: #fff;
+	border: 1px solid var(--ps-ds-success);
+	border-radius: var(--ps-ds-border-radius);
+	padding: 30px;
+}
+
+.ps-ds-results h2 {
+	color: var(--ps-ds-success);
+	margin: 0 0 20px;
+}
+
+.ps-ds-results h2::before {
+	content: "✓ ";
+}
+
+.ps-ds-downloads {
+	background: var(--ps-ds-gray-100);
+	border-radius: var(--ps-ds-border-radius);
+	padding: 20px;
+	margin-bottom: 20px;
+}
+
+.ps-ds-downloads h3 {
+	margin: 0 0 15px;
+}
+
+.ps-ds-download-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.ps-ds-download-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 16px;
+	background: #fff;
+	border: 1px solid var(--ps-ds-gray-200);
+	border-radius: var(--ps-ds-border-radius);
+	text-decoration: none;
+	color: var(--ps-ds-gray-600);
+	font-weight: 500;
+	transition: all 0.15s ease;
+}
+
+.ps-ds-download-btn:hover {
+	border-color: var(--ps-ds-primary);
+	color: var(--ps-ds-primary);
+	text-decoration: none;
+}
+
+.ps-ds-download-btn .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+/* Error State */
+.ps-ds-error {
+	padding: 15px 20px;
+}
+
+.ps-ds-error p {
+	margin: 0 0 10px;
+}
+
+.ps-ds-error p:last-child {
+	margin-bottom: 0;
+}
+
+/* ==========================================================================
+   History Page
+   ========================================================================== */
+
+.ps-ds-admin .wp-list-table .column-id {
+	width: 50px;
+}
+
+.ps-ds-admin .wp-list-table .column-theme {
+	width: 20%;
+}
+
+.ps-ds-admin .wp-list-table .column-scope,
+.ps-ds-admin .wp-list-table .column-provider {
+	width: 15%;
+}
+
+.ps-ds-admin .wp-list-table .column-status {
+	width: 12%;
+}
+
+.ps-ds-admin .wp-list-table .column-date {
+	width: 15%;
+}
+
+.ps-ds-admin .wp-list-table .column-actions {
+	width: auto;
+}
+
+/* Status Badges */
+.ps-ds-status-badge {
+	display: inline-block;
+	padding: 3px 8px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.3px;
+}
+
+.ps-ds-status-badge.status-pending {
+	background: var(--ps-ds-gray-200);
+	color: var(--ps-ds-gray-600);
+}
+
+.ps-ds-status-badge.status-extracting,
+.ps-ds-status-badge.status-normalizing,
+.ps-ds-status-badge.status-synthesizing {
+	background: #e5f5fa;
+	color: #0073aa;
+}
+
+.ps-ds-status-badge.status-complete {
+	background: #d4edda;
+	color: #155724;
+}
+
+.ps-ds-status-badge.status-failed {
+	background: #f8d7da;
+	color: #721c24;
+}
+
+.ps-ds-error-hint {
+	cursor: help;
+	color: var(--ps-ds-error);
+	margin-left: 4px;
+}
+
+/* Action Buttons */
+.ps-ds-action-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	margin-bottom: 5px;
+}
+
+.ps-ds-history-footer {
+	margin-top: 20px;
+}
+
+/* ==========================================================================
+   Settings Page
+   ========================================================================== */
+
+.ps-ds-settings .form-table th {
+	width: 180px;
+}
+
+.ps-ds-provider-header {
+	font-size: 14px;
+	font-weight: 600;
+	margin: 0;
+	padding: 10px 0;
+	color: var(--ps-ds-gray-600);
+}
+
+.ps-ds-api-key {
+	font-family: monospace;
+}
+
+.ps-ds-toggle-visibility {
+	vertical-align: middle;
+	margin-left: 5px;
+	padding: 4px 8px;
+}
+
+.ps-ds-toggle-visibility .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	vertical-align: middle;
+}
+
+.ps-ds-configured-badge {
+	display: inline-block;
+	margin-left: 10px;
+	padding: 2px 8px;
+	background: #d4edda;
+	color: #155724;
+	border-radius: 3px;
+	font-size: 12px;
+}
+
+/* Save Status */
+.ps-ds-settings .submit {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.ps-ds-settings .submit .spinner {
+	float: none;
+	margin: 0;
+}
+
+.ps-ds-save-status {
+	font-weight: 500;
+}
+
+.ps-ds-save-status.success {
+	color: var(--ps-ds-success);
+}
+
+.ps-ds-save-status.error {
+	color: var(--ps-ds-error);
+}
+
+/* ==========================================================================
+   Provider Settings
+   ========================================================================== */
+
+.ps-ds-provider-settings {
+	background: var(--ps-ds-gray-100);
+	border: 1px solid var(--ps-ds-gray-200);
+	border-radius: var(--ps-ds-border-radius);
+	padding: 0 20px 20px;
+	margin: 20px 0;
+}
+
+.ps-ds-provider-settings h3 {
+	margin: 0 -20px 15px;
+	padding: 15px 20px;
+	background: #fff;
+	border-bottom: 1px solid var(--ps-ds-gray-200);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.ps-ds-provider-settings .form-table {
+	margin-top: 0;
+}
+
+.ps-ds-provider-settings .form-table th {
+	padding-top: 15px;
+	padding-bottom: 15px;
+}
+
+.ps-ds-provider-settings .form-table td {
+	padding-top: 10px;
+	padding-bottom: 10px;
+}
+
+.ps-ds-input-group {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.ps-ds-input-group .regular-text {
+	flex: 0 1 auto;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media screen and (max-width: 782px) {
+	.ps-ds-admin .form-table th {
+		width: auto;
+	}
+
+	.ps-ds-download-buttons {
+		flex-direction: column;
+	}
+
+	.ps-ds-admin .wp-list-table .column-scope,
+	.ps-ds-admin .wp-list-table .column-provider {
+		display: none;
+	}
+
+	.ps-ds-provider-settings {
+		padding: 0 15px 15px;
+	}
+
+	.ps-ds-provider-settings h3 {
+		margin: 0 -15px 15px;
+		padding: 12px 15px;
+	}
+}

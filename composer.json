@@ -1,0 +1,60 @@
+{
+	"name": "soderlind/ps-design-system",
+	"description": "WordPress plugin for extracting design systems from themes",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"wordpress",
+		"design-system",
+		"design-tokens",
+		"theme",
+		"css",
+		"ai",
+		"llm",
+		"extraction"
+	],
+	"authors": [
+		{
+			"name": "Per Soderlind",
+			"email": "per@soderlind.no"
+		}
+	],
+	"require": {
+		"php": ">=8.3",
+		"sabberworm/php-css-parser": "^9.1",
+		"woocommerce/action-scheduler": "^3.7"
+	},
+	"require-dev": {
+		"pestphp/pest": "^4.3",
+		"brain/monkey": "^2.6",
+		"mockery/mockery": "^1.6",
+		"phpstan/phpstan": "^2.1",
+		"szepeviktor/phpstan-wordpress": "^2.0"
+	},
+	"autoload": {
+		"psr-4": {
+			"Soderlind\\DesignSystem\\": "includes/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"Soderlind\\DesignSystem\\Tests\\": "tests/php/"
+		}
+	},
+	"config": {
+		"allow-plugins": {
+			"composer/installers": true,
+			"pestphp/pest-plugin": true
+		},
+		"optimize-autoloader": true
+	},
+	"scripts": {
+		"post-install-cmd": [
+			"@php -r \"if (!is_dir('vendor/woocommerce/action-scheduler')) { echo 'Action Scheduler not found'; exit(1); }\""
+		],
+		"test": "pest",
+		"test:coverage": "pest --coverage",
+		"phpstan": "phpstan analyse",
+		"phpstan:baseline": "phpstan analyse --generate-baseline"
+	}
+}

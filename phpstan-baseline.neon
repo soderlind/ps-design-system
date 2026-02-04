@@ -1,0 +1,529 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property object\:\:\$completed_chunks\.$#'
+			identifier: property.notFound
+			count: 2
+			path: includes/Admin.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$error_message\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/Admin.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$file_path\.$#'
+			identifier: property.notFound
+			count: 3
+			path: includes/Admin.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$file_type\.$#'
+			identifier: property.notFound
+			count: 3
+			path: includes/Admin.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 2
+			path: includes/Admin.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$total_chunks\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/Admin.php
+
+		-
+			message: '#^Constant PS_DS_PLUGIN_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: includes/Admin.php
+
+		-
+			message: '#^Constant PS_DS_PLUGIN_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/Admin.php
+
+		-
+			message: '#^Constant PS_DS_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/Admin.php
+
+		-
+			message: '#^Parameter \#1 \$string of function strlen expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/Admin.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$scope\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/Extractor.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$theme_slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/Extractor.php
+
+		-
+			message: '#^Argument of an invalid type list\<string\>\|false supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: includes/Extractor.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/Extractor.php
+
+		-
+			message: '#^Cannot cast Sabberworm\\CSS\\Property\\Selector to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: includes/Extractor.php
+
+		-
+			message: '#^Cannot cast Sabberworm\\CSS\\Value\\RuleValueList\|string\|null to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: includes/Extractor.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Extractor\:\:merge_raw_tokens\(\) has parameter \$existing with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Extractor.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Extractor\:\:merge_raw_tokens\(\) has parameter \$new with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Extractor.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Extractor\:\:merge_raw_tokens\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Extractor.php
+
+		-
+			message: '#^Parameter \#1 \$document of method Soderlind\\DesignSystem\\Extractor\:\:extract_from_document\(\) expects Sabberworm\\CSS\\CSSList\\Document, Sabberworm\\CSS\\CSSList\\AtRuleBlockList given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/Extractor.php
+
+		-
+			message: '#^Parameter \#1 \$string of function trim expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/Extractor.php
+
+		-
+			message: '#^Parameter \#2 \$subject of function preg_match expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/Extractor.php
+
+		-
+			message: '#^Property Soderlind\\DesignSystem\\Extractor\:\:\$job_id is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: includes/Extractor.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between ''0'' and non\-falsy\-string will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: includes/Extractor.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$scope\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/Job_Manager.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$theme_slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/Job_Manager.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$total_chunks\.$#'
+			identifier: property.notFound
+			count: 2
+			path: includes/Job_Manager.php
+
+		-
+			message: '#^Constant Soderlind\\DesignSystem\\Job_Manager\:\:FILES_PER_CHUNK is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: includes/Job_Manager.php
+
+		-
+			message: '#^Function as_enqueue_async_action not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: includes/Job_Manager.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$include_styleguide\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/LLM_Client.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$provider\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/LLM_Client.php
+
+		-
+			message: '#^Constant PS_DS_PLUGIN_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/LLM_Client.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\LLM_Client\:\:parse_llm_response\(\) should return array\{success\: bool, design_system\?\: string, tokens\?\: string, styleguide\?\: string, error\?\: string\} but returns array\{success\: false, design_system\: string, tokens\: string\|false, styleguide\: string, error\: ''Could not parse…''\|''LLM response did…''\}\|array\{success\: true, design_system\: non\-falsy\-string, tokens\: non\-falsy\-string, styleguide\: string\}\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/LLM_Client.php
+
+		-
+			message: '#^Parameter \#1 \$string of function trim expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/LLM_Client.php
+
+		-
+			message: '#^Parameter \#3 \$subject of function preg_replace expects array\<float\|int\|string\>\|string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/LLM_Client.php
+
+		-
+			message: '#^Property Soderlind\\DesignSystem\\LLM_Client\:\:\$job_id is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: includes/LLM_Client.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:__construct\(\) has parameter \$raw_tokens with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:build_evidence\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:build_font_scale\(\) has parameter \$sizes with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:build_font_scale\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:build_sources_array\(\) has parameter \$token with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 2
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:calculate_confidence\(\) has parameter \$token with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 2
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:color_to_rgb\(\) should return array\{r\: int, g\: int, b\: int\}\|null but returns array\{r\: float\|int, g\: float\|int, b\: float\|int\}\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:detect_components\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:detect_font_type\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:extract_selectors\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:find_color_for_role\(\) has parameter \$colors with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:find_color_for_role\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:find_muted_color\(\) has parameter \$colors with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:find_muted_color\(\) has parameter \$normalized with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:find_muted_color\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:normalize_borders\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:normalize_breakpoints\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:normalize_colors\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:normalize_font_weights\(\) has parameter \$weights with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:normalize_font_weights\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:normalize_line_heights\(\) has parameter \$line_heights with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:normalize_line_heights\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:normalize_radii\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:normalize_shadows\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:normalize_shadows\(\) should return array\<string, array\> but returns array\<int, array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:normalize_spacing\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:normalize_spacing\(\) should return array\<string, array\> but returns array\<int\|string, array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Normalizer\:\:normalize_typography\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Parameter \#1 \$token of method Soderlind\\DesignSystem\\Normalizer\:\:build_sources_array\(\) expects array\{value\: string, count\: int, files\: array, sampleSelectors\: array\}, array given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Parameter \#1 \$token of method Soderlind\\DesignSystem\\Normalizer\:\:build_sources_array\(\) expects array\{value\: string, count\: int, files\: array, sampleSelectors\: array\}, non\-empty\-array given\.$#'
+			identifier: argument.type
+			count: 3
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Parameter \#1 \$token of method Soderlind\\DesignSystem\\Normalizer\:\:calculate_confidence\(\) expects array\{value\: string, count\: int, files\: array, sampleSelectors\: array\}, array given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Parameter \#1 \$token of method Soderlind\\DesignSystem\\Normalizer\:\:calculate_confidence\(\) expects array\{value\: string, count\: int, files\: array, sampleSelectors\: array\}, non\-empty\-array given\.$#'
+			identifier: argument.type
+			count: 3
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Property Soderlind\\DesignSystem\\Normalizer\:\:\$job_id is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Property Soderlind\\DesignSystem\\Normalizer\:\:\$raw_tokens type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Normalizer.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Providers\\Anthropic\:\:complete\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Providers/Anthropic.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Providers\\Anthropic\:\:make_request\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Providers/Anthropic.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Providers\\Anthropic\:\:parse_response\(\) has parameter \$response with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Providers/Anthropic.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Providers\\Anthropic\:\:parse_response\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Providers/Anthropic.php
+
+		-
+			message: '#^Parameter \#2 \$args of function wp_remote_post expects array\{method\?\: string, timeout\?\: float, redirection\?\: int, httpversion\?\: string, user\-agent\?\: string, reject_unsafe_urls\?\: bool, blocking\?\: bool, headers\?\: array\|string, \.\.\.\}, array\{timeout\: 120, headers\: array\{x\-api\-key\: string, anthropic\-version\: ''2023\-06\-01'', Content\-Type\: ''application/json''\}, body\: non\-empty\-string\|false\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/Providers/Anthropic.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Providers\\Azure_OpenAI\:\:complete\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Providers/Azure_OpenAI.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Providers\\Azure_OpenAI\:\:make_request\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Providers/Azure_OpenAI.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Providers\\Azure_OpenAI\:\:parse_response\(\) has parameter \$response with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Providers/Azure_OpenAI.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Providers\\Azure_OpenAI\:\:parse_response\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Providers/Azure_OpenAI.php
+
+		-
+			message: '#^Parameter \#2 \$api_key of method Soderlind\\DesignSystem\\Providers\\Azure_OpenAI\:\:make_request\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/Providers/Azure_OpenAI.php
+
+		-
+			message: '#^Parameter \#2 \$args of function wp_remote_post expects array\{method\?\: string, timeout\?\: float, redirection\?\: int, httpversion\?\: string, user\-agent\?\: string, reject_unsafe_urls\?\: bool, blocking\?\: bool, headers\?\: array\|string, \.\.\.\}, array\{timeout\: 120, headers\: array\{api\-key\: string, Content\-Type\: ''application/json''\}, body\: non\-empty\-string\|false\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/Providers/Azure_OpenAI.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Providers\\OpenAI\:\:complete\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Providers/OpenAI.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Providers\\OpenAI\:\:make_request\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Providers/OpenAI.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Providers\\OpenAI\:\:parse_response\(\) has parameter \$response with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Providers/OpenAI.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Providers\\OpenAI\:\:parse_response\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Providers/OpenAI.php
+
+		-
+			message: '#^Parameter \#2 \$args of function wp_remote_post expects array\{method\?\: string, timeout\?\: float, redirection\?\: int, httpversion\?\: string, user\-agent\?\: string, reject_unsafe_urls\?\: bool, blocking\?\: bool, headers\?\: array\|string, \.\.\.\}, array\{timeout\: 120, headers\: array\{Authorization\: non\-falsy\-string, Content\-Type\: ''application/json''\}, body\: non\-empty\-string\|false\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/Providers/OpenAI.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Providers\\Provider_Interface\:\:complete\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Providers/Provider_Interface.php
+
+		-
+			message: '#^Method Soderlind\\DesignSystem\\Providers\\Provider_Interface\:\:complete\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/Providers/Provider_Interface.php

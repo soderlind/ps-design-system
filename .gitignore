@@ -1,0 +1,42 @@
+# Dependencies
+/node_modules/
+/vendor/
+
+# Build artifacts
+/build/
+/dist/
+
+# IDE and editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test coverage
+/coverage/
+.phpunit.result.cache
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Composer
+composer.phar
+
+# PHPStan cache
+/tmp/
+/.phpstan/
+
+# Package lock files (optional - uncomment to ignore)
+# package-lock.json
+# composer.lock

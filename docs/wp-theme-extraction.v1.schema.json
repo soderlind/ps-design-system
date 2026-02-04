@@ -1,0 +1,716 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://example.com/schemas/wp-theme-extraction.v1.schema.json",
+	"title": "WP Theme Extraction Bundle (v1)",
+	"type": "object",
+	"required": [
+		"meta",
+		"sources",
+		"tokens",
+		"inventory",
+		"evidence"
+	],
+	"properties": {
+		"meta": {
+			"type": "object",
+			"required": [
+				"schemaVersion",
+				"generatedAt",
+				"theme",
+				"site"
+			],
+			"properties": {
+				"schemaVersion": {
+					"type": "string",
+					"const": "1.0"
+				},
+				"generatedAt": {
+					"type": "string",
+					"format": "date-time"
+				},
+				"theme": {
+					"type": "object",
+					"required": [
+						"name",
+						"stylesheet",
+						"template",
+						"isChildTheme"
+					],
+					"properties": {
+						"name": {
+							"type": "string"
+						},
+						"version": {
+							"type": "string"
+						},
+						"author": {
+							"type": "string"
+						},
+						"stylesheet": {
+							"type": "string"
+						},
+						"template": {
+							"type": "string"
+						},
+						"isChildTheme": {
+							"type": "boolean"
+						},
+						"paths": {
+							"type": "object",
+							"properties": {
+								"themeRoot": {
+									"type": "string"
+								},
+								"childThemeRoot": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": false
+						}
+					},
+					"additionalProperties": false
+				},
+				"site": {
+					"type": "object",
+					"properties": {
+						"wpVersion": {
+							"type": "string"
+						},
+						"phpVersion": {
+							"type": "string"
+						},
+						"locale": {
+							"type": "string"
+						}
+					},
+					"additionalProperties": false
+				},
+				"mode": {
+					"type": "string",
+					"enum": [
+						"local-only",
+						"upload-to-saas"
+					]
+				},
+				"notes": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false
+		},
+		"sources": {
+			"type": "object",
+			"required": [
+				"themeJson",
+				"cssFiles",
+				"templateFiles",
+				"phpFiles"
+			],
+			"properties": {
+				"themeJson": {
+					"type": "object",
+					"properties": {
+						"present": {
+							"type": "boolean"
+						},
+						"path": {
+							"type": "string"
+						},
+						"hash": {
+							"type": "string"
+						}
+					},
+					"additionalProperties": false
+				},
+				"cssFiles": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"path",
+							"hash"
+						],
+						"properties": {
+							"path": {
+								"type": "string"
+							},
+							"hash": {
+								"type": "string"
+							},
+							"bytes": {
+								"type": "integer"
+							},
+							"role": {
+								"type": "string",
+								"enum": [
+									"style-css",
+									"global",
+									"component",
+									"vendor",
+									"unknown"
+								]
+							}
+						},
+						"additionalProperties": false
+					}
+				},
+				"templateFiles": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"path",
+							"hash",
+							"type"
+						],
+						"properties": {
+							"path": {
+								"type": "string"
+							},
+							"hash": {
+								"type": "string"
+							},
+							"type": {
+								"type": "string",
+								"enum": [
+									"block-template",
+									"block-part",
+									"php-template",
+									"other"
+								]
+							}
+						},
+						"additionalProperties": false
+					}
+				},
+				"phpFiles": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"path",
+							"hash"
+						],
+						"properties": {
+							"path": {
+								"type": "string"
+							},
+							"hash": {
+								"type": "string"
+							}
+						},
+						"additionalProperties": false
+					}
+				},
+				"runtimeSampling": {
+					"type": "object",
+					"properties": {
+						"enabled": {
+							"type": "boolean"
+						},
+						"sampledUrl": {
+							"type": "string"
+						},
+						"viewportPresets": {
+							"type": "array",
+							"items": {
+								"type": "string",
+								"enum": [
+									"mobile",
+									"tablet",
+									"desktop"
+								]
+							}
+						},
+						"hash": {
+							"type": "string"
+						}
+					},
+					"additionalProperties": false
+				}
+			},
+			"additionalProperties": false
+		},
+		"tokens": {
+			"type": "object",
+			"required": [
+				"raw",
+				"normalized"
+			],
+			"properties": {
+				"raw": {
+					"type": "object",
+					"description": "Directly extracted values (no naming inference).",
+					"properties": {
+						"colors": {
+							"type": "array",
+							"items": {
+								"$ref": "#/$defs/rawValue"
+							}
+						},
+						"fontFamilies": {
+							"type": "array",
+							"items": {
+								"$ref": "#/$defs/rawValue"
+							}
+						},
+						"fontSizes": {
+							"type": "array",
+							"items": {
+								"$ref": "#/$defs/rawValue"
+							}
+						},
+						"fontWeights": {
+							"type": "array",
+							"items": {
+								"$ref": "#/$defs/rawValue"
+							}
+						},
+						"lineHeights": {
+							"type": "array",
+							"items": {
+								"$ref": "#/$defs/rawValue"
+							}
+						},
+						"spacing": {
+							"type": "array",
+							"items": {
+								"$ref": "#/$defs/rawValue"
+							}
+						},
+						"radii": {
+							"type": "array",
+							"items": {
+								"$ref": "#/$defs/rawValue"
+							}
+						},
+						"shadows": {
+							"type": "array",
+							"items": {
+								"$ref": "#/$defs/rawValue"
+							}
+						},
+						"borders": {
+							"type": "array",
+							"items": {
+								"$ref": "#/$defs/rawValue"
+							}
+						},
+						"breakpoints": {
+							"type": "array",
+							"items": {
+								"$ref": "#/$defs/rawBreakpoint"
+							}
+						}
+					},
+					"additionalProperties": false
+				},
+				"normalized": {
+					"type": "object",
+					"description": "Heuristic normalization output (still deterministic).",
+					"properties": {
+						"color": {
+							"type": "object",
+							"additionalProperties": {
+								"$ref": "#/$defs/namedToken"
+							}
+						},
+						"typography": {
+							"type": "object",
+							"properties": {
+								"fontFamily": {
+									"type": "object",
+									"additionalProperties": {
+										"$ref": "#/$defs/namedToken"
+									}
+								},
+								"fontSize": {
+									"type": "object",
+									"additionalProperties": {
+										"$ref": "#/$defs/namedToken"
+									}
+								},
+								"fontWeight": {
+									"type": "object",
+									"additionalProperties": {
+										"$ref": "#/$defs/namedToken"
+									}
+								},
+								"lineHeight": {
+									"type": "object",
+									"additionalProperties": {
+										"$ref": "#/$defs/namedToken"
+									}
+								}
+							},
+							"additionalProperties": false
+						},
+						"space": {
+							"type": "object",
+							"additionalProperties": {
+								"$ref": "#/$defs/namedToken"
+							}
+						},
+						"radius": {
+							"type": "object",
+							"additionalProperties": {
+								"$ref": "#/$defs/namedToken"
+							}
+						},
+						"shadow": {
+							"type": "object",
+							"additionalProperties": {
+								"$ref": "#/$defs/namedToken"
+							}
+						},
+						"border": {
+							"type": "object",
+							"additionalProperties": {
+								"$ref": "#/$defs/namedToken"
+							}
+						},
+						"breakpoint": {
+							"type": "object",
+							"additionalProperties": {
+								"$ref": "#/$defs/namedToken"
+							}
+						}
+					},
+					"additionalProperties": false
+				}
+			},
+			"additionalProperties": false
+		},
+		"inventory": {
+			"type": "object",
+			"required": [
+				"selectors",
+				"blocks",
+				"componentsGuess"
+			],
+			"properties": {
+				"selectors": {
+					"type": "object",
+					"description": "CSS selectors + inferred role + frequency.",
+					"additionalProperties": {
+						"type": "object",
+						"required": [
+							"count",
+							"files"
+						],
+						"properties": {
+							"count": {
+								"type": "integer"
+							},
+							"files": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								}
+							},
+							"likelyRole": {
+								"type": "string",
+								"enum": [
+									"button",
+									"input",
+									"nav",
+									"card",
+									"heading",
+									"link",
+									"layout",
+									"utility",
+									"unknown"
+								]
+							}
+						},
+						"additionalProperties": false
+					}
+				},
+				"blocks": {
+					"type": "object",
+					"description": "Block usage found in templates/content patterns.",
+					"properties": {
+						"used": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"styles": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"required": [
+									"blockName",
+									"styleName"
+								],
+								"properties": {
+									"blockName": {
+										"type": "string"
+									},
+									"styleName": {
+										"type": "string"
+									}
+								},
+								"additionalProperties": false
+							}
+						}
+					},
+					"additionalProperties": false
+				},
+				"componentsGuess": {
+					"type": "array",
+					"description": "Deterministic heuristics: possible components from CSS patterns.",
+					"items": {
+						"type": "object",
+						"required": [
+							"name",
+							"confidence",
+							"evidenceSelectors"
+						],
+						"properties": {
+							"name": {
+								"type": "string",
+								"enum": [
+									"Button",
+									"Input",
+									"Select",
+									"Textarea",
+									"Checkbox",
+									"Radio",
+									"Card",
+									"Alert",
+									"Badge",
+									"Navbar",
+									"Pagination",
+									"Footer",
+									"Modal",
+									"Tabs",
+									"Accordion",
+									"Table",
+									"Unknown"
+								]
+							},
+							"confidence": {
+								"type": "number",
+								"minimum": 0,
+								"maximum": 1
+							},
+							"evidenceSelectors": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								}
+							}
+						},
+						"additionalProperties": false
+					}
+				}
+			},
+			"additionalProperties": false
+		},
+		"evidence": {
+			"type": "object",
+			"required": [
+				"tokenEvidence",
+				"componentEvidence"
+			],
+			"properties": {
+				"tokenEvidence": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/evidenceItem"
+					}
+				},
+				"componentEvidence": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/evidenceItem"
+					}
+				}
+			},
+			"additionalProperties": false
+		},
+		"aiHints": {
+			"type": "object",
+			"description": "Optional: guardrails & instructions passed to AI.",
+			"properties": {
+				"strictNoInvent": {
+					"type": "boolean",
+					"default": true
+				},
+				"preferredNaming": {
+					"type": "string",
+					"enum": [
+						"semantic",
+						"scale-first",
+						"mixed"
+					],
+					"default": "mixed"
+				},
+				"targetPlatforms": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				}
+			},
+			"additionalProperties": false
+		}
+	},
+	"$defs": {
+		"rawValue": {
+			"type": "object",
+			"required": [
+				"value",
+				"count",
+				"files"
+			],
+			"properties": {
+				"value": {
+					"type": "string"
+				},
+				"count": {
+					"type": "integer"
+				},
+				"files": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"sampleSelectors": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				}
+			},
+			"additionalProperties": false
+		},
+		"rawBreakpoint": {
+			"type": "object",
+			"required": [
+				"query",
+				"count",
+				"files"
+			],
+			"properties": {
+				"query": {
+					"type": "string"
+				},
+				"count": {
+					"type": "integer"
+				},
+				"files": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				}
+			},
+			"additionalProperties": false
+		},
+		"namedToken": {
+			"type": "object",
+			"required": [
+				"value",
+				"confidence",
+				"sources"
+			],
+			"properties": {
+				"value": {
+					"type": "string"
+				},
+				"confidence": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1
+				},
+				"sources": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"type",
+							"path"
+						],
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"theme.json",
+									"css",
+									"runtime",
+									"php",
+									"template"
+								]
+							},
+							"path": {
+								"type": "string"
+							},
+							"locator": {
+								"type": "string"
+							}
+						},
+						"additionalProperties": false
+					}
+				}
+			},
+			"additionalProperties": false
+		},
+		"evidenceItem": {
+			"type": "object",
+			"required": [
+				"subject",
+				"kind",
+				"source",
+				"detail"
+			],
+			"properties": {
+				"subject": {
+					"type": "string"
+				},
+				"kind": {
+					"type": "string",
+					"enum": [
+						"token",
+						"component",
+						"pattern"
+					]
+				},
+				"source": {
+					"type": "object",
+					"required": [
+						"type",
+						"path"
+					],
+					"properties": {
+						"type": {
+							"type": "string",
+							"enum": [
+								"theme.json",
+								"css",
+								"runtime",
+								"php",
+								"template"
+							]
+						},
+						"path": {
+							"type": "string"
+						},
+						"locator": {
+							"type": "string"
+						}
+					},
+					"additionalProperties": false
+				},
+				"detail": {
+					"type": "string"
+				}
+			},
+			"additionalProperties": false
+		}
+	},
+	"additionalProperties": false
+}
