@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Design System Styleguide</title>
+	<style>
+		:root {
+			--sg-bg: #fff;
+			--sg-panel: #f6f7f9;
+			--sg-border: rgba(0, 0, 0, 0.12);
+			--sg-text: #111;
+			--sg-muted: rgba(0, 0, 0, 0.65);
+		}
+
+		html,
+		body {
+			height: 100%;
+		}
+
+		body {
+			margin: 0;
+			font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+			background: var(--sg-bg);
+			color: var(--sg-text);
+		}
+
+		.wrap {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 24px;
+		}
+
+		.topbar {
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 12px;
+			margin-bottom: 20px;
+		}
+
+		.title {
+			font-size: 20px;
+			font-weight: 700;
+			margin: 0;
+		}
+
+		.meta {
+			font-size: 12px;
+			color: var(--sg-muted);
+		}
+
+		.grid {
+			display: grid;
+			gap: 18px;
+		}
+
+		@media (min-width: 900px) {
+			.grid {
+				grid-template-columns: 1fr 1fr;
+			}
+		}
+
+		.section {
+			border: 1px solid var(--sg-border);
+			border-radius: 12px;
+			overflow: clip;
+			background: #fff;
+		}
+
+		.section>header {
+			padding: 14px 16px;
+			background: var(--sg-panel);
+			border-bottom: 1px solid var(--sg-border);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+		}
+
+		.section h2 {
+			margin: 0;
+			font-size: 14px;
+		}
+
+		.section .body {
+			padding: 16px;
+		}
+
+		.row {
+			display: flex;
+			gap: 12px;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+
+		.stack {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+		}
+
+		.label {
+			font-size: 12px;
+			color: var(--sg-muted);
+		}
+
+		.code {
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			font-size: 12px;
+			padding: 8px 10px;
+			border: 1px solid var(--sg-border);
+			border-radius: 10px;
+			background: #fff;
+			overflow-x: auto;
+			white-space: pre;
+		}
+
+		.swatches {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+			gap: 12px;
+		}
+
+		.swatch {
+			border: 1px solid var(--sg-border);
+			border-radius: 12px;
+			overflow: clip;
+			background: #fff;
+		}
+
+		.swatch .chip {
+			height: 72px;
+		}
+
+		.swatch .info {
+			padding: 10px 12px;
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+		}
+
+		.swatch .name {
+			font-weight: 600;
+			font-size: 13px;
+		}
+
+		.swatch .value {
+			font-size: 12px;
+			color: var(--sg-muted);
+		}
+
+		.demo-surface {
+			padding: 14px;
+			border: 1px dashed var(--sg-border);
+			border-radius: 12px;
+		}
+
+		.ds-page {
+			background: var(--ds-color-background);
+			color: var(--ds-color-text);
+			font-family: var(--ds-font-family-sans);
+		}
+
+		.ds-h1 {
+			font-size: var(--ds-font-size-5);
+			line-height: var(--ds-line-height-heading);
+			font-weight: var(--ds-font-weight-bold);
+			margin: 0;
+		}
+
+		.ds-h2 {
+			font-size: var(--ds-font-size-4);
+			line-height: var(--ds-line-height-heading);
+			font-weight: var(--ds-font-weight-semibold);
+			margin: 0;
+		}
+
+		.ds-h3 {
+			font-size: var(--ds-font-size-3);
+			line-height: var(--ds-line-height-heading);
+			font-weight: var(--ds-font-weight-semibold);
+			margin: 0;
+		}
+
+		.ds-body {
+			font-size: var(--ds-font-size-2);
+			line-height: var(--ds-line-height-body);
+			margin: 0;
+		}
+
+		.ds-muted {
+			color: #888;
+		}
+
+		.ds-btn {
+			appearance: none;
+			border: 1px solid transparent;
+			border-radius: var(--ds-radius-sm);
+			padding: var(--ds-space-3) var(--ds-space-5);
+			font: inherit;
+			line-height: 1.2;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: var(--ds-space-2);
+			transition: transform 120ms ease;
+		}
+
+		.ds-btn:active {
+			transform: translateY(1px);
+		}
+
+		.ds-btn-primary {
+			background: var(--ds-color-primary);
+			color: var(--ds-color-background);
+		}
+
+		.ds-btn-primary:hover {
+			background: var(--ds-color-primary);
+		}
+
+		.ds-btn-secondary {
+			background: transparent;
+			border-color: var(--ds-border-default);
+			color: var(--ds-color-text);
+		}
+
+		.ds-btn-ghost {
+			background: transparent;
+			color: var(--ds-color-primary);
+		}
+
+		.ds-btn:focus-visible {
+			outline: none;
+			box-shadow: none;
+		}
+
+		.ds-input {
+			height: 44px;
+			border-radius: var(--ds-radius-sm);
+			border: 1px solid var(--ds-border-default);
+			padding: 0 var(--ds-space-4);
+			font: inherit;
+			color: var(--ds-color-text);
+			background: var(--ds-color-background);
+			min-width: 240px;
+		}
+
+		.ds-input::placeholder {
+			color: #888;
+		}
+
+		.ds-input:focus-visible {
+			outline: none;
+			box-shadow: none;
+			border-color: var(--ds-border-default);
+		}
+
+		.ds-card {
+			background: var(--ds-color-background);
+			border: 1px solid var(--ds-border-default);
+			border-radius: var(--ds-radius-md);
+			padding: var(--ds-space-6);
+			box-shadow: none;
+			max-width: 520px;
+		}
+
+		.space-scale {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+			gap: 12px;
+		}
+
+		.space-item {
+			border: 1px solid var(--sg-border);
+			border-radius: 12px;
+			padding: 10px 12px;
+		}
+
+		.space-bar {
+			height: 10px;
+			border-radius: 999px;
+			background: #111;
+			width: var(--barWidth);
+		}
+
+		.kbd {
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			font-size: 12px;
+			border: 1px solid var(--sg-border);
+			border-bottom-width: 2px;
+			padding: 2px 6px;
+			border-radius: 8px;
+			background: #fff;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="wrap">
+		<div class="topbar">
+			<h1 class="title">Design System Styleguide</h1>
+			<div class="meta" id="meta"></div>
+		</div>
+
+		<div class="grid">
+			<section class="section">
+				<header>
+					<h2>Color</h2>
+					<div class="label">Semantic roles</div>
+				</header>
+				<div class="body">
+					<div class="swatches" id="swatches"></div>
+					<div style="margin-top:12px" class="code" id="colorDump"></div>
+				</div>
+			</section>
+
+			<section class="section">
+				<header>
+					<h2>Typography</h2>
+					<div class="label">Scale & styles</div>
+				</header>
+				<div class="body ds-page">
+					<div class="stack">
+						<div class="ds-h1">Heading 1 — The quick brown fox</div>
+						<div class="ds-h2">Heading 2 — The quick brown fox</div>
+						<div class="ds-h3">Heading 3 — The quick brown fox</div>
+						<p class="ds-body">Body text — The quick brown fox jumps over the lazy dog. <span
+								class="ds-muted">Muted text example.</span></p>
+					</div>
+
+					<div style="margin-top:14px" class="code" id="typeDump"></div>
+				</div>
+			</section>
+
+			<section class="section">
+				<header>
+					<h2>Components</h2>
+					<div class="label">Buttons, inputs, card</div>
+				</header>
+				<div class="body ds-page">
+					<div class="demo-surface stack">
+						<div class="row">
+							<button class="ds-btn ds-btn-primary">Primary</button>
+							<button class="ds-btn ds-btn-secondary">Secondary</button>
+							<button class="ds-btn ds-btn-ghost">Ghost</button>
+							<span class="label">Try <span class="kbd">Tab</span> for focus</span>
+						</div>
+						<div class="row">
+							<input class="ds-input" placeholder="Input placeholder" />
+							<input class="ds-input" value="Filled value" />
+						</div>
+						<div class="ds-card stack">
+							<div class="ds-h3">Card title</div>
+							<p class="ds-body ds-muted">This is a token-driven card example using surface, border,
+								radius, space, and (optional) shadow.</p>
+							<div class="row">
+								<button class="ds-btn ds-btn-primary">Action</button>
+								<button class="ds-btn ds-btn-secondary">Cancel</button>
+							</div>
+						</div>
+					</div>
+					<div style="margin-top:12px" class="code" id="componentDump"></div>
+				</div>
+			</section>
+
+			<section class="section">
+				<header>
+					<h2>Spacing</h2>
+					<div class="label">Scale</div>
+				</header>
+				<div class="body">
+					<div class="space-scale" id="spacingScale"></div>
+					<div style="margin-top:12px" class="code" id="spacingDump"></div>
+				</div>
+			</section>
+		</div>
+
+		<div style="margin-top:18px" class="meta">
+			Tip: This styleguide uses extracted tokens only. It’s a neutral renderer, not the theme’s CSS.
+		</div>
+	</div>
+
+	<script>
+		const DS = {
+			meta: { themeName: "Twenty Twenty-Three", generatedAt: "2026-02-04" },
+			tokens: {
+				color: {
+					background: "#ffffff",
+					text: "#000000",
+					primary: "#9DFF20"
+				},
+				typography: {
+					fontFamily: {
+						sans: "var(--wp--preset--font-family--system-font)",
+						serif: "\"Source Serif Pro\", serif",
+						mono: "'IBM Plex Mono', monospace"
+					},
+					fontSize: {
+						1: "1rem",
+						2: "1.125rem",
+						3: "1.75rem",
+						4: "2.25rem",
+						5: "10rem"
+					},
+					fontWeight: {
+						regular: "400",
+						medium: "500",
+						semibold: "600",
+						bold: "700"
+					},
+					lineHeight: {
+						body: "1.6",
+						heading: "1.2"
+					}
+				},
+				space: {
+					1: "clamp(1.5rem, 5vw, 2rem)",
+					2: "clamp(1.8rem, 1.8rem + ((1vw - 0.48rem) * 2.885), 3rem)",
+					3: "clamp(2.5rem, 8vw, 4.5rem)",
+					4: "clamp(3.75rem, 10vw, 7rem)",
+					5: "clamp(5rem, 5.25rem + ((1vw - 0.48rem) * 9.096), 8rem)",
+					6: "clamp(7rem, 14vw, 11rem)"
+				},
+				radius: {
+					sm: "8px",
+					md: "0",
+					lg: "99999px"
+				},
+				border: {
+					default: "2px"
+				},
+				layout: {
+					maxContentWidth: "650px",
+					maxWideWidth: "1200px"
+				}
+			}
+		};
+
+		function setCSSVars(ds) {
+			const r = document.documentElement.style;
+
+			// Color
+			for (const [k, v] of Object.entries(ds.tokens.color)) r.setProperty(`--ds-color-${k}`, v);
+
+			// Typography
+			r.setProperty(`--ds-font-family-sans`, ds.tokens.typography.fontFamily.sans || "system-ui");
+			for (const [k, v] of Object.entries(ds.tokens.typography.fontSize)) r.setProperty(`--ds-font-size-${k}`, v);
+			r.setProperty(`--ds-font-weight-regular`, ds.tokens.typography.fontWeight.regular || "400");
+			r.setProperty(`--ds-font-weight-medium`, ds.tokens.typography.fontWeight.medium || "500");
+			r.setProperty(`--ds-font-weight-semibold`, ds.tokens.typography.fontWeight.semibold || "600");
+			r.setProperty(`--ds-font-weight-bold`, ds.tokens.typography.fontWeight.bold || "700");
+			r.setProperty(`--ds-line-height-body`, ds.tokens.typography.lineHeight.body || "1.6");
+			r.setProperty(`--ds-line-height-heading`, ds.tokens.typography.lineHeight.heading || "1.2");
+
+			// Space
+			for (const [k, v] of Object.entries(ds.tokens.space)) r.setProperty(`--ds-space-${k}`, v);
+
+			// Radius
+			r.setProperty(`--ds-radius-sm`, ds.tokens.radius.sm || "8px");
+			r.setProperty(`--ds-radius-md`, ds.tokens.radius.md || "0");
+			r.setProperty(`--ds-radius-lg`, ds.tokens.radius.lg || "99999px");
+
+			// Border
+			r.setProperty(`--ds-border-default`, ds.tokens.border.default || "2px");
+		}
+
+		function renderMeta(ds) {
+			document.getElementById("meta").textContent =
+				`${ds.meta.themeName} • generated ${ds.meta.generatedAt}`;
+		}
+
+		function renderSwatches(ds) {
+			const swatches = document.getElementById("swatches");
+			swatches.innerHTML = "";
+			for (const [name, value] of Object.entries(ds.tokens.color)) {
+				const el = document.createElement("div");
+				el.className = "swatch";
+				el.innerHTML = `
+          <div class="chip" style="background:${value}"></div>
+          <div class="info">
+            <div class="name">color.${name}</div>
+            <div class="value">${value}</div>
+          </div>
+        `;
+				swatches.appendChild(el);
+			}
+			document.getElementById("colorDump").textContent =
+				JSON.stringify(ds.tokens.color, null, 2);
+		}
+
+		function renderTypeDump(ds) {
+			const t = ds.tokens.typography;
+			document.getElementById("typeDump").textContent = JSON.stringify({
+				fontFamily: t.fontFamily,
+				fontSize: t.fontSize,
+				fontWeight: t.fontWeight,
+				lineHeight: t.lineHeight
+			}, null, 2);
+		}
+
+		function renderComponentsDump(ds) {
+			document.getElementById("componentDump").textContent = JSON.stringify({
+				button: {
+					primary: {
+						background: "color.primary",
+						text: "color.background",
+						paddingX: "space.5",
+						paddingY: "space.3",
+						radius: "radius.sm",
+						focusRing: "unknown"
+					},
+					secondary: {
+						background: "transparent",
+						border: "unknown",
+						text: "color.text"
+					}
+				},
+				input: {
+					height: "44px",
+					paddingX: "space.4",
+					radius: "radius.sm",
+					border: "unknown",
+					focusRing: "unknown"
+				},
+				card: {
+					background: "unknown",
+					border: "unknown",
+					radius: "radius.md",
+					padding: "space.6",
+					shadow: "unknown"
+				}
+			}, null, 2);
+		}
+
+		function renderSpacing(ds) {
+			const scale = document.getElementById("spacingScale");
+			scale.innerHTML = "";
+			for (const [k, v] of Object.entries(ds.tokens.space)) {
+				const item = document.createElement("div");
+				item.className = "space-item";
+				item.style.setProperty("--barWidth", v);
+				item.innerHTML = `
+          <div style="display:flex; justify-content:space-between; gap:12px; align-items:center;">
+            <div>
+              <div style="font-weight:600">space.${k}</div>
+              <div class="label">${v}</div>
+            </div>
+            <div class="space-bar" title="${v}"></div>
+          </div>
+        `;
+				scale.appendChild(item);
+			}
+			document.getElementById("spacingDump").textContent =
+				JSON.stringify(ds.tokens.space, null, 2);
+		}
+
+		setCSSVars(DS);
+		renderMeta(DS);
+		renderSwatches(DS);
+		renderTypeDump(DS);
+		renderComponentsDump(DS);
+		renderSpacing(DS);
+	</script>
+</body>
+
+</html>

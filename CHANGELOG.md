@@ -14,6 +14,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CSS Custom Properties output
 - Design token validation against W3C DTCG spec
 
+## [0.3.0] - 2026-02-04
+
+### Added
+- Extraction download button on History page when outputs are available
+- Job status response includes `job_id` for reliable downloads
+
+### Fixed
+- AJAX Scope enum autoload error (missing import)
+- "Missing parameters" when downloading extraction output
+- Line-height normalization now assigns body and heading values correctly
+
+### Changed
+- Primary color prefers palette-derived values when text/background overlap
+- Font scale deduplication tightened for theme.json sizes
+- Font family resolution prefers literal values over unresolved preset references
+- AI synthesis rules avoid missing font sizes and map mono fonts when present
+
 ## [0.2.0] - 2026-02-04
 
 ### Added
@@ -108,7 +125,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Minimum WordPress: 6.8
 - Tested up to WordPress: 6.9
 
-[Unreleased]: https://github.com/soderlind/ps-design-system/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/soderlind/ps-design-system/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/soderlind/ps-design-system/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/soderlind/ps-design-system/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/soderlind/ps-design-system/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/soderlind/ps-design-system/releases/tag/v0.1.0

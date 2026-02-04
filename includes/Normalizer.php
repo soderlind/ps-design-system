@@ -60,7 +60,7 @@ class Normalizer {
 		$this->raw_tokens = $raw_tokens;
 		$this->meta       = $meta;
 		// Extract presets map from raw tokens (ensure it's an array).
-		$presets = $raw_tokens['presets'] ?? array();
+		$presets       = $raw_tokens[ 'presets' ] ?? array();
 		$this->presets = is_array( $presets ) ? $presets : array();
 	}
 
@@ -78,13 +78,13 @@ class Normalizer {
 		}
 
 		$meta = $job_manager->get_job_meta( $job_id );
-		if ( empty( $meta['raw_tokens'] ) ) {
+		if ( empty( $meta[ 'raw_tokens' ] ) ) {
 			$job_manager->fail_job( $job_id, 'No raw tokens to normalize.' );
 			return;
 		}
 
 		try {
-			$normalizer = new self( $job_id, $meta['raw_tokens'], $meta );
+			$normalizer = new self( $job_id, $meta[ 'raw_tokens' ], $meta );
 			$extraction = $normalizer->normalize();
 
 			// Save extraction.json.
@@ -99,13 +99,13 @@ class Normalizer {
 			$job_manager->save_output( $job_id, 'extraction', $file_path );
 
 			// Update meta with extraction path.
-			$meta['extraction_path'] = $file_path;
+			$meta[ 'extraction_path' ] = $file_path;
 			$job_manager->update_job_meta( $job_id, $meta );
 
 			// Schedule synthesis.
 			$job_manager->schedule_synthesis( $job_id );
 
-		} catch ( \Throwable $e ) {
+		} catch (\Throwable $e) {
 			error_log( 'PS Design System Normalizer error: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() );
 			error_log( 'Stack trace: ' . $e->getTraceAsString() );
 			$job_manager->fail_job( $job_id, $e->getMessage() );
@@ -128,9 +128,9 @@ class Normalizer {
 			'inventory' => $this->build_inventory(),
 			'evidence'  => $this->build_evidence(),
 			'aiHints'   => array(
-				'strictNoInvent'   => true,
-				'preferredNaming'  => 'semantic',
-				'targetPlatforms'  => array( 'web' ),
+				'strictNoInvent'  => true,
+				'preferredNaming' => 'semantic',
+				'targetPlatforms' => array( 'web' ),
 			),
 		);
 	}
@@ -141,7 +141,7 @@ class Normalizer {
 	 * @return array<string, mixed>
 	 */
 	private function build_meta(): array {
-		return $this->meta['meta'] ?? array(
+		return $this->meta[ 'meta' ] ?? array(
 			'schemaVersion' => '1.0',
 			'generatedAt'   => gmdate( 'c' ),
 		);
@@ -160,9 +160,9 @@ class Normalizer {
 		);
 
 		// Theme.json.
-		if ( ! empty( $this->meta['theme_json'] ) ) {
-			$path = $this->meta['theme_json'];
-			$sources['themeJson'] = array(
+		if ( ! empty( $this->meta[ 'theme_json' ] ) ) {
+			$path                 = $this->meta[ 'theme_json' ];
+			$sources[ 'themeJson' ] = array(
 				'present' => true,
 				'path'    => $path,
 				'hash'    => file_exists( $path ) ? 'sha256:' . hash_file( 'sha256', $path ) : null,
@@ -170,10 +170,10 @@ class Normalizer {
 		}
 
 		// CSS files from chunks.
-		$css_files = $this->meta['css_files'] ?? array();
+		$css_files = $this->meta[ 'css_files' ] ?? array();
 		foreach ( $css_files as $file ) {
 			if ( file_exists( $file ) ) {
-				$sources['cssFiles'][] = array(
+				$sources[ 'cssFiles' ][] = array(
 					'path'  => $this->get_relative_path( $file ),
 					'hash'  => 'sha256:' . hash_file( 'sha256', $file ),
 					'bytes' => filesize( $file ),
@@ -238,20 +238,20 @@ class Normalizer {
 	 * @return array<string, array>
 	 */
 	private function normalize_layout(): array {
-		$layout     = $this->raw_tokens['layout'] ?? array();
+		$layout     = $this->raw_tokens[ 'layout' ] ?? array();
 		$normalized = array();
 
 		foreach ( $layout as $token ) {
 			// Skip malformed tokens.
-			if ( ! is_array( $token ) || ! isset( $token['sampleSelectors'] ) || ! is_array( $token['sampleSelectors'] ) ) {
+			if ( ! is_array( $token ) || ! isset( $token[ 'sampleSelectors' ] ) || ! is_array( $token[ 'sampleSelectors' ] ) ) {
 				continue;
 			}
 
-			foreach ( $token['sampleSelectors'] as $selector ) {
+			foreach ( $token[ 'sampleSelectors' ] as $selector ) {
 				// contentSize => maxContentWidth.
 				if ( strpos( $selector, 'contentSize' ) !== false ) {
-					$normalized['maxContentWidth'] = array(
-						'value'      => $token['value'],
+					$normalized[ 'maxContentWidth' ] = array(
+						'value'      => $token[ 'value' ],
 						'confidence' => 0.95,
 						'sources'    => $this->build_sources_array( $token ),
 					);
@@ -259,8 +259,8 @@ class Normalizer {
 
 				// wideSize => maxWideWidth.
 				if ( strpos( $selector, 'wideSize' ) !== false ) {
-					$normalized['maxWideWidth'] = array(
-						'value'      => $token['value'],
+					$normalized[ 'maxWideWidth' ] = array(
+						'value'      => $token[ 'value' ],
 						'confidence' => 0.95,
 						'sources'    => $this->build_sources_array( $token ),
 					);
@@ -277,73 +277,76 @@ class Normalizer {
 	 * @return array<string, array{value: string, confidence: float, sources: array}>
 	 */
 	private function normalize_colors(): array {
-		$colors     = $this->raw_tokens['colors'] ?? array();
+		$colors     = $this->raw_tokens[ 'colors' ] ?? array();
 		$normalized = array();
 
 		// First, try to find colors from theme.json semantic mapping.
 		// In block themes, styles.color.background and styles.color.text are authoritative.
 		$normalized = $this->find_semantic_colors_from_theme_json( $colors );
 
-		// If we found background and text from theme.json, we have a solid foundation.
-		// Now find primary from accent colors.
-		if ( empty( $normalized['primary'] ) ) {
-			$primary = $this->find_primary_from_palette( $colors );
-			if ( $primary ) {
-				$normalized['primary'] = $primary;
+		// Prefer primary from palette if missing or if primary matches background/text.
+		$palette_primary = $this->find_primary_from_palette( $colors );
+		if ( $palette_primary ) {
+			$existing_primary = $normalized['primary']['value'] ?? null;
+			$background       = $normalized['background']['value'] ?? null;
+			$text             = $normalized['text']['value'] ?? null;
+
+			if ( empty( $existing_primary ) || $existing_primary === $background || $existing_primary === $text ) {
+				$normalized['primary'] = $palette_primary;
 			}
 		}
 
 		// Fallback: sort by count and use heuristics.
-		usort( $colors, fn( $a, $b ) => $b['count'] <=> $a['count'] );
+		usort( $colors, fn( $a, $b ) => $b[ 'count' ] <=> $a[ 'count' ] );
 
 		// Find background (light color on body/html) if not found.
-		if ( empty( $normalized['background'] ) ) {
+		if ( empty( $normalized[ 'background' ] ) ) {
 			$background = $this->find_color_for_role( $colors, array( 'body', 'html', '.site', '.wp-site-blocks' ), 'light' );
 			if ( $background ) {
-				$normalized['background'] = $background;
+				$normalized[ 'background' ] = $background;
 			}
 		}
 
 		// Find text (dark color on body/p) if not found.
-		if ( empty( $normalized['text'] ) ) {
+		if ( empty( $normalized[ 'text' ] ) ) {
 			$text = $this->find_color_for_role( $colors, array( 'body', 'p', '.wp-block-paragraph' ), 'dark' );
 			if ( $text ) {
-				$normalized['text'] = $text;
+				$normalized[ 'text' ] = $text;
 			}
 		}
 
 		// Find primary (non-gray color on links/buttons) if not found.
-		if ( empty( $normalized['primary'] ) ) {
+		if ( empty( $normalized[ 'primary' ] ) ) {
 			$primary = $this->find_color_for_role( $colors, array_merge( self::BUTTON_SELECTORS, array( 'a' ) ), 'primary' );
 			if ( $primary ) {
-				$normalized['primary'] = $primary;
+				$normalized[ 'primary' ] = $primary;
 			}
 		}
 
 		// Find primaryHover (hover state of primary).
 		$hover = $this->find_color_for_role( $colors, array( ':hover', 'hover' ), 'primary' );
-		if ( $hover && ( ! isset( $normalized['primary'] ) || $hover['value'] !== $normalized['primary']['value'] ) ) {
-			$normalized['primaryHover'] = $hover;
+		if ( $hover && ( ! isset( $normalized[ 'primary' ] ) || $hover[ 'value' ] !== $normalized[ 'primary' ][ 'value' ] ) ) {
+			$normalized[ 'primaryHover' ] = $hover;
 		}
 
 		// Find border color.
 		$border = $this->find_color_for_role( $colors, array( 'border' ), 'muted' );
 		if ( $border ) {
-			$normalized['border'] = $border;
+			$normalized[ 'border' ] = $border;
 		}
 
 		// Find surface (card/panel background).
-		if ( empty( $normalized['surface'] ) ) {
+		if ( empty( $normalized[ 'surface' ] ) ) {
 			$surface = $this->find_color_for_role( $colors, self::CARD_SELECTORS, 'light' );
 			if ( $surface ) {
-				$normalized['surface'] = $surface;
+				$normalized[ 'surface' ] = $surface;
 			}
 		}
 
 		// Find muted text.
 		$muted = $this->find_muted_color( $colors, $normalized );
 		if ( $muted ) {
-			$normalized['muted'] = $muted;
+			$normalized[ 'muted' ] = $muted;
 		}
 
 		return $normalized;
@@ -362,7 +365,7 @@ class Normalizer {
 		$normalized = array();
 
 		foreach ( $colors as $color ) {
-			foreach ( $color['sampleSelectors'] as $selector ) {
+			foreach ( $color[ 'sampleSelectors' ] as $selector ) {
 				// Only process main theme.json selectors, not variations.
 				if ( ! $this->is_main_theme_selector( $selector ) ) {
 					continue;
@@ -370,8 +373,8 @@ class Normalizer {
 
 				// styles:color.background => background role.
 				if ( preg_match( '/^styles:color\.background$/', $selector ) ) {
-					$value = $this->resolve_preset( $color['value'] );
-					$normalized['background'] = array(
+					$value                    = $this->resolve_preset( $color[ 'value' ] );
+					$normalized[ 'background' ] = array(
 						'value'      => $value,
 						'confidence' => 0.95,
 						'sources'    => $this->build_sources_array( $color ),
@@ -380,8 +383,8 @@ class Normalizer {
 
 				// styles:color.text => text role.
 				if ( preg_match( '/^styles:color\.text$/', $selector ) ) {
-					$value = $this->resolve_preset( $color['value'] );
-					$normalized['text'] = array(
+					$value              = $this->resolve_preset( $color[ 'value' ] );
+					$normalized[ 'text' ] = array(
 						'value'      => $value,
 						'confidence' => 0.95,
 						'sources'    => $this->build_sources_array( $color ),
@@ -390,9 +393,9 @@ class Normalizer {
 
 				// styles:elements.button:color.background => primary role.
 				if ( preg_match( '/elements\.button:color\.background/', $selector ) ) {
-					$value = $this->resolve_preset( $color['value'] );
-					if ( empty( $normalized['primary'] ) ) {
-						$normalized['primary'] = array(
+					$value = $this->resolve_preset( $color[ 'value' ] );
+					if ( empty( $normalized[ 'primary' ] ) ) {
+						$normalized[ 'primary' ] = array(
 							'value'      => $value,
 							'confidence' => 0.85,
 							'sources'    => $this->build_sources_array( $color ),
@@ -423,7 +426,7 @@ class Normalizer {
 		$candidates = array();
 
 		foreach ( $colors as $color ) {
-			$selectors = $color['sampleSelectors'] ?? array();
+			$selectors = $color[ 'sampleSelectors' ] ?? array();
 			if ( ! is_array( $selectors ) ) {
 				continue;
 			}
@@ -439,7 +442,7 @@ class Normalizer {
 					continue;
 				}
 
-				$slug = strtolower( $m[1] );
+				$slug = strtolower( $m[ 1 ] );
 
 				// Skip base/contrast/background/foreground (these are semantic, not accent).
 				if ( in_array( $slug, array( 'base', 'contrast', 'background', 'foreground', 'white', 'black' ), true ) ) {
@@ -447,11 +450,11 @@ class Normalizer {
 				}
 
 				// Make sure it's a visible, saturated color.
-				if ( ! $this->is_primary_color( $color['value'] ) ) {
+				if ( ! $this->is_primary_color( $color[ 'value' ] ) ) {
 					continue;
 				}
 
-				$saturation = $this->get_color_saturation( $color['value'] );
+				$saturation = $this->get_color_saturation( $color[ 'value' ] );
 				$score      = $saturation * 100;
 
 				// Boost explicitly named primary colors.
@@ -459,8 +462,8 @@ class Normalizer {
 					$score += 50;
 				} elseif ( preg_match( $accent_pattern, $slug ) ) {
 					// Accent colors get moderate boost, lower numbers preferred.
-					$accent_num = (int) preg_replace( '/[^0-9]/', '', $slug ) ?: 1;
-					$score     += 20 - ( $accent_num * 2 );
+					$accent_num  = (int) preg_replace( '/[^0-9]/', '', $slug ) ?: 1;
+					$score      += 20 - ( $accent_num * 2 );
 				}
 
 				$candidates[] = array(
@@ -473,10 +476,10 @@ class Normalizer {
 
 		// Return highest scoring candidate.
 		if ( ! empty( $candidates ) ) {
-			usort( $candidates, fn( $a, $b ) => $b['score'] <=> $a['score'] );
-			$best = $candidates[0]['color'];
+			usort( $candidates, fn( $a, $b ) => $b[ 'score' ] <=> $a[ 'score' ] );
+			$best = $candidates[ 0 ][ 'color' ];
 			return array(
-				'value'      => $best['value'],
+				'value'      => $best[ 'value' ],
 				'confidence' => 0.75,
 				'sources'    => $this->build_sources_array( $best ),
 			);
@@ -497,8 +500,8 @@ class Normalizer {
 			return 0.0;
 		}
 
-		$max = max( $rgb['r'], $rgb['g'], $rgb['b'] );
-		$min = min( $rgb['r'], $rgb['g'], $rgb['b'] );
+		$max = max( $rgb[ 'r' ], $rgb[ 'g' ], $rgb[ 'b' ] );
+		$min = min( $rgb[ 'r' ], $rgb[ 'g' ], $rgb[ 'b' ] );
 
 		if ( 0 === $max ) {
 			return 0.0;
@@ -519,7 +522,7 @@ class Normalizer {
 		foreach ( $colors as $color ) {
 			// Check if color appears in relevant selectors.
 			$matches = false;
-			foreach ( $color['sampleSelectors'] as $sample ) {
+			foreach ( $color[ 'sampleSelectors' ] as $sample ) {
 				foreach ( $selectors as $selector ) {
 					if ( stripos( $sample, $selector ) !== false ) {
 						$matches = true;
@@ -534,16 +537,16 @@ class Normalizer {
 
 			// Check color type.
 			$is_valid = match ( $type ) {
-				'light'   => $this->is_light_color( $color['value'] ),
-				'dark'    => $this->is_dark_color( $color['value'] ),
-				'primary' => $this->is_primary_color( $color['value'] ),
-				'muted'   => $this->is_muted_color( $color['value'] ),
+				'light'   => $this->is_light_color( $color[ 'value' ] ),
+				'dark'    => $this->is_dark_color( $color[ 'value' ] ),
+				'primary' => $this->is_primary_color( $color[ 'value' ] ),
+				'muted'   => $this->is_muted_color( $color[ 'value' ] ),
 				default   => true,
 			};
 
 			if ( $is_valid ) {
 				return array(
-					'value'      => $color['value'],
+					'value'      => $color[ 'value' ],
 					'confidence' => $this->calculate_confidence( $color ),
 					'sources'    => $this->build_sources_array( $color ),
 				);
@@ -563,16 +566,16 @@ class Normalizer {
 	private function find_muted_color( array $colors, array $normalized ): ?array {
 		foreach ( $colors as $color ) {
 			// Skip if it's already used.
-			$value = $color['value'];
+			$value = $color[ 'value' ];
 			foreach ( $normalized as $norm ) {
-				if ( $norm['value'] === $value ) {
+				if ( $norm[ 'value' ] === $value ) {
 					continue 2;
 				}
 			}
 
 			// Check for muted-like selectors.
 			$is_muted_selector = false;
-			foreach ( $color['sampleSelectors'] as $sample ) {
+			foreach ( $color[ 'sampleSelectors' ] as $sample ) {
 				if ( preg_match( '/(muted|secondary|meta|caption|small|subtle)/i', $sample ) ) {
 					$is_muted_selector = true;
 					break;
@@ -603,7 +606,7 @@ class Normalizer {
 			return false;
 		}
 
-		$luminance = ( 0.299 * $rgb['r'] + 0.587 * $rgb['g'] + 0.114 * $rgb['b'] ) / 255;
+		$luminance = ( 0.299 * $rgb[ 'r' ] + 0.587 * $rgb[ 'g' ] + 0.114 * $rgb[ 'b' ] ) / 255;
 		return $luminance > 0.8;
 	}
 
@@ -619,7 +622,7 @@ class Normalizer {
 			return false;
 		}
 
-		$luminance = ( 0.299 * $rgb['r'] + 0.587 * $rgb['g'] + 0.114 * $rgb['b'] ) / 255;
+		$luminance = ( 0.299 * $rgb[ 'r' ] + 0.587 * $rgb[ 'g' ] + 0.114 * $rgb[ 'b' ] ) / 255;
 		return $luminance < 0.3;
 	}
 
@@ -636,7 +639,7 @@ class Normalizer {
 		}
 
 		// Check if it's gray (all channels similar).
-		$max_diff = max( $rgb['r'], $rgb['g'], $rgb['b'] ) - min( $rgb['r'], $rgb['g'], $rgb['b'] );
+		$max_diff = max( $rgb[ 'r' ], $rgb[ 'g' ], $rgb[ 'b' ] ) - min( $rgb[ 'r' ], $rgb[ 'g' ], $rgb[ 'b' ] );
 		return $max_diff > 30; // Not gray if channels differ by more than 30.
 	}
 
@@ -652,8 +655,8 @@ class Normalizer {
 			return false;
 		}
 
-		$luminance = ( 0.299 * $rgb['r'] + 0.587 * $rgb['g'] + 0.114 * $rgb['b'] ) / 255;
-		$max_diff  = max( $rgb['r'], $rgb['g'], $rgb['b'] ) - min( $rgb['r'], $rgb['g'], $rgb['b'] );
+		$luminance = ( 0.299 * $rgb[ 'r' ] + 0.587 * $rgb[ 'g' ] + 0.114 * $rgb[ 'b' ] ) / 255;
+		$max_diff  = max( $rgb[ 'r' ], $rgb[ 'g' ], $rgb[ 'b' ] ) - min( $rgb[ 'r' ], $rgb[ 'g' ], $rgb[ 'b' ] );
 
 		return $luminance > 0.3 && $luminance < 0.7 && $max_diff < 50;
 	}
@@ -669,9 +672,9 @@ class Normalizer {
 
 		// Hex color.
 		if ( preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6})$/', $color, $m ) ) {
-			$hex = $m[1];
+			$hex = $m[ 1 ];
 			if ( 3 === strlen( $hex ) ) {
-				$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+				$hex = $hex[ 0 ] . $hex[ 0 ] . $hex[ 1 ] . $hex[ 1 ] . $hex[ 2 ] . $hex[ 2 ];
 			}
 
 			return array(
@@ -684,9 +687,9 @@ class Normalizer {
 		// RGB/RGBA.
 		if ( preg_match( '/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/', $color, $m ) ) {
 			return array(
-				'r' => (int) $m[1],
-				'g' => (int) $m[2],
-				'b' => (int) $m[3],
+				'r' => (int) $m[ 1 ],
+				'g' => (int) $m[ 2 ],
+				'b' => (int) $m[ 3 ],
 			);
 		}
 
@@ -707,8 +710,8 @@ class Normalizer {
 	private function resolve_preset( string $value ): string {
 		// Handle var:preset|type|slug format.
 		if ( preg_match( '/^var:preset\|([^|]+)\|([^|]+)$/', $value, $matches ) ) {
-			$type = $matches[1];
-			$slug = $matches[2];
+			$type = $matches[ 1 ];
+			$slug = $matches[ 2 ];
 			$key  = "{$type}.{$slug}";
 
 			if ( isset( $this->presets[ $key ] ) ) {
@@ -718,8 +721,8 @@ class Normalizer {
 
 		// Handle var(--wp--preset--type--slug) format.
 		if ( preg_match( '/var\(--wp--preset--([^-]+)--([^)]+)\)/', $value, $matches ) ) {
-			$type = $matches[1];
-			$slug = $matches[2];
+			$type = $matches[ 1 ];
+			$slug = $matches[ 2 ];
 			$key  = "{$type}.{$slug}";
 
 			if ( isset( $this->presets[ $key ] ) ) {
@@ -749,24 +752,37 @@ class Normalizer {
 		$normalized = array();
 
 		// Font families - prioritize main theme.json over variations.
-		$families = $this->raw_tokens['fontFamilies'] ?? array();
+		$families = $this->raw_tokens[ 'fontFamilies' ] ?? array();
 
 		// First, find the main theme.json default font family.
 		$main_body_font = $this->find_main_body_font( $families );
 		if ( $main_body_font ) {
-			$normalized['fontFamily.sans'] = $main_body_font;
+			$normalized[ 'fontFamily.sans' ] = $main_body_font;
 		}
 
-		// Sort remaining by count.
-		usort( $families, fn( $a, $b ) => $b['count'] <=> $a['count'] );
+		// Sort remaining by count, but prefer non-preset values when presets are unresolved.
+		usort( $families, fn( $a, $b ) => $b[ 'count' ] <=> $a[ 'count' ] );
+		$resolved_families = array();
+		$unresolved_presets = array();
+
+		foreach ( $families as $family ) {
+			$resolved_value = $this->resolve_preset( $family[ 'value' ] );
+			if ( $this->is_preset_reference( $family[ 'value' ] ) && $resolved_value === $family[ 'value' ] ) {
+				$unresolved_presets[] = $family;
+				continue;
+			}
+			$resolved_families[] = $family;
+		}
+
+		$families = array_merge( $resolved_families, $unresolved_presets );
 
 		foreach ( $families as $family ) {
 			// Resolve preset references.
-			$resolved_value = $this->resolve_preset( $family['value'] );
-			$type = $this->detect_font_type( $resolved_value );
+			$resolved_value = $this->resolve_preset( $family[ 'value' ] );
+			$type           = $this->detect_font_type( $resolved_value );
 
-			if ( $type && ! isset( $normalized["fontFamily.{$type}"] ) ) {
-				$normalized["fontFamily.{$type}"] = array(
+			if ( $type && ! isset( $normalized[ "fontFamily.{$type}" ] ) ) {
+				$normalized[ "fontFamily.{$type}" ] = array(
 					'value'      => $resolved_value,
 					'confidence' => $this->calculate_confidence( $family ),
 					'sources'    => $this->build_sources_array( $family ),
@@ -775,28 +791,39 @@ class Normalizer {
 		}
 
 		// Font sizes (build scale 1-6).
-		$sizes = $this->raw_tokens['fontSizes'] ?? array();
+		$sizes       = $this->raw_tokens[ 'fontSizes' ] ?? array();
 		$size_values = $this->build_font_scale( $sizes );
 		foreach ( $size_values as $index => $size ) {
-			$key = 'fontSize.' . ( $index + 1 );
+			$key                = 'fontSize.' . ( $index + 1 );
 			$normalized[ $key ] = $size;
 		}
 
 		// Font weights.
-		$weights = $this->raw_tokens['fontWeights'] ?? array();
+		$weights    = $this->raw_tokens[ 'fontWeights' ] ?? array();
 		$weight_map = $this->normalize_font_weights( $weights );
 		foreach ( $weight_map as $name => $weight ) {
-			$normalized["fontWeight.{$name}"] = $weight;
+			$normalized[ "fontWeight.{$name}" ] = $weight;
 		}
 
 		// Line heights.
-		$line_heights = $this->raw_tokens['lineHeights'] ?? array();
+		$line_heights  = $this->raw_tokens[ 'lineHeights' ] ?? array();
 		$lh_normalized = $this->normalize_line_heights( $line_heights );
 		foreach ( $lh_normalized as $name => $lh ) {
-			$normalized["lineHeight.{$name}"] = $lh;
+			$normalized[ "lineHeight.{$name}" ] = $lh;
 		}
 
 		return $normalized;
+	}
+
+	/**
+	 * Check if a value is a WordPress preset reference.
+	 *
+	 * @param string $value Value to check.
+	 * @return bool
+	 */
+	private function is_preset_reference( string $value ): bool {
+		return (bool) preg_match( '/^var:preset\|[^|]+\|[^|]+$/', $value )
+			|| (bool) preg_match( '/var\(--wp--preset--[^)]+\)/', $value );
 	}
 
 	/**
@@ -807,7 +834,7 @@ class Normalizer {
 	 */
 	private function find_main_body_font( array $families ): ?array {
 		foreach ( $families as $family ) {
-			foreach ( $family['sampleSelectors'] as $selector ) {
+			foreach ( $family[ 'sampleSelectors' ] as $selector ) {
 				// Only check main theme.json.
 				if ( ! $this->is_main_theme_selector( $selector ) ) {
 					continue;
@@ -815,7 +842,7 @@ class Normalizer {
 
 				// styles:typography.fontFamily is the global body font.
 				if ( preg_match( '/^styles:typography\.fontFamily$/', $selector ) ) {
-					$resolved = $this->resolve_preset( $family['value'] );
+					$resolved = $this->resolve_preset( $family[ 'value' ] );
 					return array(
 						'value'      => $resolved,
 						'confidence' => 0.95,
@@ -888,10 +915,8 @@ class Normalizer {
 			}
 		}
 
-		// Use theme.json sizes if we have enough, otherwise fall back to all.
 		$use_sizes = count( $theme_json_sizes ) >= 3 ? $theme_json_sizes : $sizes;
 
-		// Convert to numeric values for sorting.
 		$numeric_sizes = array();
 		foreach ( $use_sizes as $size ) {
 			$numeric = $this->size_to_px( $size['value'] );
@@ -904,15 +929,16 @@ class Normalizer {
 		}
 
 		// Sort by size.
-		usort( $numeric_sizes, fn( $a, $b ) => $a['numeric'] <=> $b['numeric'] );
+		usort( $numeric_sizes, fn( $a, $b ) => $a[ 'numeric' ] <=> $b[ 'numeric' ] );
 
 		// Remove duplicates and select 6 representative sizes.
 		$unique = array();
 		$prev   = null;
 		foreach ( $numeric_sizes as $size ) {
-			if ( null === $prev || abs( $size['numeric'] - $prev ) > 2 ) {
+			$threshold = count( $theme_json_sizes ) >= 3 ? 0.5 : 1.0;
+			if ( null === $prev || abs( $size['numeric'] - $prev ) > $threshold ) {
 				$unique[] = $size;
-				$prev     = $size['numeric'];
+				$prev     = $size[ 'numeric' ];
 			}
 		}
 
@@ -934,9 +960,9 @@ class Normalizer {
 		// Format output.
 		return array_map(
 			fn( $s ) => array(
-				'value'      => $s['original']['value'],
-				'confidence' => $this->calculate_confidence( $s['original'] ),
-				'sources'    => $this->build_sources_array( $s['original'] ),
+				'value'      => $s[ 'original' ][ 'value' ],
+				'confidence' => $this->calculate_confidence( $s[ 'original' ] ),
+				'sources'    => $this->build_sources_array( $s[ 'original' ] ),
 			),
 			$scale
 		);
@@ -953,24 +979,24 @@ class Normalizer {
 
 		// px value.
 		if ( preg_match( '/^([\d.]+)px$/', $value, $m ) ) {
-			return (float) $m[1];
+			return (float) $m[ 1 ];
 		}
 
 		// rem value (assume 16px base).
 		if ( preg_match( '/^([\d.]+)rem$/', $value, $m ) ) {
-			return (float) $m[1] * 16;
+			return (float) $m[ 1 ] * 16;
 		}
 
 		// em value (assume 16px base).
 		if ( preg_match( '/^([\d.]+)em$/', $value, $m ) ) {
-			return (float) $m[1] * 16;
+			return (float) $m[ 1 ] * 16;
 		}
 
 		// clamp(min, preferred, max) - use middle (preferred) value.
 		if ( preg_match( '/clamp\s*\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\s*\)/i', $value, $m ) ) {
 			// Try preferred value first, then max.
-			$preferred = trim( $m[2] );
-			$max       = trim( $m[3] );
+			$preferred = trim( $m[ 2 ] );
+			$max       = trim( $m[ 3 ] );
 
 			// If preferred is vw-based, use max instead.
 			if ( preg_match( '/vw/', $preferred ) ) {
@@ -991,21 +1017,21 @@ class Normalizer {
 	private function normalize_font_weights( array $weights ): array {
 		$normalized = array();
 		$mapping    = array(
-			'400'      => 'regular',
-			'normal'   => 'regular',
-			'500'      => 'medium',
-			'600'      => 'semibold',
-			'700'      => 'bold',
-			'bold'     => 'bold',
+			'400'    => 'regular',
+			'normal' => 'regular',
+			'500'    => 'medium',
+			'600'    => 'semibold',
+			'700'    => 'bold',
+			'bold'   => 'bold',
 		);
 
 		foreach ( $weights as $weight ) {
-			$value = strtolower( trim( $weight['value'] ) );
+			$value = strtolower( trim( $weight[ 'value' ] ) );
 			$name  = $mapping[ $value ] ?? null;
 
 			if ( $name && ! isset( $normalized[ $name ] ) ) {
 				$normalized[ $name ] = array(
-					'value'      => $weight['value'],
+					'value'      => $weight[ 'value' ],
 					'confidence' => $this->calculate_confidence( $weight ),
 					'sources'    => $this->build_sources_array( $weight ),
 				);
@@ -1022,27 +1048,60 @@ class Normalizer {
 	 * @return array<string, array>
 	 */
 	private function normalize_line_heights( array $line_heights ): array {
-		$normalized = array();
+		$normalized      = array();
+		$body_candidate  = null;
+		$head_candidate  = null;
+		$fallback_head   = null;
 
 		foreach ( $line_heights as $lh ) {
-			// Determine if it's for body or heading based on selectors.
-			$is_heading = false;
-			foreach ( $lh['sampleSelectors'] as $selector ) {
-				if ( preg_match( '/h[1-6]|heading/i', $selector ) ) {
+			$selectors   = $lh[ 'sampleSelectors' ] ?? array();
+			$is_body     = false;
+			$is_heading  = false;
+
+			foreach ( $selectors as $selector ) {
+				if ( preg_match( '/^styles:typography\.lineHeight$/', $selector ) || preg_match( '/paragraph|body|caption|content|text/i', $selector ) ) {
+					$is_body = true;
+				}
+				if ( preg_match( '/h[1-6]|elements\.heading|heading|site-title|post-title/i', $selector ) ) {
 					$is_heading = true;
-					break;
 				}
 			}
 
-			$key = $is_heading ? 'heading' : 'body';
-
-			if ( ! isset( $normalized[ $key ] ) ) {
-				$normalized[ $key ] = array(
-					'value'      => $lh['value'],
-					'confidence' => $this->calculate_confidence( $lh ),
-					'sources'    => $this->build_sources_array( $lh ),
-				);
+			if ( $is_heading && ! $fallback_head ) {
+				$fallback_head = $lh;
 			}
+
+			if ( $is_body && ! $body_candidate ) {
+				$body_candidate = $lh;
+			}
+
+			if ( $is_heading && ! $is_body && ! $head_candidate ) {
+				$head_candidate = $lh;
+			}
+		}
+
+		if ( ! $head_candidate ) {
+			$head_candidate = $fallback_head;
+		}
+
+		if ( ! $body_candidate && ! empty( $line_heights ) ) {
+			$body_candidate = $line_heights[0];
+		}
+
+		if ( $body_candidate ) {
+			$normalized['body'] = array(
+				'value'      => $body_candidate[ 'value' ],
+				'confidence' => $this->calculate_confidence( $body_candidate ),
+				'sources'    => $this->build_sources_array( $body_candidate ),
+			);
+		}
+
+		if ( $head_candidate ) {
+			$normalized['heading'] = array(
+				'value'      => $head_candidate[ 'value' ],
+				'confidence' => $this->calculate_confidence( $head_candidate ),
+				'sources'    => $this->build_sources_array( $head_candidate ),
+			);
 		}
 
 		return $normalized;
@@ -1054,7 +1113,7 @@ class Normalizer {
 	 * @return array<string, array>
 	 */
 	private function normalize_spacing(): array {
-		$spacing = $this->raw_tokens['spacing'] ?? array();
+		$spacing = $this->raw_tokens[ 'spacing' ] ?? array();
 
 		// Prioritize theme.json spacingSizes over CSS values.
 		$theme_json_spacing = array();
@@ -1062,7 +1121,7 @@ class Normalizer {
 
 		foreach ( $spacing as $space ) {
 			$is_theme_json = false;
-			$selectors     = $space['sampleSelectors'] ?? array();
+			$selectors     = $space[ 'sampleSelectors' ] ?? array();
 
 			if ( is_array( $selectors ) ) {
 				foreach ( $selectors as $selector ) {
@@ -1086,7 +1145,7 @@ class Normalizer {
 		// Convert to numeric and sort.
 		$numeric = array();
 		foreach ( $use_spacing as $space ) {
-			$px = $this->size_to_px( $space['value'] );
+			$px = $this->size_to_px( $space[ 'value' ] );
 			if ( null !== $px && $px > 0 ) {
 				$numeric[] = array(
 					'original' => $space,
@@ -1095,15 +1154,15 @@ class Normalizer {
 			}
 		}
 
-		usort( $numeric, fn( $a, $b ) => $a['numeric'] <=> $b['numeric'] );
+		usort( $numeric, fn( $a, $b ) => $a[ 'numeric' ] <=> $b[ 'numeric' ] );
 
 		// Remove near-duplicates.
 		$unique = array();
 		$prev   = null;
 		foreach ( $numeric as $space ) {
-			if ( null === $prev || abs( $space['numeric'] - $prev ) > 2 ) {
+			if ( null === $prev || abs( $space[ 'numeric' ] - $prev ) > 2 ) {
 				$unique[] = $space;
-				$prev     = $space['numeric'];
+				$prev     = $space[ 'numeric' ];
 			}
 		}
 
@@ -1124,11 +1183,11 @@ class Normalizer {
 
 		$normalized = array();
 		foreach ( $scale as $index => $space ) {
-			$key = (string) ( $index + 1 );
+			$key                = (string) ( $index + 1 );
 			$normalized[ $key ] = array(
-				'value'      => $space['original']['value'],
-				'confidence' => $this->calculate_confidence( $space['original'] ),
-				'sources'    => $this->build_sources_array( $space['original'] ),
+				'value'      => $space[ 'original' ][ 'value' ],
+				'confidence' => $this->calculate_confidence( $space[ 'original' ] ),
+				'sources'    => $this->build_sources_array( $space[ 'original' ] ),
 			);
 		}
 
@@ -1141,8 +1200,8 @@ class Normalizer {
 	 * @return array<string, array>
 	 */
 	private function normalize_radii(): array {
-		$radii = $this->raw_tokens['radii'] ?? array();
-		usort( $radii, fn( $a, $b ) => $b['count'] <=> $a['count'] );
+		$radii = $this->raw_tokens[ 'radii' ] ?? array();
+		usort( $radii, fn( $a, $b ) => $b[ 'count' ] <=> $a[ 'count' ] );
 
 		$normalized = array();
 		$sizes      = array( 'sm', 'md', 'lg' );
@@ -1154,7 +1213,7 @@ class Normalizer {
 			}
 
 			$normalized[ $sizes[ $index ] ] = array(
-				'value'      => $radius['value'],
+				'value'      => $radius[ 'value' ],
 				'confidence' => $this->calculate_confidence( $radius ),
 				'sources'    => $this->build_sources_array( $radius ),
 			);
@@ -1170,8 +1229,8 @@ class Normalizer {
 	 * @return array<string, array>
 	 */
 	private function normalize_shadows(): array {
-		$shadows = $this->raw_tokens['shadows'] ?? array();
-		usort( $shadows, fn( $a, $b ) => $b['count'] <=> $a['count'] );
+		$shadows = $this->raw_tokens[ 'shadows' ] ?? array();
+		usort( $shadows, fn( $a, $b ) => $b[ 'count' ] <=> $a[ 'count' ] );
 
 		$normalized = array();
 		$index      = 1;
@@ -1181,9 +1240,9 @@ class Normalizer {
 				break;
 			}
 
-			if ( 'none' !== strtolower( trim( $shadow['value'] ) ) ) {
+			if ( 'none' !== strtolower( trim( $shadow[ 'value' ] ) ) ) {
 				$normalized[ (string) $index ] = array(
-					'value'      => $shadow['value'],
+					'value'      => $shadow[ 'value' ],
 					'confidence' => $this->calculate_confidence( $shadow ),
 					'sources'    => $this->build_sources_array( $shadow ),
 				);
@@ -1200,15 +1259,15 @@ class Normalizer {
 	 * @return array<string, array>
 	 */
 	private function normalize_borders(): array {
-		$borders = $this->raw_tokens['borders'] ?? array();
-		usort( $borders, fn( $a, $b ) => $b['count'] <=> $a['count'] );
+		$borders = $this->raw_tokens[ 'borders' ] ?? array();
+		usort( $borders, fn( $a, $b ) => $b[ 'count' ] <=> $a[ 'count' ] );
 
 		$normalized = array();
 
 		foreach ( $borders as $border ) {
-			if ( 'none' !== strtolower( trim( $border['value'] ) ) ) {
-				$normalized['default'] = array(
-					'value'      => $border['value'],
+			if ( 'none' !== strtolower( trim( $border[ 'value' ] ) ) ) {
+				$normalized[ 'default' ] = array(
+					'value'      => $border[ 'value' ],
 					'confidence' => $this->calculate_confidence( $border ),
 					'sources'    => $this->build_sources_array( $border ),
 				);
@@ -1225,14 +1284,14 @@ class Normalizer {
 	 * @return array<string, array>
 	 */
 	private function normalize_breakpoints(): array {
-		$breakpoints = $this->raw_tokens['breakpoints'] ?? array();
+		$breakpoints = $this->raw_tokens[ 'breakpoints' ] ?? array();
 
 		// Extract min-width values.
 		$min_widths = array();
 		foreach ( $breakpoints as $bp ) {
-			if ( preg_match( '/min-width:\s*([\d.]+)(px|em|rem)/i', $bp['value'], $m ) ) {
-				$px = (float) $m[1];
-				if ( 'em' === $m[2] || 'rem' === $m[2] ) {
+			if ( preg_match( '/min-width:\s*([\d.]+)(px|em|rem)/i', $bp[ 'value' ], $m ) ) {
+				$px = (float) $m[ 1 ];
+				if ( 'em' === $m[ 2 ] || 'rem' === $m[ 2 ] ) {
 					$px *= 16;
 				}
 
@@ -1243,7 +1302,7 @@ class Normalizer {
 			}
 		}
 
-		usort( $min_widths, fn( $a, $b ) => $a['numeric'] <=> $b['numeric'] );
+		usort( $min_widths, fn( $a, $b ) => $a[ 'numeric' ] <=> $b[ 'numeric' ] );
 
 		// Map to sm, md, lg, xl.
 		$sizes      = array( 'sm', 'md', 'lg', 'xl' );
@@ -1255,9 +1314,9 @@ class Normalizer {
 			}
 
 			$normalized[ $sizes[ $index ] ] = array(
-				'value'      => $bp['original']['value'],
-				'confidence' => $this->calculate_confidence( $bp['original'] ),
-				'sources'    => $this->build_sources_array( $bp['original'] ),
+				'value'      => $bp[ 'original' ][ 'value' ],
+				'confidence' => $this->calculate_confidence( $bp[ 'original' ] ),
+				'sources'    => $this->build_sources_array( $bp[ 'original' ] ),
 			);
 		}
 
@@ -1302,23 +1361,23 @@ class Normalizer {
 
 			foreach ( $tokens as $token ) {
 				// Skip malformed tokens.
-				if ( ! is_array( $token ) || ! isset( $token['sampleSelectors'] ) || ! is_array( $token['sampleSelectors'] ) ) {
+				if ( ! is_array( $token ) || ! isset( $token[ 'sampleSelectors' ] ) || ! is_array( $token[ 'sampleSelectors' ] ) ) {
 					continue;
 				}
 
-				foreach ( $token['sampleSelectors'] as $selector ) {
+				foreach ( $token[ 'sampleSelectors' ] as $selector ) {
 					if ( isset( $seen[ $selector ] ) ) {
-						$selectors[ $seen[ $selector ] ]['count'] += $token['count'] ?? 1;
+						$selectors[ $seen[ $selector ] ][ 'count' ] += $token[ 'count' ] ?? 1;
 						continue;
 					}
 
 					$role = $this->determine_selector_role( $selector );
 
-					$seen[ $selector ]    = count( $selectors );
-					$selectors[] = array(
+					$seen[ $selector ] = count( $selectors );
+					$selectors[]       = array(
 						'selector'   => $selector,
-						'count'      => $token['count'] ?? 1,
-						'files'      => $token['files'] ?? array(),
+						'count'      => $token[ 'count' ] ?? 1,
+						'files'      => $token[ 'files' ] ?? array(),
 						'likelyRole' => $role,
 					);
 				}
@@ -1326,7 +1385,7 @@ class Normalizer {
 		}
 
 		// Sort by count.
-		usort( $selectors, fn( $a, $b ) => $b['count'] <=> $a['count'] );
+		usort( $selectors, fn( $a, $b ) => $b[ 'count' ] <=> $a[ 'count' ] );
 
 		return array_slice( $selectors, 0, 50 );
 	}
@@ -1443,15 +1502,15 @@ class Normalizer {
 			}
 
 			foreach ( $tokens as $token ) {
-				if ( ! is_array( $token ) || ! isset( $token['sampleSelectors'] ) || ! is_array( $token['sampleSelectors'] ) ) {
+				if ( ! is_array( $token ) || ! isset( $token[ 'sampleSelectors' ] ) || ! is_array( $token[ 'sampleSelectors' ] ) ) {
 					continue;
 				}
 
-				foreach ( $token['sampleSelectors'] as $selector ) {
+				foreach ( $token[ 'sampleSelectors' ] as $selector ) {
 					foreach ( $patterns as $pattern ) {
 						if ( stripos( $selector, $pattern ) !== false ) {
 							++$matches;
-							$properties += $token['count'] ?? 1;
+							$properties += $token[ 'count' ] ?? 1;
 							break 2;
 						}
 					}
@@ -1489,11 +1548,11 @@ class Normalizer {
 			}
 
 			foreach ( $tokens as $token ) {
-				if ( ! is_array( $token ) || ! isset( $token['sampleSelectors'] ) || ! is_array( $token['sampleSelectors'] ) ) {
+				if ( ! is_array( $token ) || ! isset( $token[ 'sampleSelectors' ] ) || ! is_array( $token[ 'sampleSelectors' ] ) ) {
 					continue;
 				}
 
-				foreach ( $token['sampleSelectors'] as $selector ) {
+				foreach ( $token[ 'sampleSelectors' ] as $selector ) {
 					foreach ( $patterns as $pattern ) {
 						if ( stripos( $selector, $pattern ) !== false && ! in_array( $selector, $matches, true ) ) {
 							$matches[] = $selector;
@@ -1531,7 +1590,7 @@ class Normalizer {
 		$confidence = 0.5;
 
 		// Boost for theme.json source.
-		$selectors = $token['sampleSelectors'] ?? array();
+		$selectors = $token[ 'sampleSelectors' ] ?? array();
 		if ( ! is_array( $selectors ) ) {
 			return $confidence;
 		}
@@ -1543,14 +1602,14 @@ class Normalizer {
 		}
 
 		// Boost for high count.
-		if ( $token['count'] > 50 ) {
+		if ( $token[ 'count' ] > 50 ) {
 			$confidence += 0.2;
-		} elseif ( $token['count'] > 20 ) {
+		} elseif ( $token[ 'count' ] > 20 ) {
 			$confidence += 0.1;
 		}
 
 		// Boost for multiple files.
-		if ( count( $token['files'] ) > 2 ) {
+		if ( count( $token[ 'files' ] ) > 2 ) {
 			$confidence += 0.1;
 		}
 
@@ -1565,7 +1624,7 @@ class Normalizer {
 	 */
 	private function build_sources_array( array $token ): array {
 		$sources   = array();
-		$selectors = $token['sampleSelectors'] ?? array();
+		$selectors = $token[ 'sampleSelectors' ] ?? array();
 
 		if ( ! is_array( $selectors ) ) {
 			return $sources;
@@ -1575,13 +1634,13 @@ class Normalizer {
 			if ( str_starts_with( $selector, 'theme.json:' ) ) {
 				$sources[] = array(
 					'type'    => 'theme.json',
-					'path'    => $token['files'][0] ?? 'theme.json',
+					'path'    => $token[ 'files' ][ 0 ] ?? 'theme.json',
 					'locator' => $selector,
 				);
 			} else {
 				$sources[] = array(
 					'type'    => 'css',
-					'path'    => $token['files'][0] ?? '',
+					'path'    => $token[ 'files' ][ 0 ] ?? '',
 					'locator' => $selector,
 				);
 			}

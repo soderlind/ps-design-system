@@ -9,6 +9,9 @@ declare(strict_types=1);
 
 namespace Soderlind\DesignSystem;
 
+use Soderlind\DesignSystem\Enums\Provider;
+use Soderlind\DesignSystem\Enums\Scope;
+
 /**
  * Handles admin interface and AJAX endpoints.
  */
@@ -122,30 +125,30 @@ class Admin {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'ps_ds_nonce' ),
 				'i18n'    => array(
-					'starting'          => __( 'Starting...', 'ps-design-system' ),
-					'generate'          => __( 'Generate Design System', 'ps-design-system' ),
-					'selectTheme'       => __( 'Please select a theme.', 'ps-design-system' ),
-					'selectProvider'    => __( 'Please select a provider.', 'ps-design-system' ),
-					'unknownError'      => __( 'An unknown error occurred.', 'ps-design-system' ),
-					'networkError'      => __( 'Network error. Please try again.', 'ps-design-system' ),
-					'jobFailed'         => __( 'Job failed.', 'ps-design-system' ),
-					'statusPending'     => __( 'Pending...', 'ps-design-system' ),
-					'statusExtracting'  => __( 'Extracting tokens...', 'ps-design-system' ),
-					'statusNormalizing' => __( 'Normalizing...', 'ps-design-system' ),
+					'starting'           => __( 'Starting...', 'ps-design-system' ),
+					'generate'           => __( 'Generate Design System', 'ps-design-system' ),
+					'selectTheme'        => __( 'Please select a theme.', 'ps-design-system' ),
+					'selectProvider'     => __( 'Please select a provider.', 'ps-design-system' ),
+					'unknownError'       => __( 'An unknown error occurred.', 'ps-design-system' ),
+					'networkError'       => __( 'Network error. Please try again.', 'ps-design-system' ),
+					'jobFailed'          => __( 'Job failed.', 'ps-design-system' ),
+					'statusPending'      => __( 'Pending...', 'ps-design-system' ),
+					'statusExtracting'   => __( 'Extracting tokens...', 'ps-design-system' ),
+					'statusNormalizing'  => __( 'Normalizing...', 'ps-design-system' ),
 					'statusSynthesizing' => __( 'AI Synthesis...', 'ps-design-system' ),
-					'statusComplete'    => __( 'Complete!', 'ps-design-system' ),
-					'chunkProgress'     => __( 'Chunk %1$d of %2$d', 'ps-design-system' ),
-					'aiProcessing'      => __( 'Processing with AI...', 'ps-design-system' ),
-					'downloadTokens'    => __( 'Tokens', 'ps-design-system' ),
-					'downloadFull'      => __( 'Design System', 'ps-design-system' ),
+					'statusComplete'     => __( 'Complete!', 'ps-design-system' ),
+					'chunkProgress'      => __( 'Chunk %1$d of %2$d', 'ps-design-system' ),
+					'aiProcessing'       => __( 'Processing with AI...', 'ps-design-system' ),
+					'downloadTokens'     => __( 'Tokens', 'ps-design-system' ),
+					'downloadFull'       => __( 'Design System', 'ps-design-system' ),
 					'downloadStyleguide' => __( 'Styleguide', 'ps-design-system' ),
 					'downloadExtraction' => __( 'Extraction', 'ps-design-system' ),
-					'downloadError'     => __( 'Download failed.', 'ps-design-system' ),
-					'confirmDelete'     => __( 'Are you sure you want to delete this job?', 'ps-design-system' ),
-					'deleteError'       => __( 'Failed to delete job.', 'ps-design-system' ),
-					'settingsSaved'     => __( 'Settings saved.', 'ps-design-system' ),
-					'saveError'         => __( 'Failed to save settings.', 'ps-design-system' ),
-					'configured'        => __( 'Configured', 'ps-design-system' ),
+					'downloadError'      => __( 'Download failed.', 'ps-design-system' ),
+					'confirmDelete'      => __( 'Are you sure you want to delete this job?', 'ps-design-system' ),
+					'deleteError'        => __( 'Failed to delete job.', 'ps-design-system' ),
+					'settingsSaved'      => __( 'Settings saved.', 'ps-design-system' ),
+					'saveError'          => __( 'Failed to save settings.', 'ps-design-system' ),
+					'configured'         => __( 'Configured', 'ps-design-system' ),
 				),
 			)
 		);
@@ -169,6 +172,14 @@ class Admin {
 	public function render_history_page(): void {
 		$job_manager = Job_Manager::get_instance();
 		$jobs        = $job_manager->get_jobs( array( 'limit' => 50 ) );
+		$outputs_by_job = array();
+
+		foreach ( $jobs as $job ) {
+			$outputs = $job_manager->get_outputs( (int) $job->id );
+			foreach ( $outputs as $output ) {
+				$outputs_by_job[ $job->id ][ $output->file_type ] = true;
+			}
+		}
 
 		include PS_DS_PLUGIN_DIR . 'templates/admin-history.php';
 	}
@@ -216,10 +227,10 @@ class Admin {
 			wp_send_json_error( array( 'message' => 'Unauthorized' ), 403 );
 		}
 
-		$theme_slug        = sanitize_text_field( wp_unslash( $_POST['theme'] ?? '' ) );
-		$scope             = sanitize_text_field( wp_unslash( $_POST['scope'] ?? 'tokens-components' ) );
-		$provider          = sanitize_text_field( wp_unslash( $_POST['provider'] ?? 'openai' ) );
-		$include_styleguide = ! empty( $_POST['include_styleguide'] );
+		$theme_slug         = sanitize_text_field( wp_unslash( $_POST[ 'theme' ] ?? '' ) );
+		$scope              = sanitize_text_field( wp_unslash( $_POST[ 'scope' ] ?? 'tokens-components' ) );
+		$provider           = sanitize_text_field( wp_unslash( $_POST[ 'provider' ] ?? 'openai' ) );
+		$include_styleguide = ! empty( $_POST[ 'include_styleguide' ] );
 
 		if ( empty( $theme_slug ) ) {
 			wp_send_json_error( array( 'message' => 'Theme is required.' ), 400 );
@@ -231,11 +242,20 @@ class Admin {
 			wp_send_json_error( array( 'message' => 'Theme not found.' ), 404 );
 		}
 
+		// Validate scope and provider against enums.
+		if ( ! Scope::tryFrom( $scope ) ) {
+			wp_send_json_error( array( 'message' => 'Invalid scope.' ), 400 );
+		}
+
+		if ( ! Provider::tryFrom( $provider ) ) {
+			wp_send_json_error( array( 'message' => 'Invalid provider.' ), 400 );
+		}
+
 		// Check provider is configured.
 		$settings  = Settings::get_instance();
 		$providers = $settings->get_available_providers();
 
-		if ( ! isset( $providers[ $provider ] ) || ! $providers[ $provider ]['configured'] ) {
+		if ( ! isset( $providers[ $provider ] ) || ! $providers[ $provider ][ 'configured' ] ) {
 			wp_send_json_error(
 				array( 'message' => 'Selected provider is not configured. Please add API keys in Settings.' ),
 				400
@@ -275,7 +295,7 @@ class Admin {
 			wp_send_json_error( array( 'message' => 'Unauthorized' ), 403 );
 		}
 
-		$job_id = absint( $_POST['job_id'] ?? 0 );
+		$job_id = absint( $_POST[ 'job_id' ] ?? 0 );
 
 		if ( ! $job_id ) {
 			wp_send_json_error( array( 'message' => 'Job ID is required.' ), 400 );
@@ -298,7 +318,7 @@ class Admin {
 				Job_Manager::STATUS_SYNTHESIZING => 80,
 				Job_Manager::STATUS_COMPLETE     => 100,
 				Job_Manager::STATUS_FAILED       => 0,
-				default                           => 0,
+				default                          => 0,
 			};
 		}
 
@@ -315,10 +335,12 @@ class Admin {
 
 		wp_send_json_success(
 			array(
+				'job_id'          => $job_id,
 				'status'           => $job->status,
 				'progress'         => round( $progress ),
 				'completed_chunks' => $job->completed_chunks,
 				'total_chunks'     => $job->total_chunks,
+				'current_chunk'    => min( $job->completed_chunks + 1, max( 1, $job->total_chunks ) ),
 				'error'            => $job->error_message,
 				'outputs'          => $outputs,
 			)
@@ -386,7 +408,7 @@ class Admin {
 			wp_send_json_error( array( 'message' => 'Unauthorized' ), 403 );
 		}
 
-		$job_id = absint( $_POST['job_id'] ?? 0 );
+		$job_id = absint( $_POST[ 'job_id' ] ?? 0 );
 
 		if ( ! $job_id ) {
 			wp_send_json_error( array( 'message' => 'Job ID is required.' ), 400 );
@@ -407,7 +429,7 @@ class Admin {
 	 */
 	public function ajax_download_file(): void {
 		// Verify nonce from query string.
-		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['nonce'] ?? '' ) ), 'ps_ds_nonce' ) ) {
+		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET[ 'nonce' ] ?? '' ) ), 'ps_ds_nonce' ) ) {
 			wp_die( 'Invalid nonce.' );
 		}
 
@@ -415,8 +437,8 @@ class Admin {
 			wp_die( 'Unauthorized' );
 		}
 
-		$job_id = absint( $_GET['job_id'] ?? 0 );
-		$type   = sanitize_text_field( wp_unslash( $_GET['type'] ?? '' ) );
+		$job_id = absint( $_GET[ 'job_id' ] ?? 0 );
+		$type   = sanitize_text_field( wp_unslash( $_GET[ 'type' ] ?? '' ) );
 
 		if ( ! $job_id || ! $type ) {
 			wp_die( 'Missing parameters.' );
@@ -432,9 +454,9 @@ class Admin {
 
 				// Determine content type.
 				$content_type = match ( pathinfo( $filename, PATHINFO_EXTENSION ) ) {
-					'json' => 'application/json',
-					'html' => 'text/html',
-					'md'   => 'text/markdown',
+					'json'  => 'application/json',
+					'html'  => 'text/html',
+					'md'    => 'text/markdown',
 					default => 'text/plain',
 				};
 

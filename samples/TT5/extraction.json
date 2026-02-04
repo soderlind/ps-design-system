@@ -1,0 +1,2886 @@
+{
+    "meta": {
+        "schemaVersion": "1.0",
+        "generatedAt": "2026-02-04T14:14:59+00:00",
+        "theme": {
+            "name": "Twenty Twenty-Five",
+            "version": "1.4",
+            "author": "the WordPress team",
+            "stylesheet": "twentytwentyfive",
+            "template": "twentytwentyfive",
+            "isChildTheme": false,
+            "paths": {
+                "themeRoot": "/Users/persoderlind/Sites/plugins/app/public/wp-content/themes/twentytwentyfive",
+                "childThemeRoot": null
+            }
+        },
+        "site": {
+            "wpVersion": "6.9",
+            "phpVersion": "8.3.23",
+            "locale": "en_US"
+        },
+        "scope": "full-system"
+    },
+    "sources": {
+        "cssFiles": [
+            {
+                "path": "themes/twentytwentyfive/style.css",
+                "hash": "sha256:ab10f0d6e9b481a73c4b8d93735c66eab5d45436a4ab47f6405938c229164736",
+                "bytes": 3009,
+                "role": "style-css"
+            },
+            {
+                "path": "themes/twentytwentyfive/assets/css/editor-style.css",
+                "hash": "sha256:88d55cbf818b1f096163378de3da66db215c9eb19f18a5463fe58e46b4efd240",
+                "bytes": 157,
+                "role": "unknown"
+            }
+        ],
+        "templateFiles": [],
+        "phpFiles": [],
+        "themeJson": {
+            "present": true,
+            "path": "/Users/persoderlind/Sites/plugins/app/public/wp-content/themes/twentytwentyfive/theme.json",
+            "hash": "sha256:4ecb78d5040a3af40740d4c00663b604b70710bc53c0bafa15cdfd6b7a3a7b75"
+        }
+    },
+    "tokens": {
+        "raw": {
+            "colors": [
+                {
+                    "value": "#FFFFFF",
+                    "count": 5,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/05-twilight.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.base",
+                        "variation:Sunrise:color.palette.contrast",
+                        "variation:Noon:color.palette.accent-1",
+                        "variation:Twilight:color.palette.contrast",
+                        "variation:Twilight:color.palette.accent-4"
+                    ]
+                },
+                {
+                    "value": "#111111",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#FFEE58",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.accent-1"
+                    ]
+                },
+                {
+                    "value": "#F6CFF4",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.accent-2"
+                    ]
+                },
+                {
+                    "value": "#503AA8",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.accent-3"
+                    ]
+                },
+                {
+                    "value": "#686868",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.accent-4"
+                    ]
+                },
+                {
+                    "value": "#FBFAF3",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.accent-5"
+                    ]
+                },
+                {
+                    "value": "color-mix(in srgb, currentColor 20%, transparent)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.accent-6"
+                    ]
+                },
+                {
+                    "value": "var:preset|color|base",
+                    "count": 7,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/08-midnight.json",
+                        "themes/twentytwentyfive/styles/01-evening.json",
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/03-dusk.json",
+                        "themes/twentytwentyfive/styles/02-noon.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:color.background",
+                        "styles:elements.button:color.text",
+                        "variation:Midnight:elements.button:color.text",
+                        "variation:Evening:elements.button:color.text",
+                        "variation:Sunrise:elements.button:color.text"
+                    ]
+                },
+                {
+                    "value": "var:preset|color|contrast",
+                    "count": 17,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/08-midnight.json",
+                        "themes/twentytwentyfive/styles/01-evening.json",
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:color.text",
+                        "styles:elements.button:color.background",
+                        "styles:blocks.core/code:color.text",
+                        "styles:blocks.core/comment-date:color.text",
+                        "variation:Midnight:elements.button:color.background"
+                    ]
+                },
+                {
+                    "value": "currentColor",
+                    "count": 5,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.link:color.text",
+                        "styles:blocks.core/quote:border.color",
+                        "styles:blocks.core/separator:border.color",
+                        "variation:Noon:elements.link:color.text",
+                        "variation:Morning:elements.link:color.text"
+                    ]
+                },
+                {
+                    "value": "var:preset|color|accent-5",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/03-dusk.json",
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/code:color.background",
+                        "variation:Sunrise:blocks.core/code:color.background",
+                        "variation:Dusk:blocks.core/code:color.background",
+                        "variation:Morning:blocks.core/code:color.background"
+                    ]
+                },
+                {
+                    "value": "var:preset|color|accent-4",
+                    "count": 5,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/01-evening.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/comment-author-name:color.text",
+                        "styles:blocks.core/post-date:color.text",
+                        "variation:Evening:color.text",
+                        "variation:Noon:color.text",
+                        "variation:Morning:color.text"
+                    ]
+                },
+                {
+                    "value": "var:preset|color|accent-6",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/separator:color.text"
+                    ]
+                },
+                {
+                    "value": "#4433A6",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#79F3B1",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:color.palette.contrast",
+                        "variation:Midnight:color.palette.accent-4"
+                    ]
+                },
+                {
+                    "value": "#5644BC",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:color.palette.accent-1"
+                    ]
+                },
+                {
+                    "value": "#372696",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:color.palette.accent-2"
+                    ]
+                },
+                {
+                    "value": "#251D51",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:color.palette.accent-3"
+                    ]
+                },
+                {
+                    "value": "#E8B7FF",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:color.palette.accent-5"
+                    ]
+                },
+                {
+                    "value": "#79F3B133",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:color.palette.accent-6"
+                    ]
+                },
+                {
+                    "value": "var:preset|color|accent-2",
+                    "count": 9,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json",
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:blocks.core/code:color.background",
+                        "variation:Sunrise:color.text",
+                        "variation:Sunrise:elements.button:color.background",
+                        "variation:Sunrise:blocks.core/code:color.text",
+                        "variation:Sunrise:blocks.core/pullquote:color.text"
+                    ]
+                },
+                {
+                    "value": "#1B1B1B",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/01-evening.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Evening:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#F0F0F0",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/01-evening.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Evening:color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#786D0A",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/01-evening.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Evening:color.palette.accent-1"
+                    ]
+                },
+                {
+                    "value": "#442369",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/01-evening.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Evening:color.palette.accent-2"
+                    ]
+                },
+                {
+                    "value": "#D1D0EA",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/01-evening.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Evening:color.palette.accent-3"
+                    ]
+                },
+                {
+                    "value": "#CBCBCB",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/01-evening.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Evening:color.palette.accent-4"
+                    ]
+                },
+                {
+                    "value": "#353535",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/01-evening.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Evening:color.palette.accent-5"
+                    ]
+                },
+                {
+                    "value": "#FFFFFF33",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/styles/01-evening.json",
+                        "themes/twentytwentyfive/styles/05-twilight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Evening:color.palette.accent-6",
+                        "variation:Twilight:color.palette.accent-6"
+                    ]
+                },
+                {
+                    "value": "#330616",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/07-sunrise.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sunrise:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#F0FDA6",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/07-sunrise.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sunrise:color.palette.accent-1"
+                    ]
+                },
+                {
+                    "value": "#DB9AB1",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/styles/07-sunrise.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sunrise:color.palette.accent-2",
+                        "variation:Sunrise:color.palette.accent-4"
+                    ]
+                },
+                {
+                    "value": "#C1E4E7",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/07-sunrise.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sunrise:color.palette.accent-3"
+                    ]
+                },
+                {
+                    "value": "#4A1628",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/07-sunrise.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sunrise:color.palette.accent-5"
+                    ]
+                },
+                {
+                    "value": "#DB9AB133",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/07-sunrise.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sunrise:color.palette.accent-6"
+                    ]
+                },
+                {
+                    "value": "#E2E2E2",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#3B3B3B",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#F5EDFF",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:color.palette.accent-1"
+                    ]
+                },
+                {
+                    "value": "#650DD4",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:color.palette.accent-2"
+                    ]
+                },
+                {
+                    "value": "#191919",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:color.palette.accent-3",
+                        "variation:Noon:color.palette.contrast",
+                        "variation:Noon:color.palette.accent-3",
+                        "variation:Morning:color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#5F5F5F",
+                    "count": 3,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:color.palette.accent-4",
+                        "variation:Noon:color.palette.accent-4",
+                        "variation:Morning:color.palette.accent-4"
+                    ]
+                },
+                {
+                    "value": "#DBDBDB",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:color.palette.accent-5"
+                    ]
+                },
+                {
+                    "value": "#3B3B3B33",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:color.palette.accent-6"
+                    ]
+                },
+                {
+                    "value": "transparent",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:elements.button:border.color"
+                    ]
+                },
+                {
+                    "value": "var:preset|color|accent-3",
+                    "count": 7,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json",
+                        "themes/twentytwentyfive/styles/02-noon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:elements.heading:color.text",
+                        "variation:Dusk:elements.link:color.text",
+                        "variation:Dusk:blocks.core/site-title:color.text",
+                        "variation:Noon:elements.heading:color.text",
+                        "variation:Noon:blocks.core/post-title:color.text"
+                    ]
+                },
+                {
+                    "value": "var:preset|color|black",
+                    "count": 3,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:blocks.core/code:color.text",
+                        "variation:Dusk:blocks.core/pullquote:color.text",
+                        "variation:Dusk:blocks.core/quote:color.text"
+                    ]
+                },
+                {
+                    "value": "#F8F7F5",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/02-noon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Noon:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#F5B684",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/02-noon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Noon:color.palette.accent-2"
+                    ]
+                },
+                {
+                    "value": "#F1EEE9",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/02-noon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Noon:color.palette.accent-5"
+                    ]
+                },
+                {
+                    "value": "#19191933",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Noon:color.palette.accent-6",
+                        "variation:Morning:color.palette.accent-6"
+                    ]
+                },
+                {
+                    "value": "#131313",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/05-twilight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Twilight:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#4B52FF",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/05-twilight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Twilight:color.palette.accent-1"
+                    ]
+                },
+                {
+                    "value": "#FF7A5C",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/05-twilight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Twilight:color.palette.accent-2"
+                    ]
+                },
+                {
+                    "value": "#252525",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/styles/05-twilight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Twilight:color.palette.accent-3",
+                        "variation:Twilight:color.palette.accent-5"
+                    ]
+                },
+                {
+                    "value": "#DFDCD7",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Morning:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#7A9BDB",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Morning:color.palette.accent-1"
+                    ]
+                },
+                {
+                    "value": "#F7E6FF",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Morning:color.palette.accent-2"
+                    ]
+                },
+                {
+                    "value": "#182949",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Morning:color.palette.accent-3"
+                    ]
+                },
+                {
+                    "value": "#D7D3CC",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Morning:color.palette.accent-5"
+                    ]
+                },
+                {
+                    "value": "var:preset|color|accent-1",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Morning:elements.button:color.background"
+                    ]
+                },
+                {
+                    "value": "#DAE7BD",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Afternoon:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#516028",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Afternoon:color.palette.contrast",
+                        "variation:Afternoon:color.palette.accent-4"
+                    ]
+                },
+                {
+                    "value": "#C7F642",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Afternoon:color.palette.accent-1"
+                    ]
+                },
+                {
+                    "value": "#EBF6D3",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Afternoon:color.palette.accent-2",
+                        "variation:Afternoon:color.palette.accent-5"
+                    ]
+                },
+                {
+                    "value": "#303D10",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Afternoon:color.palette.accent-3"
+                    ]
+                },
+                {
+                    "value": "#51602833",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Afternoon:color.palette.accent-6"
+                    ]
+                }
+            ],
+            "fontFamilies": [
+                {
+                    "value": "Manrope, sans-serif",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/05-twilight.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontFamilies.manrope",
+                        "variation:Twilight:typography.fontFamilies.manrope"
+                    ]
+                },
+                {
+                    "value": "\"Fira Code\", monospace",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontFamilies.fira-code",
+                        "variation:Dusk:typography.fontFamilies.fira-code"
+                    ]
+                },
+                {
+                    "value": "var:preset|font-family|manrope",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:typography.fontFamily"
+                    ]
+                },
+                {
+                    "value": "var:preset|font-family|fira-code",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/code:typography.fontFamily",
+                        "variation:Dusk:typography.fontFamily",
+                        "variation:Dusk:elements.button:typography.fontFamily",
+                        "variation:Dusk:blocks.core/quote:typography.fontFamily"
+                    ]
+                },
+                {
+                    "value": "Literata, serif",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json",
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:typography.fontFamilies.literata",
+                        "variation:Sunrise:typography.fontFamilies.literata",
+                        "variation:Noon:typography.fontFamilies.literata",
+                        "variation:Morning:typography.fontFamilies.literata"
+                    ]
+                },
+                {
+                    "value": "\"Fira Sans\", sans-serif",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:typography.fontFamilies.fira-sans"
+                    ]
+                },
+                {
+                    "value": "var:preset|font-family|fira-sans",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:typography.fontFamily"
+                    ]
+                },
+                {
+                    "value": "var:preset|font-family|literata",
+                    "count": 8,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json",
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:elements.button:typography.fontFamily",
+                        "variation:Midnight:elements.heading:typography.fontFamily",
+                        "variation:Midnight:blocks.core/pullquote:typography.fontFamily",
+                        "variation:Midnight:blocks.core/site-title:typography.fontFamily",
+                        "variation:Sunrise:typography.fontFamily"
+                    ]
+                },
+                {
+                    "value": "Platypi",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sunrise:typography.fontFamilies.platypi",
+                        "variation:Afternoon:typography.fontFamilies.platypi"
+                    ]
+                },
+                {
+                    "value": "var:preset|font-family|platypi",
+                    "count": 6,
+                    "files": [
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sunrise:elements.button:typography.fontFamily",
+                        "variation:Sunrise:elements.heading:typography.fontFamily",
+                        "variation:Sunrise:blocks.core/pullquote:typography.fontFamily",
+                        "variation:Sunrise:blocks.core/site-title:typography.fontFamily",
+                        "variation:Afternoon:elements.heading:typography.fontFamily"
+                    ]
+                },
+                {
+                    "value": "Vollkorn, serif",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:typography.fontFamilies.vollkorn"
+                    ]
+                },
+                {
+                    "value": "var:preset|font-family|vollkorn",
+                    "count": 3,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:elements.heading:typography.fontFamily",
+                        "variation:Dusk:blocks.core/pullquote:typography.fontFamily",
+                        "variation:Dusk:blocks.core/site-title:typography.fontFamily"
+                    ]
+                },
+                {
+                    "value": "Beiruti, sans-serif",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/02-noon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Noon:typography.fontFamilies.beiruti"
+                    ]
+                },
+                {
+                    "value": "var:preset|font-family|beiruti",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfive/styles/02-noon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Noon:elements.heading:typography.fontFamily",
+                        "variation:Noon:blocks.core/button:typography.fontFamily",
+                        "variation:Noon:blocks.core/pullquote:typography.fontFamily",
+                        "variation:Noon:blocks.core/site-title:typography.fontFamily"
+                    ]
+                },
+                {
+                    "value": "\"Roboto Slab\", serif",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/05-twilight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Twilight:typography.fontFamilies.roboto-slab"
+                    ]
+                },
+                {
+                    "value": "var:preset|font-family|roboto-slab",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/styles/05-twilight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Twilight:elements.heading:typography.fontFamily",
+                        "variation:Twilight:blocks.core/pullquote:typography.fontFamily"
+                    ]
+                },
+                {
+                    "value": "\"Ysabeau Office\", sans-serif",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/styles/06-morning.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Morning:typography.fontFamilies.ysabeau-office",
+                        "variation:Afternoon:typography.fontFamilies.ysabeau-office"
+                    ]
+                },
+                {
+                    "value": "var:preset|font-family|ysabeau-office",
+                    "count": 5,
+                    "files": [
+                        "themes/twentytwentyfive/styles/06-morning.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Morning:typography.fontFamily",
+                        "variation:Morning:blocks.core/site-title:typography.fontFamily",
+                        "variation:Afternoon:typography.fontFamily",
+                        "variation:Afternoon:elements.button:typography.fontFamily",
+                        "variation:Afternoon:blocks.core/site-title:typography.fontFamily"
+                    ]
+                }
+            ],
+            "fontSizes": [
+                {
+                    "value": "0.875rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.small"
+                    ]
+                },
+                {
+                    "value": "1rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.medium"
+                    ]
+                },
+                {
+                    "value": "1.38rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.large"
+                    ]
+                },
+                {
+                    "value": "1.75rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.x-large"
+                    ]
+                },
+                {
+                    "value": "2.15rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.xx-large"
+                    ]
+                },
+                {
+                    "value": "var:preset|font-size|large",
+                    "count": 7,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/05-twilight.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:typography.fontSize",
+                        "styles:elements.h3:typography.fontSize",
+                        "styles:blocks.core/quote:typography.fontSize",
+                        "variation:Noon:elements.h4:typography.fontSize",
+                        "variation:Twilight:blocks.core/navigation:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var:preset|font-size|medium",
+                    "count": 27,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/08-midnight.json",
+                        "themes/twentytwentyfive/styles/03-dusk.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/06-morning.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.button:typography.fontSize",
+                        "styles:elements.h4:typography.fontSize",
+                        "styles:blocks.core/code:typography.fontSize",
+                        "styles:blocks.core/comment-content:typography.fontSize",
+                        "styles:blocks.core/post-comments-form:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var:preset|font-size|small",
+                    "count": 14,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/05-twilight.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.caption:typography.fontSize",
+                        "styles:elements.h5:typography.fontSize",
+                        "styles:elements.h6:typography.fontSize",
+                        "styles:blocks.core/comment-author-name:typography.fontSize",
+                        "styles:blocks.core/comment-date:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var:preset|font-size|xx-large",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/05-twilight.json",
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.h1:typography.fontSize",
+                        "styles:blocks.core/pullquote:typography.fontSize",
+                        "variation:Twilight:blocks.core/pullquote:typography.fontSize",
+                        "variation:Morning:blocks.core/pullquote:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var:preset|font-size|x-large",
+                    "count": 5,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/08-midnight.json",
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.h2:typography.fontSize",
+                        "variation:Midnight:blocks.core/site-title:typography.fontSize",
+                        "variation:Sunrise:blocks.core/pullquote:typography.fontSize",
+                        "variation:Dusk:blocks.core/pullquote:typography.fontSize",
+                        "variation:Dusk:blocks.core/site-title:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "1.5rem",
+                    "count": 3,
+                    "files": [
+                        "themes/twentytwentyfive/styles/07-sunrise.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sunrise:typography.fontSize",
+                        "variation:Sunrise:elements.button:typography.fontSize",
+                        "variation:Sunrise:blocks.core/quote:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "1.25rem",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sunrise:blocks.core/navigation:typography.fontSize",
+                        "variation:Morning:blocks.core/navigation:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "30px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/07-sunrise.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sunrise:blocks.core/site-title:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "48px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:elements.h1:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "38px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:elements.h2:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "32px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:elements.h3:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "28px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:elements.h4:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "24px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:elements.h5:typography.fontSize"
+                    ]
+                }
+            ],
+            "fontWeights": [
+                {
+                    "value": "300",
+                    "count": 13,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/08-midnight.json",
+                        "themes/twentytwentyfive/styles/03-dusk.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/05-twilight.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:typography.fontWeight",
+                        "styles:blocks.core/code:typography.fontWeight",
+                        "styles:blocks.core/quote:typography.fontWeight",
+                        "styles:blocks.core/pullquote:typography.fontWeight",
+                        "variation:Midnight:blocks.core/query-pagination:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "700",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.h6:typography.fontWeight",
+                        "styles:blocks.core/site-title:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "400",
+                    "count": 8,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/08-midnight.json",
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/03-dusk.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.heading:typography.fontWeight",
+                        "variation:Midnight:elements.button:typography.fontWeight",
+                        "variation:Sunrise:blocks.core/post-terms:typography.fontWeight",
+                        "variation:Dusk:elements.button:typography.fontWeight",
+                        "variation:Dusk:blocks.core/post-title:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "600",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/post-terms:typography.fontWeight",
+                        "variation:Sunrise:blocks.core/quote:typography.fontWeight",
+                        "variation:Noon:blocks.core/site-title:typography.fontWeight",
+                        "variation:Afternoon:elements.button:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "500",
+                    "count": 6,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/03-dusk.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/05-twilight.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/query-pagination:typography.fontWeight",
+                        "variation:Dusk:blocks.core/quote:typography.fontWeight",
+                        "variation:Noon:elements.heading:typography.fontWeight",
+                        "variation:Noon:blocks.core/pullquote:typography.fontWeight",
+                        "variation:Twilight:elements.button:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "200",
+                    "count": 5,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json",
+                        "themes/twentytwentyfive/styles/05-twilight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:elements.heading:typography.fontWeight",
+                        "variation:Midnight:elements.h6:typography.fontWeight",
+                        "variation:Midnight:blocks.core/post-title:typography.fontWeight",
+                        "variation:Midnight:blocks.core/pullquote:typography.fontWeight",
+                        "variation:Twilight:blocks.core/pullquote:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "800",
+                    "count": 5,
+                    "files": [
+                        "themes/twentytwentyfive/styles/07-sunrise.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sunrise:elements.button:typography.fontWeight",
+                        "variation:Sunrise:elements.heading:typography.fontWeight",
+                        "variation:Sunrise:blocks.core/post-title:typography.fontWeight",
+                        "variation:Sunrise:blocks.core/pullquote:typography.fontWeight",
+                        "variation:Sunrise:blocks.core/site-title:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "900",
+                    "count": 5,
+                    "files": [
+                        "themes/twentytwentyfive/styles/06-morning.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Morning:elements.button:typography.fontWeight",
+                        "variation:Morning:elements.heading:typography.fontWeight",
+                        "variation:Morning:elements.h6:typography.fontWeight",
+                        "variation:Morning:blocks.core/post-title:typography.fontWeight",
+                        "variation:Morning:blocks.core/query-title:typography.fontWeight"
+                    ]
+                }
+            ],
+            "lineHeights": [
+                {
+                    "value": "1.4",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:typography.lineHeight",
+                        "styles:elements.caption:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.125",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.heading:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.2",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/05-twilight.json",
+                        "themes/twentytwentyfive/styles/06-morning.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/pullquote:typography.lineHeight",
+                        "variation:Twilight:elements.heading:typography.lineHeight",
+                        "variation:Morning:elements.heading:typography.lineHeight",
+                        "variation:Afternoon:blocks.core/heading:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.6",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/02-noon.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/search:typography.lineHeight",
+                        "variation:Noon:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.5",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json",
+                        "themes/twentytwentyfive/styles/03-dusk.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:typography.lineHeight",
+                        "variation:Midnight:blocks.core/quote:typography.lineHeight",
+                        "variation:Dusk:typography.lineHeight",
+                        "variation:Afternoon:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.24",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:elements.heading:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.3",
+                    "count": 3,
+                    "files": [
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sunrise:typography.lineHeight",
+                        "variation:Noon:blocks.core/list:typography.lineHeight",
+                        "variation:Afternoon:blocks.core/list:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.02",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/02-noon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Noon:elements.heading:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/02-noon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Noon:blocks.core/pullquote:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.1",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Afternoon:blocks.core/pullquote:typography.lineHeight"
+                    ]
+                }
+            ],
+            "spacing": [
+                {
+                    "value": "10px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.20"
+                    ]
+                },
+                {
+                    "value": "20px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.30"
+                    ]
+                },
+                {
+                    "value": "30px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.40"
+                    ]
+                },
+                {
+                    "value": "clamp(30px, 5vw, 50px)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.50"
+                    ]
+                },
+                {
+                    "value": "clamp(30px, 7vw, 70px)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.60"
+                    ]
+                },
+                {
+                    "value": "clamp(50px, 7vw, 90px)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.70"
+                    ]
+                },
+                {
+                    "value": "clamp(70px, 10vw, 140px)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.80"
+                    ]
+                },
+                {
+                    "value": "var:preset|spacing|50",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:spacing.padding.right",
+                        "styles:spacing.padding.left"
+                    ]
+                },
+                {
+                    "value": "1.2rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:spacing.blockGap"
+                    ]
+                },
+                {
+                    "value": "1rem",
+                    "count": 8,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json",
+                        "themes/twentytwentyfive/styles/08-midnight.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.button:spacing.padding.top",
+                        "styles:elements.button:spacing.padding.bottom",
+                        "variation:Midnight:elements.button:spacing.padding.top",
+                        "variation:Midnight:elements.button:spacing.padding.right",
+                        "variation:Midnight:elements.button:spacing.padding.bottom"
+                    ]
+                },
+                {
+                    "value": "2.25rem",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.button:spacing.padding.right",
+                        "styles:elements.button:spacing.padding.left"
+                    ]
+                },
+                {
+                    "value": "var:preset|spacing|40",
+                    "count": 10,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/code:spacing.padding.top",
+                        "styles:blocks.core/code:spacing.padding.right",
+                        "styles:blocks.core/code:spacing.padding.bottom",
+                        "styles:blocks.core/code:spacing.padding.left",
+                        "styles:blocks.core/post-comments-form:spacing.padding.top"
+                    ]
+                },
+                {
+                    "value": "5px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/comment-author-name:spacing.margin.top"
+                    ]
+                },
+                {
+                    "value": "0px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/comment-author-name:spacing.margin.bottom"
+                    ]
+                },
+                {
+                    "value": "var:preset|spacing|30",
+                    "count": 6,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/comment-content:spacing.margin.top",
+                        "styles:blocks.core/comment-content:spacing.margin.bottom",
+                        "styles:blocks.core/quote:spacing.padding.top",
+                        "styles:blocks.core/quote:spacing.padding.bottom",
+                        "styles:blocks.core/pullquote:spacing.padding.top"
+                    ]
+                },
+                {
+                    "value": "0",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/quote:spacing.margin.right",
+                        "styles:blocks.core/quote:spacing.margin.left"
+                    ]
+                },
+                {
+                    "value": "0.6rem",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfive/styles/01-evening.json",
+                        "themes/twentytwentyfive/styles/02-noon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Evening:elements.button:spacing.padding.top",
+                        "variation:Evening:elements.button:spacing.padding.bottom",
+                        "variation:Noon:blocks.core/button:spacing.padding.top",
+                        "variation:Noon:blocks.core/button:spacing.padding.bottom"
+                    ]
+                },
+                {
+                    "value": "1.6rem",
+                    "count": 6,
+                    "files": [
+                        "themes/twentytwentyfive/styles/01-evening.json",
+                        "themes/twentytwentyfive/styles/02-noon.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Evening:elements.button:spacing.padding.right",
+                        "variation:Evening:elements.button:spacing.padding.left",
+                        "variation:Noon:blocks.core/button:spacing.padding.right",
+                        "variation:Noon:blocks.core/button:spacing.padding.left",
+                        "variation:Afternoon:blocks.core/button:spacing.padding.right"
+                    ]
+                },
+                {
+                    "value": "0.625rem",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/styles/05-twilight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Twilight:elements.button:spacing.padding.top",
+                        "variation:Twilight:elements.button:spacing.padding.bottom"
+                    ]
+                },
+                {
+                    "value": "1.375rem",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfive/styles/05-twilight.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Twilight:elements.button:spacing.padding.right",
+                        "variation:Twilight:elements.button:spacing.padding.left"
+                    ]
+                }
+            ],
+            "radii": [
+                {
+                    "value": "100px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/avatar:border.radius"
+                    ]
+                },
+                {
+                    "value": "0px",
+                    "count": 5,
+                    "files": [
+                        "themes/twentytwentyfive/styles/08-midnight.json",
+                        "themes/twentytwentyfive/styles/07-sunrise.json",
+                        "themes/twentytwentyfive/styles/06-morning.json",
+                        "themes/twentytwentyfive/styles/04-afternoon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Midnight:elements.button:border.radius",
+                        "variation:Midnight:blocks.core/search:border.radius",
+                        "variation:Sunrise:elements.button:border.radius",
+                        "variation:Morning:elements.button:border.radius",
+                        "variation:Afternoon:blocks.core/button:border.radius"
+                    ]
+                },
+                {
+                    "value": "4px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/03-dusk.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Dusk:elements.button:border.radius"
+                    ]
+                }
+            ],
+            "shadows": [
+                {
+                    "value": "var:preset|shadow|natural",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/styles/02-noon.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Noon:blocks.core/button:shadow"
+                    ]
+                }
+            ],
+            "borders": [
+                {
+                    "value": "0 0 0 2px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/quote:border.width"
+                    ]
+                },
+                {
+                    "value": "0 0 1px 0",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/separator:border.width"
+                    ]
+                }
+            ],
+            "breakpoints": [],
+            "layout": [
+                {
+                    "value": "645px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.layout.contentSize"
+                    ]
+                },
+                {
+                    "value": "1340px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfive/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.layout.wideSize"
+                    ]
+                }
+            ],
+            "presets": {
+                "color.base": "#FFFFFF",
+                "color.contrast": "#111111",
+                "color.accent-1": "#FFEE58",
+                "color.accent-2": "#F6CFF4",
+                "color.accent-3": "#503AA8",
+                "color.accent-4": "#686868",
+                "color.accent-5": "#FBFAF3",
+                "color.accent-6": "color-mix(in srgb, currentColor 20%, transparent)",
+                "font-family.manrope": "Manrope, sans-serif",
+                "font-family.fira-code": "\"Fira Code\", monospace"
+            }
+        },
+        "normalized": {
+            "color": {
+                "background": {
+                    "value": "#FFFFFF",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:color.background"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:elements.button:color.text"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "variation:Midnight:elements.button:color.text"
+                        }
+                    ]
+                },
+                "text": {
+                    "value": "#111111",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:color.text"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:elements.button:color.background"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:blocks.core/code:color.text"
+                        }
+                    ]
+                },
+                "primary": {
+                    "value": "#FFEE58",
+                    "confidence": 0.75,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.color.palette.accent-1"
+                        }
+                    ]
+                }
+            },
+            "typography": {
+                "fontFamily.sans": {
+                    "value": "Manrope, sans-serif",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:typography.fontFamily"
+                        }
+                    ]
+                },
+                "fontFamily.mono": {
+                    "value": "\"Fira Code\", monospace",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:blocks.core/code:typography.fontFamily"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "variation:Dusk:typography.fontFamily"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "variation:Dusk:elements.button:typography.fontFamily"
+                        }
+                    ]
+                },
+                "fontFamily.serif": {
+                    "value": "Literata, serif",
+                    "confidence": 0.59999999999999998,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/styles/08-midnight.json",
+                            "locator": "variation:Midnight:typography.fontFamilies.literata"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/styles/08-midnight.json",
+                            "locator": "variation:Sunrise:typography.fontFamilies.literata"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/styles/08-midnight.json",
+                            "locator": "variation:Noon:typography.fontFamilies.literata"
+                        }
+                    ]
+                },
+                "fontSize.1": {
+                    "value": "0.875rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.small"
+                        }
+                    ]
+                },
+                "fontSize.2": {
+                    "value": "1rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.medium"
+                        }
+                    ]
+                },
+                "fontSize.3": {
+                    "value": "1.38rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.large"
+                        }
+                    ]
+                },
+                "fontSize.4": {
+                    "value": "1.75rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.x-large"
+                        }
+                    ]
+                },
+                "fontSize.5": {
+                    "value": "2.15rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.xx-large"
+                        }
+                    ]
+                },
+                "fontWeight.bold": {
+                    "value": "700",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:elements.h6:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:blocks.core/site-title:typography.fontWeight"
+                        }
+                    ]
+                },
+                "fontWeight.regular": {
+                    "value": "400",
+                    "confidence": 0.59999999999999998,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:elements.heading:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "variation:Midnight:elements.button:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "variation:Sunrise:blocks.core/post-terms:typography.fontWeight"
+                        }
+                    ]
+                },
+                "fontWeight.semibold": {
+                    "value": "600",
+                    "confidence": 0.59999999999999998,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:blocks.core/post-terms:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "variation:Sunrise:blocks.core/quote:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "variation:Noon:blocks.core/site-title:typography.fontWeight"
+                        }
+                    ]
+                },
+                "fontWeight.medium": {
+                    "value": "500",
+                    "confidence": 0.59999999999999998,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:blocks.core/query-pagination:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "variation:Dusk:blocks.core/quote:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "variation:Noon:elements.heading:typography.fontWeight"
+                        }
+                    ]
+                },
+                "lineHeight.body": {
+                    "value": "1.4",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:typography.lineHeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:elements.caption:typography.lineHeight"
+                        }
+                    ]
+                },
+                "lineHeight.heading": {
+                    "value": "1.125",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:elements.heading:typography.lineHeight"
+                        }
+                    ]
+                }
+            },
+            "space": {
+                "1": {
+                    "value": "10px",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.spacing.spacingSizes.20"
+                        }
+                    ]
+                },
+                "2": {
+                    "value": "20px",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.spacing.spacingSizes.30"
+                        }
+                    ]
+                },
+                "3": {
+                    "value": "30px",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.spacing.spacingSizes.40"
+                        }
+                    ]
+                },
+                "4": {
+                    "value": "clamp(30px, 5vw, 50px)",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.spacing.spacingSizes.50"
+                        }
+                    ]
+                },
+                "5": {
+                    "value": "clamp(30px, 7vw, 70px)",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.spacing.spacingSizes.60"
+                        }
+                    ]
+                },
+                "6": {
+                    "value": "clamp(50px, 7vw, 90px)",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.spacing.spacingSizes.70"
+                        }
+                    ]
+                },
+                "7": {
+                    "value": "clamp(70px, 10vw, 140px)",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.spacing.spacingSizes.80"
+                        }
+                    ]
+                }
+            },
+            "radius": {
+                "sm": {
+                    "value": "0px",
+                    "confidence": 0.59999999999999998,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/styles/08-midnight.json",
+                            "locator": "variation:Midnight:elements.button:border.radius"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/styles/08-midnight.json",
+                            "locator": "variation:Midnight:blocks.core/search:border.radius"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/styles/08-midnight.json",
+                            "locator": "variation:Sunrise:elements.button:border.radius"
+                        }
+                    ]
+                },
+                "md": {
+                    "value": "100px",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:blocks.core/avatar:border.radius"
+                        }
+                    ]
+                },
+                "lg": {
+                    "value": "4px",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/styles/03-dusk.json",
+                            "locator": "variation:Dusk:elements.button:border.radius"
+                        }
+                    ]
+                }
+            },
+            "shadow": {
+                "1": {
+                    "value": "var:preset|shadow|natural",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/styles/02-noon.json",
+                            "locator": "variation:Noon:blocks.core/button:shadow"
+                        }
+                    ]
+                }
+            },
+            "border": {
+                "default": {
+                    "value": "0 0 0 2px",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "styles:blocks.core/quote:border.width"
+                        }
+                    ]
+                }
+            },
+            "breakpoint": [],
+            "layout": {
+                "maxContentWidth": {
+                    "value": "645px",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.layout.contentSize"
+                        }
+                    ]
+                },
+                "maxWideWidth": {
+                    "value": "1340px",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfive/theme.json",
+                            "locator": "theme.json:settings.layout.wideSize"
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "inventory": {
+        "selectors": [
+            {
+                "selector": "styles:elements.button:typography.fontSize",
+                "count": 27,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "styles:elements.h4:typography.fontSize",
+                "count": 27,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/code:typography.fontSize",
+                "count": 27,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/comment-content:typography.fontSize",
+                "count": 27,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/post-comments-form:typography.fontSize",
+                "count": 27,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:color.text",
+                "count": 17,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/01-evening.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.button:color.background",
+                "count": 17,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/01-evening.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "styles:blocks.core/code:color.text",
+                "count": 17,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/01-evening.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/comment-date:color.text",
+                "count": 17,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/01-evening.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Midnight:elements.button:color.background",
+                "count": 17,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/01-evening.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "styles:elements.caption:typography.fontSize",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/05-twilight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.h5:typography.fontSize",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/05-twilight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.h6:typography.fontSize",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/05-twilight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/comment-author-name:typography.fontSize",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/05-twilight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/comment-date:typography.fontSize",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/05-twilight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:typography.fontWeight",
+                "count": 13,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/05-twilight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/code:typography.fontWeight",
+                "count": 13,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/05-twilight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/quote:typography.fontWeight",
+                "count": 13,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/05-twilight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/pullquote:typography.fontWeight",
+                "count": 13,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/05-twilight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Midnight:blocks.core/query-pagination:typography.fontWeight",
+                "count": 13,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/05-twilight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/code:spacing.padding.top",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfive/theme.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/code:spacing.padding.right",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfive/theme.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/code:spacing.padding.bottom",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfive/theme.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/code:spacing.padding.left",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfive/theme.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/post-comments-form:spacing.padding.top",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfive/theme.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Midnight:blocks.core/code:color.background",
+                "count": 9,
+                "files": [
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Sunrise:color.text",
+                "count": 9,
+                "files": [
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Sunrise:elements.button:color.background",
+                "count": 9,
+                "files": [
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Sunrise:blocks.core/code:color.text",
+                "count": 9,
+                "files": [
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Sunrise:blocks.core/pullquote:color.text",
+                "count": 9,
+                "files": [
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Midnight:elements.button:typography.fontFamily",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Midnight:elements.heading:typography.fontFamily",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json"
+                ],
+                "likelyRole": "heading"
+            },
+            {
+                "selector": "variation:Midnight:blocks.core/pullquote:typography.fontFamily",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Midnight:blocks.core/site-title:typography.fontFamily",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Sunrise:typography.fontFamily",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/02-noon.json",
+                    "themes/twentytwentyfive/styles/06-morning.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.heading:typography.fontWeight",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "heading"
+            },
+            {
+                "selector": "variation:Midnight:elements.button:typography.fontWeight",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Sunrise:blocks.core/post-terms:typography.fontWeight",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Dusk:elements.button:typography.fontWeight",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Dusk:blocks.core/post-title:typography.fontWeight",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.button:spacing.padding.top",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "styles:elements.button:spacing.padding.bottom",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Midnight:elements.button:spacing.padding.top",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Midnight:elements.button:spacing.padding.right",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Midnight:elements.button:spacing.padding.bottom",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/04-afternoon.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "styles:color.background",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/01-evening.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.button:color.text",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/01-evening.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Midnight:elements.button:color.text",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/01-evening.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Evening:elements.button:color.text",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/01-evening.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Sunrise:elements.button:color.text",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfive/theme.json",
+                    "themes/twentytwentyfive/styles/08-midnight.json",
+                    "themes/twentytwentyfive/styles/01-evening.json",
+                    "themes/twentytwentyfive/styles/07-sunrise.json",
+                    "themes/twentytwentyfive/styles/03-dusk.json",
+                    "themes/twentytwentyfive/styles/02-noon.json"
+                ],
+                "likelyRole": "button"
+            }
+        ],
+        "blocks": {
+            "used": [],
+            "styles": []
+        },
+        "componentsGuess": [
+            {
+                "name": "Button",
+                "confidence": 0.94999999999999996,
+                "evidenceSelectors": [
+                    "styles:elements.button:color.text",
+                    "variation:Midnight:elements.button:color.text",
+                    "variation:Evening:elements.button:color.text",
+                    "variation:Sunrise:elements.button:color.text",
+                    "styles:elements.button:color.background"
+                ]
+            },
+            {
+                "name": "Navbar",
+                "confidence": 0.79000000000000004,
+                "evidenceSelectors": [
+                    "variation:Twilight:blocks.core/navigation:typography.fontSize",
+                    "variation:Sunrise:blocks.core/navigation:typography.fontSize",
+                    "variation:Morning:blocks.core/navigation:typography.fontSize"
+                ]
+            }
+        ]
+    },
+    "evidence": {
+        "tokenEvidence": [],
+        "componentEvidence": []
+    },
+    "aiHints": {
+        "strictNoInvent": true,
+        "preferredNaming": "semantic",
+        "targetPlatforms": [
+            "web"
+        ]
+    }
+}

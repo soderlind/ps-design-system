@@ -57,7 +57,7 @@ final readonly class Anthropic implements Provider_Interface {
 	/**
 	 * Get provider name.
 	 */
-	#[Override]
+	#[Override ]
 	public function get_name(): string {
 		return 'Anthropic Claude';
 	}
@@ -65,7 +65,7 @@ final readonly class Anthropic implements Provider_Interface {
 	/**
 	 * Check if provider is configured.
 	 */
-	#[Override]
+	#[Override ]
 	public function is_configured(): bool {
 		return $this->settings->has_api_key( 'anthropic' );
 	}
@@ -78,7 +78,7 @@ final readonly class Anthropic implements Provider_Interface {
 	 * @param array<string, mixed> $options       Additional options.
 	 * @return array{success: bool, content: string, error?: string, usage?: array}
 	 */
-	#[Override]
+	#[Override ]
 	public function complete( string $system_prompt, string $user_prompt, array $options = [] ): array {
 		$api_key = $this->settings->get_api_key( 'anthropic' );
 
@@ -90,9 +90,9 @@ final readonly class Anthropic implements Provider_Interface {
 			];
 		}
 
-		$model       = $options['model'] ?? self::DEFAULT_MODEL;
-		$max_tokens  = $options['max_tokens'] ?? 16000;
-		$temperature = $options['temperature'] ?? 0.3;
+		$model       = $options[ 'model' ] ?? self::DEFAULT_MODEL;
+		$max_tokens  = $options[ 'max_tokens' ] ?? 16000;
+		$temperature = $options[ 'temperature' ] ?? 0.3;
 
 		$body = [
 			'model'      => $model,
@@ -108,7 +108,7 @@ final readonly class Anthropic implements Provider_Interface {
 
 		// Anthropic doesn't support temperature=0, use a small value.
 		if ( $temperature > 0 ) {
-			$body['temperature'] = $temperature;
+			$body[ 'temperature' ] = $temperature;
 		}
 
 		$response = $this->make_request( self::API_URL, $api_key, $body );
@@ -175,8 +175,8 @@ final readonly class Anthropic implements Provider_Interface {
 			return new \WP_Error( 'invalid_response', 'Invalid JSON response from Anthropic.' );
 		}
 
-		$data = json_decode( $body, true );
-		$data['_status_code'] = $status_code;
+		$data                 = json_decode( $body, true );
+		$data[ '_status_code' ] = $status_code;
 
 		return $data;
 	}
@@ -196,10 +196,10 @@ final readonly class Anthropic implements Provider_Interface {
 			];
 		}
 
-		$status_code = $response['_status_code'] ?? 200;
+		$status_code = $response[ '_status_code' ] ?? 200;
 
 		if ( $status_code !== 200 ) {
-			$error = $response['error']['message'] ?? 'Unknown Anthropic error.';
+			$error = $response[ 'error' ][ 'message' ] ?? 'Unknown Anthropic error.';
 			return [
 				'success' => false,
 				'content' => '',
@@ -209,10 +209,10 @@ final readonly class Anthropic implements Provider_Interface {
 
 		// Claude returns content as array of content blocks.
 		$content = '';
-		if ( isset( $response['content'] ) && is_array( $response['content'] ) ) {
-			foreach ( $response['content'] as $block ) {
-				if ( 'text' === ( $block['type'] ?? '' ) ) {
-					$content .= $block['text'];
+		if ( isset( $response[ 'content' ] ) && is_array( $response[ 'content' ] ) ) {
+			foreach ( $response[ 'content' ] as $block ) {
+				if ( 'text' === ( $block[ 'type' ] ?? '' ) ) {
+					$content .= $block[ 'text' ];
 				}
 			}
 		}
@@ -220,7 +220,7 @@ final readonly class Anthropic implements Provider_Interface {
 		return [
 			'success' => true,
 			'content' => $content,
-			'usage'   => $response['usage'] ?? [],
+			'usage'   => $response[ 'usage' ] ?? [],
 		];
 	}
 }

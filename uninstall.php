@@ -34,7 +34,7 @@ delete_transient( 'ps_ds_cache' );
 
 // Remove uploaded files.
 $upload_dir = wp_upload_dir();
-$ds_dir     = $upload_dir['basedir'] . '/ps-design-system';
+$ds_dir     = $upload_dir[ 'basedir' ] . '/ps-design-system';
 
 if ( is_dir( $ds_dir ) ) {
 	// Recursively delete directory contents.

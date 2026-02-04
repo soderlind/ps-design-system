@@ -46,7 +46,7 @@ use Soderlind\DesignSystem\Enums\Provider;
 			<tbody>
 				<?php foreach ( $jobs as $job ) : ?>
 					<?php
-					$status      = JobStatus::tryFrom( $job->status ) ?? JobStatus::Pending;
+					$status       = JobStatus::tryFrom( $job->status ) ?? JobStatus::Pending;
 					$status_class = $status->cssClass();
 					$status_label = $status->label();
 
@@ -58,7 +58,7 @@ use Soderlind\DesignSystem\Enums\Provider;
 
 					// Safely get job_meta - handles both object property and potential array access.
 					$job_meta_raw = property_exists( $job, 'job_meta' ) ? $job->job_meta : '';
-					$meta = json_decode( $job_meta_raw ?: '', true ) ?? [];
+					$meta         = json_decode( $job_meta_raw ?: '', true ) ?? [];
 					?>
 					<tr id="job-row-<?php echo esc_attr( $job->id ); ?>">
 						<td class="column-id"><?php echo esc_html( $job->id ); ?></td>
@@ -71,8 +71,8 @@ use Soderlind\DesignSystem\Enums\Provider;
 							<span class="ps-ds-status-badge <?php echo esc_attr( $status_class ); ?>">
 								<?php echo esc_html( $status_label ); ?>
 							</span>
-							<?php if ( JobStatus::Failed->value === $job->status && ! empty( $meta['error'] ) ) : ?>
-								<span class="ps-ds-error-hint" title="<?php echo esc_attr( $meta['error'] ); ?>">ⓘ</span>
+							<?php if ( JobStatus::Failed->value === $job->status && ! empty( $job->error_message ) ) : ?>
+								<span class="ps-ds-error-hint" title="<?php echo esc_attr( $job->error_message ); ?>">ⓘ</span>
 							<?php endif; ?>
 						</td>
 						<td class="column-date">
@@ -88,41 +88,36 @@ use Soderlind\DesignSystem\Enums\Provider;
 						<td class="column-actions">
 							<?php if ( $status === JobStatus::Complete ) : ?>
 								<div class="ps-ds-action-buttons">
-									<button
-										type="button"
-										class="button button-small ps-ds-download"
-										data-job-id="<?php echo esc_attr( $job->id ); ?>"
-										data-file-type="tokens"
-									>
-										<?php esc_html_e( 'Tokens', 'ps-design-system' ); ?>
-									</button>
-									<button
-										type="button"
-										class="button button-small ps-ds-download"
-										data-job-id="<?php echo esc_attr( $job->id ); ?>"
-										data-file-type="design-system"
-									>
-										<?php esc_html_e( 'Full', 'ps-design-system' ); ?>
-									</button>
-									<?php if ( ! empty( $job->include_styleguide ) ) : ?>
+									<?php if ( ! empty( $outputs_by_job[ $job->id ]['extraction'] ) ) : ?>
 										<button
 											type="button"
 											class="button button-small ps-ds-download"
 											data-job-id="<?php echo esc_attr( $job->id ); ?>"
-											data-file-type="styleguide"
+											data-file-type="extraction"
 										>
+											<?php esc_html_e( 'Extraction', 'ps-design-system' ); ?>
+										</button>
+									<?php endif; ?>
+									<button type="button" class="button button-small ps-ds-download"
+										data-job-id="<?php echo esc_attr( $job->id ); ?>" data-file-type="tokens">
+										<?php esc_html_e( 'Tokens', 'ps-design-system' ); ?>
+									</button>
+									<button type="button" class="button button-small ps-ds-download"
+										data-job-id="<?php echo esc_attr( $job->id ); ?>" data-file-type="design-system">
+										<?php esc_html_e( 'Full', 'ps-design-system' ); ?>
+									</button>
+									<?php if ( ! empty( $job->include_styleguide ) ) : ?>
+										<button type="button" class="button button-small ps-ds-download"
+											data-job-id="<?php echo esc_attr( $job->id ); ?>" data-file-type="styleguide">
 											<?php esc_html_e( 'HTML', 'ps-design-system' ); ?>
 										</button>
 									<?php endif; ?>
 								</div>
 							<?php endif; ?>
 
-							<button
-								type="button"
-								class="button button-small button-link-delete ps-ds-delete"
+							<button type="button" class="button button-small button-link-delete ps-ds-delete"
 								data-job-id="<?php echo esc_attr( $job->id ); ?>"
-								data-nonce="<?php echo esc_attr( wp_create_nonce( 'ps_ds_nonce' ) ); ?>"
-							>
+								data-nonce="<?php echo esc_attr( wp_create_nonce( 'ps_ds_nonce' ) ); ?>">
 								<?php esc_html_e( 'Delete', 'ps-design-system' ); ?>
 							</button>
 						</td>
@@ -132,7 +127,8 @@ use Soderlind\DesignSystem\Enums\Provider;
 		</table>
 
 		<p class="ps-ds-history-footer">
-			<a href="<?php echo esc_url( admin_url( 'admin.php?page=ps-design-system' ) ); ?>" class="button button-primary">
+			<a href="<?php echo esc_url( admin_url( 'admin.php?page=ps-design-system' ) ); ?>"
+				class="button button-primary">
 				<?php esc_html_e( 'Generate New', 'ps-design-system' ); ?>
 			</a>
 		</p>

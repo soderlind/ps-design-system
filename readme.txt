@@ -4,7 +4,7 @@ Tags: design-system, design-tokens, theme, css, ai, extraction
 Requires at least: 6.8
 Tested up to: 6.9
 Requires PHP: 8.3
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,17 @@ Yes. The plugin extracts tokens from CSS files regardless of theme type. Block t
 
 == Changelog ==
 
+= 0.3.0 =
+* Added: Extraction download button on History page when outputs are available
+* Added: Job status now returns job_id for reliable downloads
+* Fixed: AJAX Scope enum autoload error (missing import)
+* Fixed: "Missing parameters" when downloading extraction output
+* Fixed: Line-height normalization now reliably sets body/heading values
+* Changed: Primary color prefers palette-derived values when text/background overlap
+* Changed: Font scale dedupe tightened for theme.json sizes
+* Changed: Font family resolution prefers literal values over unresolved presets
+* Changed: AI synthesis prompt avoids missing font sizes and maps mono fonts
+
 = 0.2.0 =
 * Added: Block theme support with theme.json layout tokens
 * Added: Preset reference resolution (var:preset|color|base)
@@ -116,6 +127,9 @@ Yes. The plugin extracts tokens from CSS files regardless of theme type. Block t
 * JSON and HTML styleguide output formats
 
 == Upgrade Notice ==
+
+= 0.3.0 =
+Improves extraction download reliability, typography normalization, and synthesis output safety.
 
 = 0.2.0 =
 Major improvements to block theme extraction and design token accuracy.

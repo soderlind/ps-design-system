@@ -192,11 +192,14 @@
 				case 'extracting':
 					$progress.addClass('ps-ds-extracting');
 					// Calculate extraction progress
-					if (job.total_chunks && job.current_chunk) {
-						percent = 10 + (job.current_chunk / job.total_chunks) * 40;
+					if (job.total_chunks) {
+						const completed = Number(job.completed_chunks || 0);
+						const total = Number(job.total_chunks);
+						const currentChunk = Math.min(completed + 1, total);
+						percent = 10 + (completed / total) * 40;
 						detailText = psDesignSystem.i18n.chunkProgress
-							.replace('%1$d', job.current_chunk)
-							.replace('%2$d', job.total_chunks);
+							.replace('%1$d', currentChunk)
+							.replace('%2$d', total);
 					} else {
 						percent = 25;
 					}
@@ -244,6 +247,7 @@
 		showResults: function (job) {
 			const $results = $('#ps-ds-results');
 			const $buttons = $results.find('.ps-ds-download-buttons');
+			const jobId = job.job_id || job.id || this.currentJobId;
 
 			$buttons.empty();
 
@@ -280,12 +284,12 @@
 					const $btn = $('<a>')
 						.addClass('ps-ds-download-btn')
 						.attr('href', '#')
-						.data('job-id', job.id)
+						.data('job-id', jobId)
 						.data('file-type', output.type)
 						.html(`<span class="dashicons dashicons-${icon}"></span> ${label}`)
 						.on('click', (e) => {
 							e.preventDefault();
-							this.downloadFile(job.id, output.type);
+							this.downloadFile(jobId, output.type);
 						});
 
 					$buttons.append($btn);

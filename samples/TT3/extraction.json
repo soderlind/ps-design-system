@@ -1,0 +1,2711 @@
+{
+    "meta": {
+        "schemaVersion": "1.0",
+        "generatedAt": "2026-02-04T14:19:10+00:00",
+        "theme": {
+            "name": "Twenty Twenty-Three",
+            "version": "1.6",
+            "author": "the WordPress team",
+            "stylesheet": "twentytwentythree",
+            "template": "twentytwentythree",
+            "isChildTheme": false,
+            "paths": {
+                "themeRoot": "/Users/persoderlind/Sites/plugins/app/public/wp-content/themes/twentytwentythree",
+                "childThemeRoot": null
+            }
+        },
+        "site": {
+            "wpVersion": "6.9",
+            "phpVersion": "8.3.23",
+            "locale": "en_US"
+        },
+        "scope": "full-system"
+    },
+    "sources": {
+        "cssFiles": [
+            {
+                "path": "themes/twentytwentythree/style.css",
+                "hash": "sha256:b13b1bd5679eca08c6d660aa6f246c5f93caab3028e7482c74c502ee9a22d433",
+                "bytes": 1114,
+                "role": "style-css"
+            }
+        ],
+        "templateFiles": [],
+        "phpFiles": [],
+        "themeJson": {
+            "present": true,
+            "path": "/Users/persoderlind/Sites/plugins/app/public/wp-content/themes/twentytwentythree/theme.json",
+            "hash": "sha256:541f7c63588bf4701357a725075c1b23556fbc29142e19ac6303c8e57168e580"
+        }
+    },
+    "tokens": {
+        "raw": {
+            "colors": [
+                {
+                    "value": "#ffffff",
+                    "count": 6,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/aubergine.json",
+                        "themes/twentytwentythree/styles/canary.json",
+                        "themes/twentytwentythree/styles/pilgrimage.json",
+                        "themes/twentytwentythree/styles/sherbet.json",
+                        "themes/twentytwentythree/styles/block-out.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.base",
+                        "variation:Aubergine:color.palette.contrast",
+                        "variation:Canary:color.palette.tertiary",
+                        "variation:Pilgrimage:color.palette.contrast",
+                        "variation:Sherbet:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#000000",
+                    "count": 6,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/grapes.json",
+                        "themes/twentytwentythree/styles/canary.json",
+                        "themes/twentytwentythree/styles/sherbet.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.contrast",
+                        "variation:Grapes:color.palette.contrast",
+                        "variation:Grapes:color.palette.secondary",
+                        "variation:Canary:color.palette.contrast",
+                        "variation:Canary:color.palette.primary"
+                    ]
+                },
+                {
+                    "value": "#9DFF20",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.primary"
+                    ]
+                },
+                {
+                    "value": "#345C00",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.secondary"
+                    ]
+                },
+                {
+                    "value": "#F6F6F6",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/electric.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.tertiary",
+                        "variation:Electric:color.palette.tertiary"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--color--base)",
+                    "count": 8,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/aubergine.json",
+                        "themes/twentytwentythree/styles/grapes.json",
+                        "themes/twentytwentythree/styles/canary.json",
+                        "themes/twentytwentythree/styles/pilgrimage.json",
+                        "themes/twentytwentythree/styles/sherbet.json",
+                        "themes/twentytwentythree/styles/electric.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:color.background",
+                        "variation:Aubergine:elements.button:color.text",
+                        "variation:Grapes:elements.button:color.text",
+                        "variation:Canary:elements.button:color.text",
+                        "variation:Pilgrimage:elements.button:color.text"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--color--contrast)",
+                    "count": 15,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/canary.json",
+                        "themes/twentytwentythree/styles/pilgrimage.json",
+                        "themes/twentytwentythree/styles/sherbet.json",
+                        "themes/twentytwentythree/styles/electric.json",
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:color.text",
+                        "styles:elements.button:color.text",
+                        "styles:elements.link:color.text",
+                        "variation:Canary:elements.button:border.color",
+                        "variation:Pilgrimage:elements.h1:color.text"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--color--primary)",
+                    "count": 20,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/aubergine.json",
+                        "themes/twentytwentythree/styles/grapes.json",
+                        "themes/twentytwentythree/styles/pilgrimage.json",
+                        "themes/twentytwentythree/styles/block-out.json",
+                        "themes/twentytwentythree/styles/whisper.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.button:color.background",
+                        "variation:Aubergine:blocks.core/group:border.color",
+                        "variation:Aubergine:blocks.core/post-author:color.text",
+                        "variation:Aubergine:blocks.core/separator:color.text",
+                        "variation:Aubergine:blocks.core/site-title:border.color"
+                    ]
+                },
+                {
+                    "value": "#1B1031",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/aubergine.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Aubergine:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#FF746D",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/aubergine.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Aubergine:color.palette.primary"
+                    ]
+                },
+                {
+                    "value": "#551C5E",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/aubergine.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Aubergine:color.palette.secondary"
+                    ]
+                },
+                {
+                    "value": "#FB326B",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/aubergine.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Aubergine:color.palette.tertiary"
+                    ]
+                },
+                {
+                    "value": "#E1E1C7",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/grapes.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Grapes:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#214F31",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/grapes.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Grapes:color.palette.primary"
+                    ]
+                },
+                {
+                    "value": "#F0EBD2",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/grapes.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Grapes:color.palette.tertiary"
+                    ]
+                },
+                {
+                    "value": "#fdff85",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/canary.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Canary:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#353535",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/canary.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Canary:color.palette.secondary"
+                    ]
+                },
+                {
+                    "value": "#222828",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/pilgrimage.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Pilgrimage:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#53ED85",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/pilgrimage.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Pilgrimage:color.palette.primary"
+                    ]
+                },
+                {
+                    "value": "#9EF9FD",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/pilgrimage.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Pilgrimage:color.palette.secondary"
+                    ]
+                },
+                {
+                    "value": "#D8E202",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/pilgrimage.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Pilgrimage:color.palette.tertiary"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--color--secondary)",
+                    "count": 8,
+                    "files": [
+                        "themes/twentytwentythree/styles/pilgrimage.json",
+                        "themes/twentytwentythree/styles/whisper.json",
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Pilgrimage:blocks.core/separator:color.text",
+                        "variation:Whisper:elements.h2:color.text",
+                        "variation:Whisper:elements.h3:color.text",
+                        "variation:Whisper:elements.heading:color.text",
+                        "variation:Whisper:elements.link:color.text"
+                    ]
+                },
+                {
+                    "value": "#FFCCFF",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/sherbet.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sherbet:color.palette.primary"
+                    ]
+                },
+                {
+                    "value": "#FFFFCC",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/sherbet.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sherbet:color.palette.secondary"
+                    ]
+                },
+                {
+                    "value": "#CCFFFF",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/sherbet.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sherbet:color.palette.tertiary"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--color--tertiary)",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/sherbet.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sherbet:blocks.core/post-featured-image:border.color",
+                        "variation:Pitch:blocks.core/separator:border.color"
+                    ]
+                },
+                {
+                    "value": "#f3f3f1",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/electric.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Electric:color.palette.base",
+                        "variation:Electric:color.palette.primary"
+                    ]
+                },
+                {
+                    "value": "#2500ff",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/electric.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Electric:color.palette.contrast",
+                        "variation:Electric:color.palette.secondary"
+                    ]
+                },
+                {
+                    "value": "#ff5252",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/block-out.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Block out:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#252525",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/block-out.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Block out:color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#ff2d34",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/block-out.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Block out:color.palette.secondary"
+                    ]
+                },
+                {
+                    "value": "#ff7e7e",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/block-out.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Block out:color.palette.tertiary"
+                    ]
+                },
+                {
+                    "value": "#E5E7F2",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#47484B",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#B50B3E",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:color.palette.primary"
+                    ]
+                },
+                {
+                    "value": "#0B0033",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:color.palette.secondary"
+                    ]
+                },
+                {
+                    "value": "#F9F9FB",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:color.palette.tertiary"
+                    ]
+                },
+                {
+                    "value": "transparent",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:elements.button:color.background"
+                    ]
+                },
+                {
+                    "value": "#F6F2EC",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Marigold:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#21251F",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Marigold:color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#5B4460",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Marigold:color.palette.primary"
+                    ]
+                },
+                {
+                    "value": "#FCC263",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Marigold:color.palette.secondary"
+                    ]
+                },
+                {
+                    "value": "#E7A1A9",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Marigold:color.palette.tertiary"
+                    ]
+                },
+                {
+                    "value": "#202124",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Pitch:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#e8eaed",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Pitch:color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#e3cbc0",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Pitch:color.palette.primary"
+                    ]
+                },
+                {
+                    "value": "#876C3A",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Pitch:color.palette.secondary"
+                    ]
+                },
+                {
+                    "value": "#303134",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Pitch:color.palette.tertiary"
+                    ]
+                }
+            ],
+            "fontFamilies": [
+                {
+                    "value": "\"DM Sans\", sans-serif",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontFamilies.dm-sans"
+                    ]
+                },
+                {
+                    "value": "'IBM Plex Mono', monospace",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontFamilies.ibm-plex-mono"
+                    ]
+                },
+                {
+                    "value": "\"Inter\", sans-serif",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontFamilies.inter"
+                    ]
+                },
+                {
+                    "value": "-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Oxygen-Sans,Ubuntu,Cantarell,\"Helvetica Neue\",sans-serif",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontFamilies.system-font"
+                    ]
+                },
+                {
+                    "value": "\"Source Serif Pro\", serif",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontFamilies.source-serif-pro"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-family--system-font)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:typography.fontFamily"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-family--dm-sans)",
+                    "count": 5,
+                    "files": [
+                        "themes/twentytwentythree/styles/aubergine.json",
+                        "themes/twentytwentythree/styles/electric.json",
+                        "themes/twentytwentythree/styles/block-out.json",
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Aubergine:typography.fontFamily",
+                        "variation:Electric:typography.fontFamily",
+                        "variation:Block out:typography.fontFamily",
+                        "variation:Whisper:typography.fontFamily",
+                        "variation:Whisper:blocks.core/site-title:typography.fontFamily"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-family--source-serif-pro)",
+                    "count": 6,
+                    "files": [
+                        "themes/twentytwentythree/styles/grapes.json",
+                        "themes/twentytwentythree/styles/whisper.json",
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Grapes:elements.heading:typography.fontFamily",
+                        "variation:Grapes:blocks.core/post-date:typography.fontFamily",
+                        "variation:Grapes:blocks.core/post-terms:typography.fontFamily",
+                        "variation:Whisper:elements.cite:typography.fontFamily",
+                        "variation:Whisper:elements.heading:typography.fontFamily"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-family--ibm-plex-mono)",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentythree/styles/canary.json",
+                        "themes/twentytwentythree/styles/block-out.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Canary:typography.fontFamily",
+                        "variation:Block out:elements.button:typography.fontFamily",
+                        "variation:Block out:elements.heading:typography.fontFamily",
+                        "variation:Block out:elements.link:typography.fontFamily"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-family--inter)",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/sherbet.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sherbet:typography.fontFamily",
+                        "variation:Pitch:typography.fontFamily"
+                    ]
+                }
+            ],
+            "fontSizes": [
+                {
+                    "value": "1rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.small"
+                    ]
+                },
+                {
+                    "value": "1.125rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.medium"
+                    ]
+                },
+                {
+                    "value": "1.75rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.large"
+                    ]
+                },
+                {
+                    "value": "2.25rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.x-large"
+                    ]
+                },
+                {
+                    "value": "10rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.xx-large"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-size--medium)",
+                    "count": 10,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/aubergine.json",
+                        "themes/twentytwentythree/styles/sherbet.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:typography.fontSize",
+                        "styles:elements.h5:typography.fontSize",
+                        "styles:elements.h6:typography.fontSize",
+                        "styles:blocks.core/post-excerpt:typography.fontSize",
+                        "styles:blocks.core/site-title:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "3.625rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.h1:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "clamp(2.625rem, calc(2.625rem + ((1vw - 0.48rem) * 8.4135)), 3.25rem)",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/aubergine.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.h2:typography.fontSize",
+                        "variation:Aubergine:blocks.core/post-title:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-size--x-large)",
+                    "count": 3,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/marigold.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.h3:typography.fontSize",
+                        "variation:Marigold:elements.h3:typography.fontSize",
+                        "variation:Pitch:elements.h2:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-size--large)",
+                    "count": 8,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/block-out.json",
+                        "themes/twentytwentythree/styles/whisper.json",
+                        "themes/twentytwentythree/styles/marigold.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.h4:typography.fontSize",
+                        "styles:blocks.core/comments-title:typography.fontSize",
+                        "variation:Block out:blocks.core/navigation:typography.fontSize",
+                        "variation:Whisper:blocks.core/navigation:typography.fontSize",
+                        "variation:Whisper:blocks.core/site-title:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-size--small)",
+                    "count": 21,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/canary.json",
+                        "themes/twentytwentythree/styles/sherbet.json",
+                        "themes/twentytwentythree/styles/marigold.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/navigation:typography.fontSize",
+                        "styles:blocks.core/post-author:typography.fontSize",
+                        "styles:blocks.core/post-date:typography.fontSize",
+                        "styles:blocks.core/post-terms:typography.fontSize",
+                        "styles:blocks.core/comment-date:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-size--x-small)",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/sherbet.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sherbet:elements.button:typography.fontSize",
+                        "variation:Sherbet:blocks.core/template-part:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-size--xx-large)",
+                    "count": 3,
+                    "files": [
+                        "themes/twentytwentythree/styles/block-out.json",
+                        "themes/twentytwentythree/styles/marigold.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Block out:blocks.core/site-title:typography.fontSize",
+                        "variation:Marigold:elements.h2:typography.fontSize",
+                        "variation:Pitch:elements.h1:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "clamp(4.21rem, 1.43vw + 3.85rem, 5rem)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:elements.h1:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "clamp(3.16rem, 1.08vw + 2.89rem, 3.75rem)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:elements.h2:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "clamp(2.37rem, 0.81vw + 2.17rem, 2.81rem)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:elements.h3:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "clamp(1.78rem, 0.61vw + 1.63rem, 2.11rem)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:elements.h4:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "clamp(1.33rem, 0.45vw + 1.22rem, 1.58rem)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:elements.h5:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "clamp(1rem, 0.34vw + 0.91rem, 1.19rem)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:elements.h6:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-size--normal)",
+                    "count": 5,
+                    "files": [
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Marigold:typography.fontSize",
+                        "variation:Marigold:elements.h6:typography.fontSize",
+                        "variation:Marigold:elements.button:typography.fontSize",
+                        "variation:Marigold:blocks.core/post-excerpt:typography.fontSize",
+                        "variation:Marigold:blocks.core/site-title:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-size--huge)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Marigold:elements.h1:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "1.625rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Marigold:blocks.core/quote:typography.fontSize"
+                    ]
+                }
+            ],
+            "fontWeights": [
+                {
+                    "value": "700",
+                    "count": 8,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/canary.json",
+                        "themes/twentytwentythree/styles/pilgrimage.json",
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.h5:typography.fontWeight",
+                        "variation:Canary:elements.heading:typography.fontWeight",
+                        "variation:Canary:blocks.core/post-title:typography.fontWeight",
+                        "variation:Canary:blocks.core/site-title:typography.fontWeight",
+                        "variation:Pilgrimage:blocks.core/site-title:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "400",
+                    "count": 11,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/sherbet.json",
+                        "themes/twentytwentythree/styles/block-out.json",
+                        "themes/twentytwentythree/styles/whisper.json",
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.heading:typography.fontWeight",
+                        "styles:blocks.core/post-date:typography.fontWeight",
+                        "styles:blocks.core/post-title:typography.fontWeight",
+                        "styles:blocks.core/query-pagination:typography.fontWeight",
+                        "variation:Sherbet:elements.button:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "normal",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/site-title:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "600",
+                    "count": 8,
+                    "files": [
+                        "themes/twentytwentythree/styles/grapes.json",
+                        "themes/twentytwentythree/styles/whisper.json",
+                        "themes/twentytwentythree/styles/marigold.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Grapes:elements.heading:typography.fontWeight",
+                        "variation:Whisper:elements.h4:typography.fontWeight",
+                        "variation:Marigold:elements.h4:typography.fontWeight",
+                        "variation:Marigold:elements.h5:typography.fontWeight",
+                        "variation:Marigold:elements.h6:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "500",
+                    "count": 6,
+                    "files": [
+                        "themes/twentytwentythree/styles/sherbet.json",
+                        "themes/twentytwentythree/styles/whisper.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Sherbet:elements.heading:typography.fontWeight",
+                        "variation:Sherbet:blocks.core/navigation:typography.fontWeight",
+                        "variation:Sherbet:blocks.core/post-title:typography.fontWeight",
+                        "variation:Sherbet:blocks.core/site-title:typography.fontWeight",
+                        "variation:Whisper:elements.h3:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "300",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:elements.h1:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "900",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:elements.h6:typography.fontWeight"
+                    ]
+                }
+            ],
+            "lineHeights": [
+                {
+                    "value": "1.6",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.2",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.h1:typography.lineHeight",
+                        "styles:elements.h2:typography.lineHeight",
+                        "variation:Marigold:elements.h2:typography.lineHeight",
+                        "variation:Marigold:elements.h3:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.4",
+                    "count": 3,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.heading:typography.lineHeight",
+                        "styles:blocks.core/site-title:typography.lineHeight",
+                        "variation:Whisper:blocks.core/site-title:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.3",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/pullquote:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.1",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentythree/styles/block-out.json",
+                        "themes/twentytwentythree/styles/marigold.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Block out:blocks.core/site-title:typography.lineHeight",
+                        "variation:Marigold:elements.h1:typography.lineHeight",
+                        "variation:Pitch:elements.h1:typography.lineHeight",
+                        "variation:Pitch:elements.h2:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.5",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Marigold:typography.lineHeight",
+                        "variation:Marigold:blocks.core/quote:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.7",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Pitch:typography.lineHeight"
+                    ]
+                }
+            ],
+            "spacing": [
+                {
+                    "value": "clamp(1.5rem, 5vw, 2rem)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.30"
+                    ]
+                },
+                {
+                    "value": "clamp(1.8rem, 1.8rem + ((1vw - 0.48rem) * 2.885), 3rem)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.40"
+                    ]
+                },
+                {
+                    "value": "clamp(2.5rem, 8vw, 4.5rem)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.50"
+                    ]
+                },
+                {
+                    "value": "clamp(3.75rem, 10vw, 7rem)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.60"
+                    ]
+                },
+                {
+                    "value": "clamp(5rem, 5.25rem + ((1vw - 0.48rem) * 9.096), 8rem)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.70"
+                    ]
+                },
+                {
+                    "value": "clamp(7rem, 14vw, 11rem)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.80"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--spacing--40)",
+                    "count": 9,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/whisper.json",
+                        "themes/twentytwentythree/styles/marigold.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:spacing.padding.top",
+                        "styles:spacing.padding.bottom",
+                        "styles:blocks.core/comments-title:spacing.margin.bottom",
+                        "styles:blocks.core/comments-pagination:spacing.margin.top",
+                        "variation:Whisper:spacing.padding.top"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--spacing--30)",
+                    "count": 10,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/block-out.json",
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:spacing.padding.right",
+                        "styles:spacing.padding.left",
+                        "styles:blocks.core/quote:spacing.padding.right",
+                        "styles:blocks.core/quote:spacing.padding.left",
+                        "variation:Block out:blocks.core/site-title:spacing.padding.top"
+                    ]
+                },
+                {
+                    "value": "1.5rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:spacing.blockGap"
+                    ]
+                },
+                {
+                    "value": "1.25rem",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/post-title:spacing.margin.top",
+                        "styles:blocks.core/post-title:spacing.margin.bottom"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--spacing--40) !important",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/pullquote:spacing.margin.top",
+                        "styles:blocks.core/pullquote:spacing.margin.bottom"
+                    ]
+                },
+                {
+                    "value": "0.667em",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/canary.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Canary:elements.button:spacing.padding.top",
+                        "variation:Canary:elements.button:spacing.padding.bottom"
+                    ]
+                },
+                {
+                    "value": "1.333em",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentythree/styles/canary.json",
+                        "themes/twentytwentythree/styles/electric.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Canary:elements.button:spacing.padding.right",
+                        "variation:Canary:elements.button:spacing.padding.left",
+                        "variation:Electric:elements.button:spacing.padding.right",
+                        "variation:Electric:elements.button:spacing.padding.left"
+                    ]
+                },
+                {
+                    "value": "0px",
+                    "count": 10,
+                    "files": [
+                        "themes/twentytwentythree/styles/canary.json",
+                        "themes/twentytwentythree/styles/block-out.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Canary:blocks.core/post-featured-image:spacing.padding.top",
+                        "variation:Canary:blocks.core/post-featured-image:spacing.padding.right",
+                        "variation:Canary:blocks.core/post-featured-image:spacing.padding.bottom",
+                        "variation:Canary:blocks.core/post-featured-image:spacing.padding.left",
+                        "variation:Canary:blocks.core/post-featured-image:spacing.margin.top"
+                    ]
+                },
+                {
+                    "value": ".667em",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/electric.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Electric:elements.button:spacing.padding.top",
+                        "variation:Electric:elements.button:spacing.padding.bottom"
+                    ]
+                },
+                {
+                    "value": "min(1rem, 3vw) !important",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:elements.button:spacing.padding.top",
+                        "variation:Whisper:elements.button:spacing.padding.bottom"
+                    ]
+                },
+                {
+                    "value": "min(2.75rem, 6vw) !important",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:elements.button:spacing.padding.right",
+                        "variation:Whisper:elements.button:spacing.padding.left"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--spacing--50)",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Marigold:spacing.padding.top",
+                        "variation:Marigold:spacing.padding.bottom",
+                        "variation:Marigold:blocks.core/post-title:spacing.margin.top",
+                        "variation:Marigold:blocks.core/post-title:spacing.margin.bottom"
+                    ]
+                },
+                {
+                    "value": "2.5rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Marigold:spacing.blockGap"
+                    ]
+                },
+                {
+                    "value": "0",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Marigold:blocks.core/query:spacing.padding.right",
+                        "variation:Marigold:blocks.core/query:spacing.padding.left"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--spacing--70)",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Pitch:spacing.padding.right",
+                        "variation:Pitch:spacing.padding.left"
+                    ]
+                },
+                {
+                    "value": "min(1.125rem, 3vw) !important",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Pitch:elements.button:spacing.padding.top",
+                        "variation:Pitch:elements.button:spacing.padding.bottom"
+                    ]
+                },
+                {
+                    "value": "min(2.125rem, 5vw) !important",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Pitch:elements.button:spacing.padding.right",
+                        "variation:Pitch:elements.button:spacing.padding.left"
+                    ]
+                }
+            ],
+            "radii": [
+                {
+                    "value": "0",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.button:border.radius",
+                        "variation:Pitch:elements.button:border.radius"
+                    ]
+                },
+                {
+                    "value": "99999px",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/aubergine.json",
+                        "themes/twentytwentythree/styles/sherbet.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Aubergine:elements.button:border.radius",
+                        "variation:Sherbet:elements.button:border.radius"
+                    ]
+                },
+                {
+                    "value": "9999px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/grapes.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Grapes:elements.button:border.radius"
+                    ]
+                },
+                {
+                    "value": "5px",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/canary.json",
+                        "themes/twentytwentythree/styles/pilgrimage.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Canary:elements.button:border.radius",
+                        "variation:Pilgrimage:elements.button:border.radius"
+                    ]
+                },
+                {
+                    "value": "100px 0 0 0",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/canary.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Canary:blocks.core/image:border.radius",
+                        "variation:Canary:blocks.core/post-featured-image:border.radius"
+                    ]
+                },
+                {
+                    "value": "8px",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentythree/styles/block-out.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Block out:elements.button:border.radius",
+                        "variation:Block out:blocks.core/image:border.radius",
+                        "variation:Block out:blocks.core/post-featured-image:border.radius",
+                        "variation:Block out:blocks.core/search:border.radius"
+                    ]
+                },
+                {
+                    "value": "10px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:elements.button:border.radius"
+                    ]
+                },
+                {
+                    "value": "50px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Marigold:elements.button:border.radius"
+                    ]
+                }
+            ],
+            "shadows": [],
+            "borders": [
+                {
+                    "value": "1px 0",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/theme.json",
+                        "themes/twentytwentythree/styles/marigold.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/pullquote:border.width",
+                        "variation:Marigold:blocks.core/pullquote:border.width"
+                    ]
+                },
+                {
+                    "value": "0 0 2px 0",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentythree/styles/aubergine.json",
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Aubergine:blocks.core/site-title:border.width",
+                        "variation:Whisper:elements.link:border.width"
+                    ]
+                },
+                {
+                    "value": "2px",
+                    "count": 6,
+                    "files": [
+                        "themes/twentytwentythree/styles/canary.json",
+                        "themes/twentytwentythree/styles/sherbet.json",
+                        "themes/twentytwentythree/styles/electric.json",
+                        "themes/twentytwentythree/styles/pitch.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Canary:elements.button:border.width",
+                        "variation:Canary:blocks.core/separator:border.width",
+                        "variation:Sherbet:elements.button:border.width",
+                        "variation:Electric:elements.button:border.width",
+                        "variation:Pitch:elements.button:border.width"
+                    ]
+                },
+                {
+                    "value": "1px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/block-out.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Block out:blocks.core/quote:border.width"
+                    ]
+                },
+                {
+                    "value": "2px 2px 6px 2px !important",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:elements.button:border.width"
+                    ]
+                },
+                {
+                    "value": "6px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:blocks.core/pullquote:border.width"
+                    ]
+                },
+                {
+                    "value": "0 0 0 6px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:blocks.core/quote:border.width"
+                    ]
+                },
+                {
+                    "value": "6px 0 0 0",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/styles/whisper.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Whisper:blocks.core/separator:border.width"
+                    ]
+                }
+            ],
+            "breakpoints": [],
+            "layout": [
+                {
+                    "value": "650px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.layout.contentSize"
+                    ]
+                },
+                {
+                    "value": "1200px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentythree/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.layout.wideSize"
+                    ]
+                }
+            ],
+            "presets": {
+                "color.base": "#ffffff",
+                "color.contrast": "#000000",
+                "color.primary": "#9DFF20",
+                "color.secondary": "#345C00",
+                "color.tertiary": "#F6F6F6",
+                "font-family.dm-sans": "\"DM Sans\", sans-serif",
+                "font-family.ibm-plex-mono": "'IBM Plex Mono', monospace",
+                "font-family.inter": "\"Inter\", sans-serif",
+                "font-family.system-font": "-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Oxygen-Sans,Ubuntu,Cantarell,\"Helvetica Neue\",sans-serif",
+                "font-family.source-serif-pro": "\"Source Serif Pro\", serif"
+            }
+        },
+        "normalized": {
+            "color": {
+                "background": {
+                    "value": "#ffffff",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "styles:color.background"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "variation:Aubergine:elements.button:color.text"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "variation:Grapes:elements.button:color.text"
+                        }
+                    ]
+                },
+                "text": {
+                    "value": "#000000",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "styles:color.text"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "styles:elements.button:color.text"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "styles:elements.link:color.text"
+                        }
+                    ]
+                },
+                "primary": {
+                    "value": "#9DFF20",
+                    "confidence": 0.84999999999999998,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "styles:elements.button:color.background"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "variation:Aubergine:blocks.core/group:border.color"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "variation:Aubergine:blocks.core/post-author:color.text"
+                        }
+                    ]
+                }
+            },
+            "typography": {
+                "fontFamily.sans": {
+                    "value": "var(--wp--preset--font-family--system-font)",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "styles:typography.fontFamily"
+                        }
+                    ]
+                },
+                "fontFamily.mono": {
+                    "value": "'IBM Plex Mono', monospace",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.typography.fontFamilies.ibm-plex-mono"
+                        }
+                    ]
+                },
+                "fontFamily.serif": {
+                    "value": "\"Source Serif Pro\", serif",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.typography.fontFamilies.source-serif-pro"
+                        }
+                    ]
+                },
+                "fontSize.1": {
+                    "value": "1rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.small"
+                        }
+                    ]
+                },
+                "fontSize.2": {
+                    "value": "1.125rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.medium"
+                        }
+                    ]
+                },
+                "fontSize.3": {
+                    "value": "1.75rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.large"
+                        }
+                    ]
+                },
+                "fontSize.4": {
+                    "value": "2.25rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.x-large"
+                        }
+                    ]
+                },
+                "fontSize.5": {
+                    "value": "10rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.xx-large"
+                        }
+                    ]
+                },
+                "fontWeight.bold": {
+                    "value": "700",
+                    "confidence": 0.59999999999999998,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "styles:elements.h5:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "variation:Canary:elements.heading:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "variation:Canary:blocks.core/post-title:typography.fontWeight"
+                        }
+                    ]
+                },
+                "fontWeight.regular": {
+                    "value": "400",
+                    "confidence": 0.59999999999999998,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "styles:elements.heading:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "styles:blocks.core/post-date:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "styles:blocks.core/post-title:typography.fontWeight"
+                        }
+                    ]
+                },
+                "fontWeight.semibold": {
+                    "value": "600",
+                    "confidence": 0.59999999999999998,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/styles/grapes.json",
+                            "locator": "variation:Grapes:elements.heading:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/styles/grapes.json",
+                            "locator": "variation:Whisper:elements.h4:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/styles/grapes.json",
+                            "locator": "variation:Marigold:elements.h4:typography.fontWeight"
+                        }
+                    ]
+                },
+                "fontWeight.medium": {
+                    "value": "500",
+                    "confidence": 0.59999999999999998,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/styles/sherbet.json",
+                            "locator": "variation:Sherbet:elements.heading:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/styles/sherbet.json",
+                            "locator": "variation:Sherbet:blocks.core/navigation:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/styles/sherbet.json",
+                            "locator": "variation:Sherbet:blocks.core/post-title:typography.fontWeight"
+                        }
+                    ]
+                },
+                "lineHeight.body": {
+                    "value": "1.6",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "styles:typography.lineHeight"
+                        }
+                    ]
+                },
+                "lineHeight.heading": {
+                    "value": "1.2",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "styles:elements.h1:typography.lineHeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "styles:elements.h2:typography.lineHeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "variation:Marigold:elements.h2:typography.lineHeight"
+                        }
+                    ]
+                }
+            },
+            "space": {
+                "1": {
+                    "value": "clamp(1.5rem, 5vw, 2rem)",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.spacing.spacingSizes.30"
+                        }
+                    ]
+                },
+                "2": {
+                    "value": "clamp(1.8rem, 1.8rem + ((1vw - 0.48rem) * 2.885), 3rem)",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.spacing.spacingSizes.40"
+                        }
+                    ]
+                },
+                "3": {
+                    "value": "clamp(2.5rem, 8vw, 4.5rem)",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.spacing.spacingSizes.50"
+                        }
+                    ]
+                },
+                "4": {
+                    "value": "clamp(3.75rem, 10vw, 7rem)",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.spacing.spacingSizes.60"
+                        }
+                    ]
+                },
+                "5": {
+                    "value": "clamp(5rem, 5.25rem + ((1vw - 0.48rem) * 9.096), 8rem)",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.spacing.spacingSizes.70"
+                        }
+                    ]
+                },
+                "6": {
+                    "value": "clamp(7rem, 14vw, 11rem)",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.spacing.spacingSizes.80"
+                        }
+                    ]
+                }
+            },
+            "radius": {
+                "sm": {
+                    "value": "8px",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/styles/block-out.json",
+                            "locator": "variation:Block out:elements.button:border.radius"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/styles/block-out.json",
+                            "locator": "variation:Block out:blocks.core/image:border.radius"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/styles/block-out.json",
+                            "locator": "variation:Block out:blocks.core/post-featured-image:border.radius"
+                        }
+                    ]
+                },
+                "md": {
+                    "value": "0",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "styles:elements.button:border.radius"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "variation:Pitch:elements.button:border.radius"
+                        }
+                    ]
+                },
+                "lg": {
+                    "value": "99999px",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/styles/aubergine.json",
+                            "locator": "variation:Aubergine:elements.button:border.radius"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/styles/aubergine.json",
+                            "locator": "variation:Sherbet:elements.button:border.radius"
+                        }
+                    ]
+                }
+            },
+            "shadow": [],
+            "border": {
+                "default": {
+                    "value": "2px",
+                    "confidence": 0.59999999999999998,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/styles/canary.json",
+                            "locator": "variation:Canary:elements.button:border.width"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/styles/canary.json",
+                            "locator": "variation:Canary:blocks.core/separator:border.width"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentythree/styles/canary.json",
+                            "locator": "variation:Sherbet:elements.button:border.width"
+                        }
+                    ]
+                }
+            },
+            "breakpoint": [],
+            "layout": {
+                "maxContentWidth": {
+                    "value": "650px",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.layout.contentSize"
+                        }
+                    ]
+                },
+                "maxWideWidth": {
+                    "value": "1200px",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentythree/theme.json",
+                            "locator": "theme.json:settings.layout.wideSize"
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "inventory": {
+        "selectors": [
+            {
+                "selector": "styles:blocks.core/navigation:typography.fontSize",
+                "count": 21,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/marigold.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "nav"
+            },
+            {
+                "selector": "styles:blocks.core/post-author:typography.fontSize",
+                "count": 21,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/marigold.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/post-date:typography.fontSize",
+                "count": 21,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/marigold.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/post-terms:typography.fontSize",
+                "count": 21,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/marigold.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/comment-date:typography.fontSize",
+                "count": 21,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/marigold.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.button:color.background",
+                "count": 20,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/grapes.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Aubergine:blocks.core/group:border.color",
+                "count": 20,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/grapes.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Aubergine:blocks.core/post-author:color.text",
+                "count": 20,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/grapes.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Aubergine:blocks.core/separator:color.text",
+                "count": 20,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/grapes.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Aubergine:blocks.core/site-title:border.color",
+                "count": 20,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/grapes.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:color.text",
+                "count": 15,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/electric.json",
+                    "themes/twentytwentythree/styles/whisper.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.button:color.text",
+                "count": 15,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/electric.json",
+                    "themes/twentytwentythree/styles/whisper.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "styles:elements.link:color.text",
+                "count": 15,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/electric.json",
+                    "themes/twentytwentythree/styles/whisper.json"
+                ],
+                "likelyRole": "link"
+            },
+            {
+                "selector": "variation:Canary:elements.button:border.color",
+                "count": 15,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/electric.json",
+                    "themes/twentytwentythree/styles/whisper.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Pilgrimage:elements.h1:color.text",
+                "count": 15,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/electric.json",
+                    "themes/twentytwentythree/styles/whisper.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.heading:typography.fontWeight",
+                "count": 11,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json"
+                ],
+                "likelyRole": "heading"
+            },
+            {
+                "selector": "styles:blocks.core/post-date:typography.fontWeight",
+                "count": 11,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/post-title:typography.fontWeight",
+                "count": 11,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/query-pagination:typography.fontWeight",
+                "count": 11,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Sherbet:elements.button:typography.fontWeight",
+                "count": 11,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "styles:typography.fontSize",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.h5:typography.fontSize",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.h6:typography.fontSize",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/post-excerpt:typography.fontSize",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/site-title:typography.fontSize",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:spacing.padding.right",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:spacing.padding.left",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/quote:spacing.padding.right",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/quote:spacing.padding.left",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Block out:blocks.core/site-title:spacing.padding.top",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/block-out.json",
+                    "themes/twentytwentythree/styles/whisper.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Canary:blocks.core/post-featured-image:spacing.padding.top",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/block-out.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Canary:blocks.core/post-featured-image:spacing.padding.right",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/block-out.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Canary:blocks.core/post-featured-image:spacing.padding.bottom",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/block-out.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Canary:blocks.core/post-featured-image:spacing.padding.left",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/block-out.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Canary:blocks.core/post-featured-image:spacing.margin.top",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/block-out.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:spacing.padding.top",
+                "count": 9,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:spacing.padding.bottom",
+                "count": 9,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/comments-title:spacing.margin.bottom",
+                "count": 9,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/comments-pagination:spacing.margin.top",
+                "count": 9,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Whisper:spacing.padding.top",
+                "count": 9,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:color.background",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/grapes.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/electric.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Aubergine:elements.button:color.text",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/grapes.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/electric.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Grapes:elements.button:color.text",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/grapes.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/electric.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Canary:elements.button:color.text",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/grapes.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/electric.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Pilgrimage:elements.button:color.text",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentythree/theme.json",
+                    "themes/twentytwentythree/styles/aubergine.json",
+                    "themes/twentytwentythree/styles/grapes.json",
+                    "themes/twentytwentythree/styles/canary.json",
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/sherbet.json",
+                    "themes/twentytwentythree/styles/electric.json",
+                    "themes/twentytwentythree/styles/pitch.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Pilgrimage:blocks.core/separator:color.text",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Whisper:elements.h2:color.text",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Whisper:elements.h3:color.text",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Whisper:elements.heading:color.text",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json"
+                ],
+                "likelyRole": "heading"
+            },
+            {
+                "selector": "variation:Whisper:elements.link:color.text",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentythree/styles/pilgrimage.json",
+                    "themes/twentytwentythree/styles/whisper.json",
+                    "themes/twentytwentythree/styles/marigold.json"
+                ],
+                "likelyRole": "link"
+            }
+        ],
+        "blocks": {
+            "used": [],
+            "styles": []
+        },
+        "componentsGuess": [
+            {
+                "name": "Button",
+                "confidence": 0.94999999999999996,
+                "evidenceSelectors": [
+                    "variation:Aubergine:elements.button:color.text",
+                    "variation:Grapes:elements.button:color.text",
+                    "variation:Canary:elements.button:color.text",
+                    "variation:Pilgrimage:elements.button:color.text",
+                    "styles:elements.button:color.text"
+                ]
+            },
+            {
+                "name": "Navbar",
+                "confidence": 0.94999999999999996,
+                "evidenceSelectors": [
+                    "variation:Block out:blocks.core/navigation:typography.fontSize",
+                    "variation:Whisper:blocks.core/navigation:typography.fontSize",
+                    "styles:blocks.core/navigation:typography.fontSize",
+                    "variation:Sherbet:blocks.core/navigation:typography.fontWeight"
+                ]
+            }
+        ]
+    },
+    "evidence": {
+        "tokenEvidence": [],
+        "componentEvidence": []
+    },
+    "aiHints": {
+        "strictNoInvent": true,
+        "preferredNaming": "semantic",
+        "targetPlatforms": [
+            "web"
+        ]
+    }
+}

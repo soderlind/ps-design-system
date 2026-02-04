@@ -73,12 +73,12 @@ class Settings {
 	 */
 	private function get_defaults(): array {
 		return array(
-			'default_provider'       => 'openai',
-			'default_scope'          => 'tokens-components',
-			'include_styleguide'     => false,
-			'azure_openai_endpoint'  => '',
+			'default_provider'        => 'openai',
+			'default_scope'           => 'tokens-components',
+			'include_styleguide'      => false,
+			'azure_openai_endpoint'   => '',
 			'azure_openai_deployment' => '',
-			'azure_api_version'      => '2024-10-21',
+			'azure_api_version'       => '2024-10-21',
 		);
 	}
 
@@ -91,36 +91,36 @@ class Settings {
 	public function sanitize_general_settings( array $input ): array {
 		$sanitized = array();
 
-		$sanitized['default_provider'] = isset( $input['default_provider'] )
-			? sanitize_text_field( $input['default_provider'] )
+		$sanitized[ 'default_provider' ] = isset( $input[ 'default_provider' ] )
+			? sanitize_text_field( $input[ 'default_provider' ] )
 			: 'openai';
 
 		$allowed_providers = array( 'openai', 'azure_openai', 'anthropic' );
-		if ( ! in_array( $sanitized['default_provider'], $allowed_providers, true ) ) {
-			$sanitized['default_provider'] = 'openai';
+		if ( ! in_array( $sanitized[ 'default_provider' ], $allowed_providers, true ) ) {
+			$sanitized[ 'default_provider' ] = 'openai';
 		}
 
-		$sanitized['default_scope'] = isset( $input['default_scope'] )
-			? sanitize_text_field( $input['default_scope'] )
+		$sanitized[ 'default_scope' ] = isset( $input[ 'default_scope' ] )
+			? sanitize_text_field( $input[ 'default_scope' ] )
 			: 'tokens-components';
 
 		$allowed_scopes = array( 'tokens-only', 'tokens-components', 'full-system' );
-		if ( ! in_array( $sanitized['default_scope'], $allowed_scopes, true ) ) {
-			$sanitized['default_scope'] = 'tokens-components';
+		if ( ! in_array( $sanitized[ 'default_scope' ], $allowed_scopes, true ) ) {
+			$sanitized[ 'default_scope' ] = 'tokens-components';
 		}
 
-		$sanitized['include_styleguide'] = ! empty( $input['include_styleguide'] );
+		$sanitized[ 'include_styleguide' ] = ! empty( $input[ 'include_styleguide' ] );
 
-		$sanitized['azure_openai_endpoint'] = isset( $input['azure_openai_endpoint'] )
-			? esc_url_raw( $input['azure_openai_endpoint'] )
+		$sanitized[ 'azure_openai_endpoint' ] = isset( $input[ 'azure_openai_endpoint' ] )
+			? esc_url_raw( $input[ 'azure_openai_endpoint' ] )
 			: '';
 
-		$sanitized['azure_openai_deployment'] = isset( $input['azure_openai_deployment'] )
-			? sanitize_text_field( $input['azure_openai_deployment'] )
+		$sanitized[ 'azure_openai_deployment' ] = isset( $input[ 'azure_openai_deployment' ] )
+			? sanitize_text_field( $input[ 'azure_openai_deployment' ] )
 			: '';
 
-		$sanitized['azure_api_version'] = isset( $input['azure_api_version'] )
-			? sanitize_text_field( $input['azure_api_version'] )
+		$sanitized[ 'azure_api_version' ] = isset( $input[ 'azure_api_version' ] )
+			? sanitize_text_field( $input[ 'azure_api_version' ] )
 			: '2024-10-21';
 
 		return $sanitized;
@@ -186,7 +186,7 @@ class Settings {
 			$plaintext = sodium_crypto_secretbox_open( $ciphertext, $nonce, $key );
 
 			return false === $plaintext ? null : $plaintext;
-		} catch ( \Exception $e ) {
+		} catch (\Exception $e) {
 			return null;
 		}
 	}
@@ -273,14 +273,14 @@ class Settings {
 		$general = $this->get_general_settings();
 
 		return array(
-			'default_provider'   => $general['default_provider'] ?? 'openai',
-			'default_scope'      => $general['default_scope'] ?? 'tokens-components',
-			'include_styleguide' => $general['include_styleguide'] ?? false,
-			'azure_endpoint'     => $general['azure_openai_endpoint'] ?? '',
-			'azure_deployment'   => $general['azure_openai_deployment'] ?? '',
-			'azure_api_version'  => $general['azure_api_version'] ?? '2024-10-21',
-			'chunk_size'         => $general['chunk_size'] ?? 5,
-			'llm_timeout'        => $general['llm_timeout'] ?? 120,
+			'default_provider'   => $general[ 'default_provider' ] ?? 'openai',
+			'default_scope'      => $general[ 'default_scope' ] ?? 'tokens-components',
+			'include_styleguide' => $general[ 'include_styleguide' ] ?? false,
+			'azure_endpoint'     => $general[ 'azure_openai_endpoint' ] ?? '',
+			'azure_deployment'   => $general[ 'azure_openai_deployment' ] ?? '',
+			'azure_api_version'  => $general[ 'azure_api_version' ] ?? '2024-10-21',
+			'chunk_size'         => $general[ 'chunk_size' ] ?? 5,
+			'llm_timeout'        => $general[ 'llm_timeout' ] ?? 120,
 		);
 	}
 
@@ -318,13 +318,13 @@ class Settings {
 		$providers = $this->get_available_providers();
 
 		// Check if default is configured.
-		if ( isset( $providers[ $default ] ) && $providers[ $default ]['configured'] ) {
+		if ( isset( $providers[ $default ] ) && $providers[ $default ][ 'configured' ] ) {
 			return $default;
 		}
 
 		// Find first configured provider.
 		foreach ( $providers as $key => $info ) {
-			if ( $info['configured'] ) {
+			if ( $info[ 'configured' ] ) {
 				return $key;
 			}
 		}

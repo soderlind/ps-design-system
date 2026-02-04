@@ -69,7 +69,7 @@ class LLM_Client {
 
 		$meta = $job_manager->get_job_meta( $job_id );
 
-		if ( empty( $meta['extraction_path'] ) || ! file_exists( $meta['extraction_path'] ) ) {
+		if ( empty( $meta[ 'extraction_path' ] ) || ! file_exists( $meta[ 'extraction_path' ] ) ) {
 			$job_manager->fail_job( $job_id, 'Extraction file not found.' );
 			return;
 		}
@@ -77,12 +77,12 @@ class LLM_Client {
 		try {
 			$client = new self( $job_id, $job->provider );
 			$result = $client->synthesize(
-				$meta['extraction_path'],
+				$meta[ 'extraction_path' ],
 				(bool) $job->include_styleguide
 			);
 
-			if ( ! $result['success'] ) {
-				$job_manager->fail_job( $job_id, $result['error'] ?? 'Synthesis failed.' );
+			if ( ! $result[ 'success' ] ) {
+				$job_manager->fail_job( $job_id, $result[ 'error' ] ?? 'Synthesis failed.' );
 				return;
 			}
 
@@ -90,30 +90,30 @@ class LLM_Client {
 			$output_dir = $job_manager->ensure_output_dir( $job_id );
 
 			// Save design-system.md.
-			if ( ! empty( $result['design_system'] ) ) {
+			if ( ! empty( $result[ 'design_system' ] ) ) {
 				$ds_path = $output_dir . '/design-system.md';
-				file_put_contents( $ds_path, $result['design_system'] );
+				file_put_contents( $ds_path, $result[ 'design_system' ] );
 				$job_manager->save_output( $job_id, 'design-system', $ds_path );
 			}
 
 			// Save tokens.json.
-			if ( ! empty( $result['tokens'] ) ) {
+			if ( ! empty( $result[ 'tokens' ] ) ) {
 				$tokens_path = $output_dir . '/tokens.json';
-				file_put_contents( $tokens_path, $result['tokens'] );
+				file_put_contents( $tokens_path, $result[ 'tokens' ] );
 				$job_manager->save_output( $job_id, 'tokens', $tokens_path );
 			}
 
 			// Save styleguide.html.
-			if ( ! empty( $result['styleguide'] ) && 'NOT REQUESTED' !== $result['styleguide'] ) {
+			if ( ! empty( $result[ 'styleguide' ] ) && 'NOT REQUESTED' !== $result[ 'styleguide' ] ) {
 				$styleguide_path = $output_dir . '/styleguide.html';
-				file_put_contents( $styleguide_path, $result['styleguide'] );
+				file_put_contents( $styleguide_path, $result[ 'styleguide' ] );
 				$job_manager->save_output( $job_id, 'styleguide', $styleguide_path );
 			}
 
 			// Mark job complete.
 			$job_manager->complete_job( $job_id );
 
-		} catch ( \Throwable $e ) {
+		} catch (\Throwable $e) {
 			// Log the full error for debugging.
 			error_log( 'PS Design System LLM_Client error: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() );
 			error_log( 'Stack trace: ' . $e->getTraceAsString() );
@@ -146,10 +146,10 @@ class LLM_Client {
 		}
 
 		// Load supporting documents.
-		$template_content   = $this->load_prompt_file( 'design-system-template.md' );
-		$schema_content     = $this->load_prompt_file( 'wp-theme-extraction.v1.schema.json' );
-		$skeleton_content   = $include_styleguide ? $this->load_prompt_file( 'styleguide-skeleton.html' ) : '';
-		$synthesis_prompt   = $this->load_prompt_file( 'prompt-ai-synthesis.md', 'prompt' );
+		$template_content = $this->load_prompt_file( 'design-system-template.md' );
+		$schema_content   = $this->load_prompt_file( 'wp-theme-extraction.v1.schema.json' );
+		$skeleton_content = $include_styleguide ? $this->load_prompt_file( 'styleguide-skeleton.html' ) : '';
+		$synthesis_prompt = $this->load_prompt_file( 'prompt-ai-synthesis.md', 'prompt' );
 
 		// Build system prompt.
 		$system_prompt = $this->build_system_prompt( $synthesis_prompt );
@@ -163,18 +163,33 @@ class LLM_Client {
 			$include_styleguide
 		);
 
-		// Send to LLM.
-		$response = $this->provider->complete( $system_prompt, $user_prompt );
+		// Send to LLM (retry once on invalid tokens.json).
+		$attempts   = 0;
+		$last_error = 'LLM request failed.';
+		while ( $attempts < 2 ) {
+			++$attempts;
+			$response = $this->provider->complete( $system_prompt, $user_prompt );
 
-		if ( ! $response['success'] ) {
-			return array(
-				'success' => false,
-				'error'   => $response['error'] ?? 'LLM request failed.',
-			);
+			if ( ! $response[ 'success' ] ) {
+				$last_error = $response[ 'error' ] ?? 'LLM request failed.';
+				break;
+			}
+
+			$parsed = $this->parse_llm_response( $response[ 'content' ] );
+			if ( $parsed[ 'success' ] ) {
+				return $parsed;
+			}
+
+			$last_error = $parsed[ 'error' ] ?? 'Synthesis failed.';
+			if ( 'Invalid tokens.json' !== $last_error ) {
+				break;
+			}
 		}
 
-		// Parse response into files.
-		return $this->parse_llm_response( $response['content'] );
+		return array(
+			'success' => false,
+			'error'   => $last_error,
+		);
 	}
 
 	/**
@@ -228,7 +243,7 @@ class LLM_Client {
 		string $skeleton,
 		bool $include_styleguide
 	): string {
-		$prompt = "# Task\n\n";
+		$prompt  = "# Task\n\n";
 		$prompt .= "Generate a portable design system from the following WordPress theme extraction.\n\n";
 
 		$prompt .= "## Required Output Format (STRICT)\n\n";
@@ -279,20 +294,21 @@ class LLM_Client {
 	 * @return array{success: bool, design_system?: string, tokens?: string, styleguide?: string, error?: string}
 	 */
 	private function parse_llm_response( string $content ): array {
-		$result = array(
+		$result         = array(
 			'success'       => false,
 			'design_system' => '',
 			'tokens'        => '',
 			'styleguide'    => '',
 		);
+		$invalid_tokens = false;
 
 		// Pattern to match file sections.
 		$pattern = '/####\s*FILE:\s*([\w\-\.]+)\s*\n(.*?)(?=####\s*FILE:|$)/si';
 
 		if ( preg_match_all( $pattern, $content, $matches, PREG_SET_ORDER ) ) {
 			foreach ( $matches as $match ) {
-				$filename = strtolower( trim( $match[1] ) );
-				$file_content = trim( $match[2] );
+				$filename     = strtolower( trim( $match[ 1 ] ) );
+				$file_content = trim( $match[ 2 ] );
 
 				// Remove markdown code fences if present.
 				$file_content = preg_replace( '/^```[\w]*\n?/', '', $file_content );
@@ -301,33 +317,35 @@ class LLM_Client {
 
 				switch ( $filename ) {
 					case 'design-system.md':
-						$result['design_system'] = $file_content;
+						$result[ 'design_system' ] = $file_content;
 						break;
 
 					case 'tokens.json':
 						// Validate JSON.
 						$json = json_decode( $file_content, true );
 						if ( null !== $json ) {
-							$result['tokens'] = wp_json_encode( $json, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
+							$result[ 'tokens' ] = wp_json_encode( $json, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
 						} else {
-							$result['tokens'] = $file_content;
+							$invalid_tokens = true;
 						}
 						break;
 
 					case 'styleguide.html':
-						$result['styleguide'] = $file_content;
+						$result[ 'styleguide' ] = $file_content;
 						break;
 				}
 			}
 
 			// Check if we got the required files.
-			if ( ! empty( $result['design_system'] ) && ! empty( $result['tokens'] ) ) {
-				$result['success'] = true;
+			if ( $invalid_tokens ) {
+				$result[ 'error' ] = 'Invalid tokens.json';
+			} elseif ( ! empty( $result[ 'design_system' ] ) && ! empty( $result[ 'tokens' ] ) ) {
+				$result[ 'success' ] = true;
 			} else {
-				$result['error'] = 'Could not parse required files from LLM response.';
+				$result[ 'error' ] = 'Could not parse required files from LLM response.';
 			}
 		} else {
-			$result['error'] = 'LLM response did not match expected format.';
+			$result[ 'error' ] = 'LLM response did not match expected format.';
 		}
 
 		return $result;

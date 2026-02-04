@@ -47,7 +47,7 @@ final readonly class Azure_OpenAI implements Provider_Interface {
 	/**
 	 * Get provider name.
 	 */
-	#[Override]
+	#[Override ]
 	public function get_name(): string {
 		return 'Azure OpenAI';
 	}
@@ -55,7 +55,7 @@ final readonly class Azure_OpenAI implements Provider_Interface {
 	/**
 	 * Check if provider is configured.
 	 */
-	#[Override]
+	#[Override ]
 	public function is_configured(): bool {
 		return $this->settings->has_api_key( 'azure_openai' )
 			&& ! empty( $this->settings->get( 'azure_openai_endpoint' ) )
@@ -81,7 +81,7 @@ final readonly class Azure_OpenAI implements Provider_Interface {
 	 * @param array<string, mixed> $options       Additional options.
 	 * @return array{success: bool, content: string, error?: string, usage?: array}
 	 */
-	#[Override]
+	#[Override ]
 	public function complete( string $system_prompt, string $user_prompt, array $options = [] ): array {
 		if ( ! $this->is_configured() ) {
 			return [
@@ -93,8 +93,8 @@ final readonly class Azure_OpenAI implements Provider_Interface {
 
 		$api_key = $this->settings->get_api_key( 'azure_openai' );
 
-		$max_tokens  = $options['max_tokens'] ?? 16000;
-		$temperature = $options['temperature'] ?? 0.3;
+		$max_tokens  = $options[ 'max_tokens' ] ?? 16000;
+		$temperature = $options[ 'temperature' ] ?? 0.3;
 
 		$body = [
 			'messages'    => [
@@ -168,8 +168,8 @@ final readonly class Azure_OpenAI implements Provider_Interface {
 			return new \WP_Error( 'invalid_response', 'Invalid JSON response from Azure OpenAI.' );
 		}
 
-		$data = json_decode( $body, true );
-		$data['_status_code'] = $status_code;
+		$data                 = json_decode( $body, true );
+		$data[ '_status_code' ] = $status_code;
 
 		return $data;
 	}
@@ -189,10 +189,10 @@ final readonly class Azure_OpenAI implements Provider_Interface {
 			];
 		}
 
-		$status_code = $response['_status_code'] ?? 200;
+		$status_code = $response[ '_status_code' ] ?? 200;
 
 		if ( $status_code !== 200 ) {
-			$error = $response['error']['message'] ?? 'Unknown Azure OpenAI error.';
+			$error = $response[ 'error' ][ 'message' ] ?? 'Unknown Azure OpenAI error.';
 			return [
 				'success' => false,
 				'content' => '',
@@ -200,12 +200,12 @@ final readonly class Azure_OpenAI implements Provider_Interface {
 			];
 		}
 
-		$content = $response['choices'][0]['message']['content'] ?? '';
+		$content = $response[ 'choices' ][ 0 ][ 'message' ][ 'content' ] ?? '';
 
 		return [
 			'success' => true,
 			'content' => $content,
-			'usage'   => $response['usage'] ?? [],
+			'usage'   => $response[ 'usage' ] ?? [],
 		];
 	}
 }

@@ -1,0 +1,2325 @@
+{
+    "meta": {
+        "schemaVersion": "1.0",
+        "generatedAt": "2026-02-04T14:17:18+00:00",
+        "theme": {
+            "name": "Twenty Twenty-Four",
+            "version": "1.4",
+            "author": "the WordPress team",
+            "stylesheet": "twentytwentyfour",
+            "template": "twentytwentyfour",
+            "isChildTheme": false,
+            "paths": {
+                "themeRoot": "/Users/persoderlind/Sites/plugins/app/public/wp-content/themes/twentytwentyfour",
+                "childThemeRoot": null
+            }
+        },
+        "site": {
+            "wpVersion": "6.9",
+            "phpVersion": "8.3.23",
+            "locale": "en_US"
+        },
+        "scope": "full-system"
+    },
+    "sources": {
+        "cssFiles": [
+            {
+                "path": "themes/twentytwentyfour/style.css",
+                "hash": "sha256:c7d5e661f02a1d94d4dfae8e8d8f9b5794360e34a5cb6c6cfba937cfc65fa911",
+                "bytes": 1201,
+                "role": "style-css"
+            },
+            {
+                "path": "themes/twentytwentyfour/assets/css/button-outline.css",
+                "hash": "sha256:d109c780eab486a0d2bc684015cfb5b4a33e754ed6f39f10321da70abe9b2987",
+                "bytes": 357,
+                "role": "component"
+            }
+        ],
+        "templateFiles": [],
+        "phpFiles": [],
+        "themeJson": {
+            "present": true,
+            "path": "/Users/persoderlind/Sites/plugins/app/public/wp-content/themes/twentytwentyfour/theme.json",
+            "hash": "sha256:3d7be217a7624ff6705d4886232ae7762e6a06496f550dd2624ea48c99da918a"
+        }
+    },
+    "tokens": {
+        "raw": {
+            "colors": [
+                {
+                    "value": "#f9f9f9",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/onyx.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.base",
+                        "variation:Onyx:color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#ffffff",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/maelstrom.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.base-2",
+                        "variation:Maelstrom:color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#111111",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#636363",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.contrast-2"
+                    ]
+                },
+                {
+                    "value": "#A4A4A4",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/mint.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.contrast-3",
+                        "variation:Mint:color.palette.contrast-3"
+                    ]
+                },
+                {
+                    "value": "#cfcabe",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.accent"
+                    ]
+                },
+                {
+                    "value": "#c2a990",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.accent-2"
+                    ]
+                },
+                {
+                    "value": "#d8613c",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.accent-3"
+                    ]
+                },
+                {
+                    "value": "#b1c5a4",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.accent-4"
+                    ]
+                },
+                {
+                    "value": "#b5bdbc",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.color.palette.accent-5"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--color--base)",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/rust.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:color.background",
+                        "styles:elements.button:color.text",
+                        "variation:Rust:blocks.core/quote:color.background",
+                        "variation:Ember:elements.button:color.text"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--color--contrast)",
+                    "count": 14,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/maelstrom.json",
+                        "themes/twentytwentyfour/styles/rust.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:color.text",
+                        "styles:elements.button:color.background",
+                        "styles:elements.button:border.color",
+                        "styles:elements.heading:color.text",
+                        "styles:elements.link:color.text"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--color--contrast-2)",
+                    "count": 10,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/ice.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.caption:color.text",
+                        "styles:blocks.core/code:color.text",
+                        "styles:blocks.core/comment-date:color.text",
+                        "styles:blocks.core/post-date:color.text",
+                        "styles:blocks.core/site-tagline:color.text"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--color--base-2)",
+                    "count": 3,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/maelstrom.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/code:color.background",
+                        "styles:blocks.core/quote:color.background",
+                        "variation:Maelstrom:elements.button:color.text"
+                    ]
+                },
+                {
+                    "value": "currentColor",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/separator:border.color"
+                    ]
+                },
+                {
+                    "value": "#D6D2CE",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/fossil.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Fossil:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#E1DFDB",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/fossil.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Fossil:color.palette.base-2"
+                    ]
+                },
+                {
+                    "value": "#1A1514",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/fossil.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Fossil:color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#65574E",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/fossil.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Fossil:color.palette.contrast-2"
+                    ]
+                },
+                {
+                    "value": "#958D86",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/fossil.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Fossil:color.palette.contrast-3"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--color--white)",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/ice.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Fossil:elements.button:color.text",
+                        "variation:Ice:elements.button:color.text"
+                    ]
+                },
+                {
+                    "value": "#EBEBEF",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/ice.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Ice:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#DCE0E6",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/ice.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Ice:color.palette.base-2"
+                    ]
+                },
+                {
+                    "value": "#1C2930",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/ice.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Ice:color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#37505d",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/ice.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Ice:color.palette.contrast-2"
+                    ]
+                },
+                {
+                    "value": "#96A5B2",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/ice.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Ice:color.palette.contrast-3"
+                    ]
+                },
+                {
+                    "value": "#38629F",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/maelstrom.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Maelstrom:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#244E8A",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/maelstrom.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Maelstrom:color.palette.base-2"
+                    ]
+                },
+                {
+                    "value": "#FFFFFFA1",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/maelstrom.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Maelstrom:color.palette.contrast-2"
+                    ]
+                },
+                {
+                    "value": "#D5E0F0",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/maelstrom.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Maelstrom:color.palette.contrast-3"
+                    ]
+                },
+                {
+                    "value": "#e4efeb",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/mint.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Mint:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#f1fefb",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/mint.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Mint:color.palette.base-2"
+                    ]
+                },
+                {
+                    "value": "#000000",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/styles/mint.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Mint:color.palette.contrast",
+                        "variation:Ember:color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#353535",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/mint.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Mint:color.palette.contrast-2"
+                    ]
+                },
+                {
+                    "value": "#F3F0E7",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/rust.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Rust:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#ECEADF",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/rust.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Rust:color.palette.base-2"
+                    ]
+                },
+                {
+                    "value": "#A62B0C",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/rust.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Rust:color.palette.contrast"
+                    ]
+                },
+                {
+                    "value": "#F9F8F5",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Ember:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#D73301",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Ember:color.palette.contrast-2"
+                    ]
+                },
+                {
+                    "value": "#f6decd",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Ember:color.palette.base-2"
+                    ]
+                },
+                {
+                    "value": "#272727",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/onyx.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Onyx:color.palette.base"
+                    ]
+                },
+                {
+                    "value": "#303030",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/onyx.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Onyx:color.palette.base-2"
+                    ]
+                },
+                {
+                    "value": "#B7B7B7",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/onyx.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Onyx:color.palette.contrast-2"
+                    ]
+                },
+                {
+                    "value": "#909090",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/onyx.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Onyx:color.palette.contrast-3"
+                    ]
+                },
+                {
+                    "value": "#5F584F",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/onyx.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Onyx:color.palette.accent"
+                    ]
+                },
+                {
+                    "value": "#6D533C",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/onyx.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Onyx:color.palette.accent-2"
+                    ]
+                },
+                {
+                    "value": "#973C20",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/onyx.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Onyx:color.palette.accent-3"
+                    ]
+                },
+                {
+                    "value": "#4D5B48",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/onyx.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Onyx:color.palette.accent-4"
+                    ]
+                },
+                {
+                    "value": "#4F5959",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/onyx.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Onyx:color.palette.accent-5"
+                    ]
+                }
+            ],
+            "fontFamilies": [
+                {
+                    "value": "\"Inter\", sans-serif",
+                    "count": 3,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/ice.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontFamilies.body",
+                        "variation:Fossil:typography.fontFamilies.heading",
+                        "variation:Ice:typography.fontFamilies.heading"
+                    ]
+                },
+                {
+                    "value": "Cardo",
+                    "count": 3,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/maelstrom.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontFamilies.heading",
+                        "variation:Fossil:typography.fontFamilies.body",
+                        "variation:Maelstrom:typography.fontFamilies.body"
+                    ]
+                },
+                {
+                    "value": "-apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif",
+                    "count": 6,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/ice.json",
+                        "themes/twentytwentyfour/styles/maelstrom.json",
+                        "themes/twentytwentyfour/styles/mint.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontFamilies.system-sans-serif",
+                        "variation:Fossil:typography.fontFamilies.system-sans-serif",
+                        "variation:Ice:typography.fontFamilies.system-sans-serif",
+                        "variation:Maelstrom:typography.fontFamilies.system-sans-serif",
+                        "variation:Mint:typography.fontFamilies.system-sans-serif"
+                    ]
+                },
+                {
+                    "value": "Iowan Old Style, Apple Garamond, Baskerville, Times New Roman, Droid Serif, Times, Source Serif Pro, serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol",
+                    "count": 6,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/ice.json",
+                        "themes/twentytwentyfour/styles/maelstrom.json",
+                        "themes/twentytwentyfour/styles/mint.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontFamilies.system-serif",
+                        "variation:Fossil:typography.fontFamilies.system-serif",
+                        "variation:Ice:typography.fontFamilies.system-serif",
+                        "variation:Maelstrom:typography.fontFamilies.system-serif",
+                        "variation:Mint:typography.fontFamilies.system-serif"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-family--body)",
+                    "count": 7,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/mint.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:typography.fontFamily",
+                        "styles:elements.caption:typography.fontFamily",
+                        "styles:blocks.core/site-title:typography.fontFamily",
+                        "variation:Mint:typography.fontFamily",
+                        "variation:Mint:elements.caption:typography.fontFamily"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-family--heading)",
+                    "count": 14,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/ice.json",
+                        "themes/twentytwentyfour/styles/maelstrom.json",
+                        "themes/twentytwentyfour/styles/mint.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.heading:typography.fontFamily",
+                        "styles:blocks.core/pullquote:typography.fontFamily",
+                        "styles:blocks.core/quote:typography.fontFamily",
+                        "variation:Fossil:elements.button:typography.fontFamily",
+                        "variation:Fossil:blocks.core/quote:typography.fontFamily"
+                    ]
+                },
+                {
+                    "value": "\"Jost\", sans-serif",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfour/styles/ice.json",
+                        "themes/twentytwentyfour/styles/maelstrom.json",
+                        "themes/twentytwentyfour/styles/mint.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Ice:typography.fontFamilies.body",
+                        "variation:Maelstrom:typography.fontFamilies.heading",
+                        "variation:Mint:typography.fontFamilies.body",
+                        "variation:Ember:typography.fontFamilies.heading"
+                    ]
+                },
+                {
+                    "value": "\"Instrument Sans\", sans-serif",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/styles/mint.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Mint:typography.fontFamilies.heading",
+                        "variation:Ember:typography.fontFamilies.body"
+                    ]
+                }
+            ],
+            "fontSizes": [
+                {
+                    "value": "0.9rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.small"
+                    ]
+                },
+                {
+                    "value": "1.05rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.medium"
+                    ]
+                },
+                {
+                    "value": "1.85rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.large"
+                    ]
+                },
+                {
+                    "value": "2.5rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.x-large"
+                    ]
+                },
+                {
+                    "value": "3.27rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.typography.fontSizes.xx-large"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-size--medium)",
+                    "count": 3,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:typography.fontSize",
+                        "styles:elements.h5:typography.fontSize",
+                        "styles:blocks.core/code:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-size--small)",
+                    "count": 22,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/maelstrom.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.button:typography.fontSize",
+                        "styles:elements.h6:typography.fontSize",
+                        "styles:blocks.core/comment-author-name:typography.fontSize",
+                        "styles:blocks.core/comment-content:typography.fontSize",
+                        "styles:blocks.core/comment-date:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "0.8rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.caption:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-size--xx-large)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.h1:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-size--x-large)",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/mint.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.h2:typography.fontSize",
+                        "styles:blocks.core/pullquote:typography.fontSize",
+                        "variation:Mint:elements.h1:typography.fontSize",
+                        "variation:Mint:blocks.core/pullquote:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--font-size--large)",
+                    "count": 10,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/ice.json",
+                        "themes/twentytwentyfour/styles/mint.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.h3:typography.fontSize",
+                        "styles:blocks.core/quote:typography.fontSize",
+                        "variation:Fossil:blocks.core/pullquote:typography.fontSize",
+                        "variation:Fossil:blocks.core/quote:typography.fontSize",
+                        "variation:Ice:blocks.core/pullquote:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "clamp(1.1rem, 1.1rem + ((1vw - 0.2rem) * 0.767), 1.5rem)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.h4:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "1.2rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/site-title:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "0.75rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/ice.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Ice:elements.button:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "2.1rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/mint.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Mint:elements.h2:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "1.6rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/mint.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Mint:elements.h4:typography.fontSize"
+                    ]
+                },
+                {
+                    "value": "1.4rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/mint.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Mint:elements.h5:typography.fontSize"
+                    ]
+                }
+            ],
+            "fontWeights": [
+                {
+                    "value": "400",
+                    "count": 10,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/ice.json",
+                        "themes/twentytwentyfour/styles/mint.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:typography.fontWeight",
+                        "styles:elements.heading:typography.fontWeight",
+                        "styles:blocks.core/code:typography.fontWeight",
+                        "styles:blocks.core/pullquote:typography.fontWeight",
+                        "variation:Fossil:blocks.core/site-title:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "500",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.button:typography.fontWeight",
+                        "styles:blocks.core/navigation:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "600",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/mint.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/comment-author-name:typography.fontWeight",
+                        "styles:blocks.core/site-title:typography.fontWeight",
+                        "variation:Mint:elements.heading:typography.fontWeight",
+                        "variation:Mint:blocks.core/pullquote:typography.fontWeight"
+                    ]
+                },
+                {
+                    "value": "normal",
+                    "count": 7,
+                    "files": [
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/ice.json",
+                        "themes/twentytwentyfour/styles/maelstrom.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Fossil:elements.heading:typography.fontWeight",
+                        "variation:Fossil:blocks.core/pullquote:typography.fontWeight",
+                        "variation:Ice:elements.heading:typography.fontWeight",
+                        "variation:Ice:blocks.core/pullquote:typography.fontWeight",
+                        "variation:Maelstrom:blocks.core/site-title:typography.fontWeight"
+                    ]
+                }
+            ],
+            "lineHeights": [
+                {
+                    "value": "1.55",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.15",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.h1:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.2",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/ice.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.heading:typography.lineHeight",
+                        "variation:Fossil:blocks.core/pullquote:typography.lineHeight",
+                        "variation:Ice:blocks.core/pullquote:typography.lineHeight",
+                        "variation:Ember:blocks.core/pullquote:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.6",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/code:typography.lineHeight",
+                        "styles:blocks.core/post-excerpt:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.5",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/pullquote:typography.lineHeight"
+                    ]
+                },
+                {
+                    "value": "1.3",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/mint.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/quote:typography.lineHeight",
+                        "variation:Mint:blocks.core/pullquote:typography.lineHeight"
+                    ]
+                }
+            ],
+            "spacing": [
+                {
+                    "value": "1rem",
+                    "count": 5,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json",
+                        "themes/twentytwentyfour/styles/ice.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.10",
+                        "styles:elements.button:spacing.padding.right",
+                        "styles:elements.button:spacing.padding.left",
+                        "variation:Ice:elements.button:spacing.padding.top",
+                        "variation:Ice:elements.button:spacing.padding.bottom"
+                    ]
+                },
+                {
+                    "value": "min(1.5rem, 2vw)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.20"
+                    ]
+                },
+                {
+                    "value": "min(2.5rem, 3vw)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.30"
+                    ]
+                },
+                {
+                    "value": "min(4rem, 5vw)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.40"
+                    ]
+                },
+                {
+                    "value": "min(6.5rem, 8vw)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.50"
+                    ]
+                },
+                {
+                    "value": "min(10.5rem, 13vw)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.spacing.spacingSizes.60"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--spacing--50)",
+                    "count": 3,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:spacing.padding.right",
+                        "styles:spacing.padding.left",
+                        "styles:blocks.core/gallery:spacing.margin.bottom"
+                    ]
+                },
+                {
+                    "value": "1.2rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:spacing.blockGap"
+                    ]
+                },
+                {
+                    "value": "0.6rem",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.button:spacing.padding.top",
+                        "styles:elements.button:spacing.padding.bottom"
+                    ]
+                },
+                {
+                    "value": "0px",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/categories:spacing.padding.right",
+                        "styles:blocks.core/categories:spacing.padding.left",
+                        "styles:blocks.core/comment-date:spacing.margin.top",
+                        "styles:blocks.core/comment-date:spacing.margin.bottom"
+                    ]
+                },
+                {
+                    "value": "calc(var(--wp--preset--spacing--30) + 0.75rem)",
+                    "count": 8,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/code:spacing.padding.top",
+                        "styles:blocks.core/code:spacing.padding.right",
+                        "styles:blocks.core/code:spacing.padding.bottom",
+                        "styles:blocks.core/code:spacing.padding.left",
+                        "styles:blocks.core/quote:spacing.padding.top"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--spacing--20)",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/comment-content:spacing.margin.top",
+                        "styles:blocks.core/comment-content:spacing.margin.bottom"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--spacing--10)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/list:spacing.padding.left"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--spacing--40)",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/pullquote:spacing.padding.top",
+                        "styles:blocks.core/pullquote:spacing.padding.bottom"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--spacing--30)",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/query-no-results:spacing.padding.top"
+                    ]
+                },
+                {
+                    "value": "0.9rem",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Fossil:elements.button:spacing.padding.top",
+                        "variation:Fossil:elements.button:spacing.padding.bottom",
+                        "variation:Ember:elements.button:spacing.padding.top",
+                        "variation:Ember:elements.button:spacing.padding.bottom"
+                    ]
+                },
+                {
+                    "value": "2rem",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Fossil:elements.button:spacing.padding.right",
+                        "variation:Fossil:elements.button:spacing.padding.left",
+                        "variation:Ember:elements.button:spacing.padding.right",
+                        "variation:Ember:elements.button:spacing.padding.left"
+                    ]
+                },
+                {
+                    "value": "2.2rem",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/styles/ice.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Ice:elements.button:spacing.padding.right",
+                        "variation:Ice:elements.button:spacing.padding.left"
+                    ]
+                },
+                {
+                    "value": "0.8rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/maelstrom.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Maelstrom:elements.button:spacing.padding.top"
+                    ]
+                },
+                {
+                    "value": "1.6rem",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/styles/maelstrom.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Maelstrom:elements.button:spacing.padding.right",
+                        "variation:Maelstrom:elements.button:spacing.padding.left"
+                    ]
+                },
+                {
+                    "value": "0.98rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/maelstrom.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Maelstrom:elements.button:spacing.padding.bottom"
+                    ]
+                }
+            ],
+            "radii": [
+                {
+                    "value": ".33rem",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:elements.button:border.radius"
+                    ]
+                },
+                {
+                    "value": "90px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/avatar:border.radius"
+                    ]
+                },
+                {
+                    "value": "var(--wp--preset--spacing--20)",
+                    "count": 4,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/code:border.radius",
+                        "styles:blocks.core/post-featured-image:border.radius",
+                        "styles:blocks.core/pullquote:border.radius",
+                        "styles:blocks.core/quote:border.radius"
+                    ]
+                },
+                {
+                    "value": "100px",
+                    "count": 2,
+                    "files": [
+                        "themes/twentytwentyfour/styles/fossil.json",
+                        "themes/twentytwentyfour/styles/ember.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Fossil:elements.button:border.radius",
+                        "variation:Ember:elements.button:border.radius"
+                    ]
+                },
+                {
+                    "value": "4px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/ice.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Ice:elements.button:border.radius"
+                    ]
+                },
+                {
+                    "value": "6px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/styles/maelstrom.json"
+                    ],
+                    "sampleSelectors": [
+                        "variation:Maelstrom:elements.button:border.radius"
+                    ]
+                }
+            ],
+            "shadows": [],
+            "borders": [
+                {
+                    "value": "0 0 1px 0",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "styles:blocks.core/separator:border.width"
+                    ]
+                }
+            ],
+            "breakpoints": [],
+            "layout": [
+                {
+                    "value": "620px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.layout.contentSize"
+                    ]
+                },
+                {
+                    "value": "1280px",
+                    "count": 1,
+                    "files": [
+                        "themes/twentytwentyfour/theme.json"
+                    ],
+                    "sampleSelectors": [
+                        "theme.json:settings.layout.wideSize"
+                    ]
+                }
+            ],
+            "presets": {
+                "color.base": "#f9f9f9",
+                "color.base-2": "#ffffff",
+                "color.contrast": "#111111",
+                "color.contrast-2": "#636363",
+                "color.contrast-3": "#A4A4A4",
+                "color.accent": "#cfcabe",
+                "color.accent-2": "#c2a990",
+                "color.accent-3": "#d8613c",
+                "color.accent-4": "#b1c5a4",
+                "color.accent-5": "#b5bdbc",
+                "font-family.body": "\"Inter\", sans-serif",
+                "font-family.heading": "Cardo",
+                "font-family.system-sans-serif": "-apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif",
+                "font-family.system-serif": "Iowan Old Style, Apple Garamond, Baskerville, Times New Roman, Droid Serif, Times, Source Serif Pro, serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol"
+            }
+        },
+        "normalized": {
+            "color": {
+                "background": {
+                    "value": "#f9f9f9",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:color.background"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:elements.button:color.text"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "variation:Rust:blocks.core/quote:color.background"
+                        }
+                    ]
+                },
+                "text": {
+                    "value": "#111111",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:color.text"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:elements.button:color.background"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:elements.button:border.color"
+                        }
+                    ]
+                },
+                "primary": {
+                    "value": "#d8613c",
+                    "confidence": 0.75,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "theme.json:settings.color.palette.accent-3"
+                        }
+                    ]
+                }
+            },
+            "typography": {
+                "fontFamily.sans": {
+                    "value": "var(--wp--preset--font-family--body)",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:typography.fontFamily"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:elements.caption:typography.fontFamily"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:blocks.core/site-title:typography.fontFamily"
+                        }
+                    ]
+                },
+                "fontFamily.serif": {
+                    "value": "Iowan Old Style, Apple Garamond, Baskerville, Times New Roman, Droid Serif, Times, Source Serif Pro, serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "theme.json:settings.typography.fontFamilies.system-serif"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "variation:Fossil:typography.fontFamilies.system-serif"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "variation:Ice:typography.fontFamilies.system-serif"
+                        }
+                    ]
+                },
+                "fontSize.1": {
+                    "value": "0.9rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.small"
+                        }
+                    ]
+                },
+                "fontSize.2": {
+                    "value": "1.05rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.medium"
+                        }
+                    ]
+                },
+                "fontSize.3": {
+                    "value": "1.85rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.large"
+                        }
+                    ]
+                },
+                "fontSize.4": {
+                    "value": "2.5rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.x-large"
+                        }
+                    ]
+                },
+                "fontSize.5": {
+                    "value": "3.27rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "theme.json:settings.typography.fontSizes.xx-large"
+                        }
+                    ]
+                },
+                "fontWeight.regular": {
+                    "value": "400",
+                    "confidence": 0.59999999999999998,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:elements.heading:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:blocks.core/code:typography.fontWeight"
+                        }
+                    ]
+                },
+                "fontWeight.medium": {
+                    "value": "500",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:elements.button:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:blocks.core/navigation:typography.fontWeight"
+                        }
+                    ]
+                },
+                "fontWeight.semibold": {
+                    "value": "600",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:blocks.core/comment-author-name:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:blocks.core/site-title:typography.fontWeight"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "variation:Mint:elements.heading:typography.fontWeight"
+                        }
+                    ]
+                },
+                "lineHeight.body": {
+                    "value": "1.55",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:typography.lineHeight"
+                        }
+                    ]
+                },
+                "lineHeight.heading": {
+                    "value": "1.15",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:elements.h1:typography.lineHeight"
+                        }
+                    ]
+                }
+            },
+            "space": {
+                "1": {
+                    "value": "1rem",
+                    "confidence": 0.90000000000000002,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "theme.json:settings.spacing.spacingSizes.10"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:elements.button:spacing.padding.right"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:elements.button:spacing.padding.left"
+                        }
+                    ]
+                }
+            },
+            "radius": {
+                "sm": {
+                    "value": "var(--wp--preset--spacing--20)",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:blocks.core/code:border.radius"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:blocks.core/post-featured-image:border.radius"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:blocks.core/pullquote:border.radius"
+                        }
+                    ]
+                },
+                "md": {
+                    "value": "100px",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/styles/fossil.json",
+                            "locator": "variation:Fossil:elements.button:border.radius"
+                        },
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/styles/fossil.json",
+                            "locator": "variation:Ember:elements.button:border.radius"
+                        }
+                    ]
+                },
+                "lg": {
+                    "value": ".33rem",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:elements.button:border.radius"
+                        }
+                    ]
+                }
+            },
+            "shadow": [],
+            "border": {
+                "default": {
+                    "value": "0 0 1px 0",
+                    "confidence": 0.5,
+                    "sources": [
+                        {
+                            "type": "css",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "styles:blocks.core/separator:border.width"
+                        }
+                    ]
+                }
+            },
+            "breakpoint": [],
+            "layout": {
+                "maxContentWidth": {
+                    "value": "620px",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "theme.json:settings.layout.contentSize"
+                        }
+                    ]
+                },
+                "maxWideWidth": {
+                    "value": "1280px",
+                    "confidence": 0.94999999999999996,
+                    "sources": [
+                        {
+                            "type": "theme.json",
+                            "path": "themes/twentytwentyfour/theme.json",
+                            "locator": "theme.json:settings.layout.wideSize"
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "inventory": {
+        "selectors": [
+            {
+                "selector": "styles:elements.button:typography.fontSize",
+                "count": 22,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "styles:elements.h6:typography.fontSize",
+                "count": 22,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/comment-author-name:typography.fontSize",
+                "count": 22,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/comment-content:typography.fontSize",
+                "count": 22,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/comment-date:typography.fontSize",
+                "count": 22,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:color.text",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/rust.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.button:color.background",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/rust.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "styles:elements.button:border.color",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/rust.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "styles:elements.heading:color.text",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/rust.json"
+                ],
+                "likelyRole": "heading"
+            },
+            {
+                "selector": "styles:elements.link:color.text",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/rust.json"
+                ],
+                "likelyRole": "link"
+            },
+            {
+                "selector": "styles:elements.heading:typography.fontFamily",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "heading"
+            },
+            {
+                "selector": "styles:blocks.core/pullquote:typography.fontFamily",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/quote:typography.fontFamily",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Fossil:elements.button:typography.fontFamily",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "button"
+            },
+            {
+                "selector": "variation:Fossil:blocks.core/quote:typography.fontFamily",
+                "count": 14,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.caption:color.text",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/code:color.text",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/comment-date:color.text",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/post-date:color.text",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/site-tagline:color.text",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.h3:typography.fontSize",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/quote:typography.fontSize",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Fossil:blocks.core/pullquote:typography.fontSize",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Fossil:blocks.core/quote:typography.fontSize",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Ice:blocks.core/pullquote:typography.fontSize",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:typography.fontWeight",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.heading:typography.fontWeight",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "heading"
+            },
+            {
+                "selector": "styles:blocks.core/code:typography.fontWeight",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/pullquote:typography.fontWeight",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Fossil:blocks.core/site-title:typography.fontWeight",
+                "count": 10,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/code:spacing.padding.top",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfour/theme.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/code:spacing.padding.right",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfour/theme.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/code:spacing.padding.bottom",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfour/theme.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/code:spacing.padding.left",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfour/theme.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/quote:spacing.padding.top",
+                "count": 8,
+                "files": [
+                    "themes/twentytwentyfour/theme.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:typography.fontFamily",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/mint.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:elements.caption:typography.fontFamily",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/mint.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "styles:blocks.core/site-title:typography.fontFamily",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/mint.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Mint:typography.fontFamily",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/mint.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Mint:elements.caption:typography.fontFamily",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/mint.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Fossil:elements.heading:typography.fontWeight",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "heading"
+            },
+            {
+                "selector": "variation:Fossil:blocks.core/pullquote:typography.fontWeight",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Ice:elements.heading:typography.fontWeight",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "heading"
+            },
+            {
+                "selector": "variation:Ice:blocks.core/pullquote:typography.fontWeight",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Maelstrom:blocks.core/site-title:typography.fontWeight",
+                "count": 7,
+                "files": [
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "theme.json:settings.typography.fontFamilies.system-sans-serif",
+                "count": 6,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Fossil:typography.fontFamilies.system-sans-serif",
+                "count": 6,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Ice:typography.fontFamilies.system-sans-serif",
+                "count": 6,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Maelstrom:typography.fontFamilies.system-sans-serif",
+                "count": 6,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            },
+            {
+                "selector": "variation:Mint:typography.fontFamilies.system-sans-serif",
+                "count": 6,
+                "files": [
+                    "themes/twentytwentyfour/theme.json",
+                    "themes/twentytwentyfour/styles/fossil.json",
+                    "themes/twentytwentyfour/styles/ice.json",
+                    "themes/twentytwentyfour/styles/maelstrom.json",
+                    "themes/twentytwentyfour/styles/mint.json",
+                    "themes/twentytwentyfour/styles/ember.json"
+                ],
+                "likelyRole": "unknown"
+            }
+        ],
+        "blocks": {
+            "used": [],
+            "styles": []
+        },
+        "componentsGuess": [
+            {
+                "name": "Button",
+                "confidence": 0.94999999999999996,
+                "evidenceSelectors": [
+                    "styles:elements.button:color.text",
+                    "variation:Ember:elements.button:color.text",
+                    "styles:elements.button:color.background",
+                    "styles:elements.button:border.color",
+                    "variation:Maelstrom:elements.button:color.text"
+                ]
+            },
+            {
+                "name": "Navbar",
+                "confidence": 0.62,
+                "evidenceSelectors": [
+                    "styles:blocks.core/navigation:typography.fontWeight"
+                ]
+            }
+        ]
+    },
+    "evidence": {
+        "tokenEvidence": [],
+        "componentEvidence": []
+    },
+    "aiHints": {
+        "strictNoInvent": true,
+        "preferredNaming": "semantic",
+        "targetPlatforms": [
+            "web"
+        ]
+    }
+}

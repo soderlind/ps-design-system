@@ -78,13 +78,13 @@ final class Job_Manager {
 		$result = $wpdb->insert(
 			Database::jobs_table(),
 			array(
-				'theme_slug'        => sanitize_text_field( $theme_slug ),
-				'scope'             => sanitize_text_field( $scope ),
-				'provider'          => sanitize_text_field( $provider ),
-				'status'            => self::STATUS_PENDING,
+				'theme_slug'         => sanitize_text_field( $theme_slug ),
+				'scope'              => sanitize_text_field( $scope ),
+				'provider'           => sanitize_text_field( $provider ),
+				'status'             => self::STATUS_PENDING,
 				'include_styleguide' => $include_styleguide ? 1 : 0,
-				'created_at'        => current_time( 'mysql' ),
-				'updated_at'        => current_time( 'mysql' ),
+				'created_at'         => current_time( 'mysql' ),
+				'updated_at'         => current_time( 'mysql' ),
 			),
 			array( '%s', '%s', '%s', '%s', '%d', '%s', '%s' )
 		);
@@ -112,14 +112,14 @@ final class Job_Manager {
 		$extractor = new Extractor( $job_id, $job->theme_slug, $job->scope );
 		$manifest  = $extractor->build_manifest();
 
-		if ( empty( $manifest['chunks'] ) ) {
+		if ( empty( $manifest[ 'chunks' ] ) ) {
 			$this->update_job_status( $job_id, self::STATUS_FAILED, 'No files found to extract.' );
 			return false;
 		}
 
 		// Update job with chunk count.
 		$this->update_job_meta( $job_id, $manifest );
-		$this->update_job_chunks( $job_id, count( $manifest['chunks'] ), 0 );
+		$this->update_job_chunks( $job_id, count( $manifest[ 'chunks' ] ), 0 );
 		$this->update_job_status( $job_id, self::STATUS_EXTRACTING );
 
 		// Schedule first chunk.
@@ -267,14 +267,14 @@ final class Job_Manager {
 		$where_clauses = array();
 		$where_values  = array();
 
-		if ( $args['status'] ) {
+		if ( $args[ 'status' ] ) {
 			$where_clauses[] = 'status = %s';
-			$where_values[]  = $args['status'];
+			$where_values[]  = $args[ 'status' ];
 		}
 
-		if ( $args['theme'] ) {
+		if ( $args[ 'theme' ] ) {
 			$where_clauses[] = 'theme_slug = %s';
-			$where_values[]  = $args['theme'];
+			$where_values[]  = $args[ 'theme' ];
 		}
 
 		$where_sql = '';
@@ -282,18 +282,18 @@ final class Job_Manager {
 			$where_sql = 'WHERE ' . implode( ' AND ', $where_clauses );
 		}
 
-		$order_by = in_array( $args['order_by'], array( 'created_at', 'updated_at', 'status' ), true )
-			? $args['order_by']
+		$order_by = in_array( $args[ 'order_by' ], array( 'created_at', 'updated_at', 'status' ), true )
+			? $args[ 'order_by' ]
 			: 'created_at';
 
-		$order = 'DESC' === strtoupper( $args['order'] ) ? 'DESC' : 'ASC';
+		$order = 'DESC' === strtoupper( $args[ 'order' ] ) ? 'DESC' : 'ASC';
 
 		$query = "SELECT * FROM %i {$where_sql} ORDER BY {$order_by} {$order} LIMIT %d OFFSET %d";
 
 		$query_args = array_merge(
 			array( Database::jobs_table() ),
 			$where_values,
-			array( absint( $args['limit'] ), absint( $args['offset'] ) )
+			array( absint( $args[ 'limit' ] ), absint( $args[ 'offset' ] ) )
 		);
 
 		return $wpdb->get_results(
@@ -317,7 +317,7 @@ final class Job_Manager {
 		);
 
 		if ( ! empty( $error ) ) {
-			$data['error_message'] = sanitize_text_field( $error );
+			$data[ 'error_message' ] = sanitize_text_field( $error );
 		}
 
 		$wpdb->update(
@@ -446,7 +446,7 @@ final class Job_Manager {
 	 */
 	public function get_output_dir( int $job_id ): string {
 		$upload_dir = wp_upload_dir();
-		return $upload_dir['basedir'] . '/ps-design-system/' . $job_id;
+		return $upload_dir[ 'basedir' ] . '/ps-design-system/' . $job_id;
 	}
 
 	/**

@@ -41,7 +41,7 @@ enum JobStatus: string {
 	public function isProcessing(): bool {
 		return match ( $this ) {
 			self::Extracting, self::Normalizing, self::Synthesizing => true,
-			default => false,
+			default                                                 => false,
 		};
 	}
 

@@ -25,6 +25,7 @@ Generate:
 2. `tokens.json`  
    - A flat JSON object that contains canonical tokens derived from `EXTRACTION_JSON.tokens.normalized`.  
    - Keys must be stable and portable, using dot notation (for example: `color.background`, `font.size.2`, `space.4`).
+  - **If `EXTRACTION_JSON.tokens.normalized.typography.fontFamily.mono` exists, include `font.family.mono` in `tokens.json`.**
 
 3. (Optional) `styleguide.html`  
    - Only if instructed by the caller, produce a filled version of `docs/styleguide-skeleton.html`.  
@@ -61,6 +62,7 @@ Generate:
   - font weights;
   - line heights;
   - portable text styles (at minimum: body, h1–h3).
+  - Text styles must only reference tokens that exist. If `font.size.6` is missing, use the largest available size instead.
 
 - Components:
   - Include only components that appear in `EXTRACTION_JSON.inventory.componentsGuess` with confidence ≥ 0.6.  
@@ -90,6 +92,8 @@ Modern WordPress block themes use `theme.json` as the source of truth. When proc
    - The main theme font family is in `EXTRACTION_JSON.tokens.normalized.typography.fontFamily.sans`.
    - This has already been resolved from preset references.
    - Style variations may use different fonts; these are alternatives, not primaries.
+  - If `EXTRACTION_JSON.tokens.normalized.typography.fontFamily.mono` exists, map it to `font.family.mono`.
+  - If a font family value is a preset reference (e.g., `var:preset|font-family|literata`) but no resolved value exists, mark it as `unknown` in the design system and include a recommendation.
 
 3. **Layout tokens**:
    - Block themes define `contentSize` (default content width) and `wideSize` (wide block width).

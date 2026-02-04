@@ -17,6 +17,10 @@
 .DS_Store
 Thumbs.db
 
+# Local prompt/docs content
+/prompt/
+/docs/
+
 # Logs
 *.log
 npm-debug.log*

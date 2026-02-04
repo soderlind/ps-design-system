@@ -3,7 +3,7 @@
  * Plugin Name: PS Design System
  * Plugin URI: https://github.com/soderlind/ps-design-system
  * Description: Extract design tokens from WordPress themes and generate portable design systems using AI.
- * Version: 0.2.0
+ * Version: 0.3.0
  * Requires at least: 6.8
  * Requires PHP: 8.3
  * Author: Per Soderlind
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'PS_DS_VERSION', '0.2.0' );
+define( 'PS_DS_VERSION', '0.3.0' );
 define( 'PS_DS_PLUGIN_FILE', __FILE__ );
 define( 'PS_DS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PS_DS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

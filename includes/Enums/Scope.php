@@ -14,9 +14,9 @@ namespace Soderlind\DesignSystem\Enums;
  */
 enum Scope: string {
 
-	case TokensOnly      = 'tokens-only';
+	case TokensOnly       = 'tokens-only';
 	case TokensComponents = 'tokens-components';
-	case FullSystem      = 'full-system';
+	case FullSystem       = 'full-system';
 
 	/**
 	 * Get human-readable label.
