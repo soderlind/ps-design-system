@@ -40,3 +40,4 @@ composer.phar
 # Package lock files (optional - uncomment to ignore)
 # package-lock.json
 # composer.lock
+.phpunit.cache/

@@ -1,5 +1,3 @@
-# prompt-ai-synthesis.md
-
 # Prompt 2 — AI Synthesis Step (Design System + Tokens + Optional Styleguide)
 
 You are an expert Design Systems architect (web + multi-platform) and UI/UX designer. Your job is to synthesize a **portable design system** from a WordPress theme extraction bundle.
