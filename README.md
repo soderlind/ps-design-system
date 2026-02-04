@@ -1,5 +1,7 @@
 # PS Design System
 
+> A PoC and still in early development — use at your own risk!
+
 Extract design systems from WordPress themes using deterministic parsing and AI synthesis.
 
 [![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-blue.svg)](https://www.php.net/)
@@ -11,7 +13,15 @@ Extract design systems from WordPress themes using deterministic parsing and AI 
 PS Design System is a WordPress plugin that extracts design tokens and patterns from any WordPress theme, producing a structured design system document. It uses a two-step process:
 
 1. **Deterministic Extraction** — Parses CSS files, `theme.json`, and template files to extract raw design tokens (colors, typography, spacing, etc.)
+   
+   Example: [samples/TT5/extraction.json](samples/TT5/extraction.json)
+   
 2. **AI Synthesis** — Uses LLM providers (OpenAI, Anthropic Claude, Azure OpenAI) to analyze, deduplicate, and synthesize tokens into a coherent design system
+   
+   Example: 
+    - [samples/TT5/design-system.md](samples/TT5/design-system.md)
+	- [samples/TT5/tokens.json](samples/TT5/tokens.json)
+	- [samples/TT5/styleguide.html](samples/TT5/styleguide.html)
 
 ## Features
 
@@ -234,3 +244,4 @@ This project is licensed under the GPL v2 or later — see the [LICENSE](LICENSE
 - 🐛 [Report a bug](https://github.com/soderlind/ps-design-system/issues/new?template=bug_report.md)
 - 💡 [Request a feature](https://github.com/soderlind/ps-design-system/issues/new?template=feature_request.md)
 - 📖 [Documentation](https://github.com/soderlind/ps-design-system/wiki)
+- 🧾 [Changelog](CHANGELOG.md)
