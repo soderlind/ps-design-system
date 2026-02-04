@@ -15,13 +15,13 @@ PS Design System is a WordPress plugin that extracts design tokens and patterns 
 1. **Deterministic Extraction** — Parses CSS files, `theme.json`, and template files to extract raw design tokens (colors, typography, spacing, etc.)
    
    Example: [samples/TT5/extraction.json](samples/TT5/extraction.json)
-   
+
 2. **AI Synthesis** — Uses LLM providers (OpenAI, Anthropic Claude, Azure OpenAI) to analyze, deduplicate, and synthesize tokens into a coherent design system
    
    Example: 
     - [samples/TT5/design-system.md](samples/TT5/design-system.md)
 	- [samples/TT5/tokens.json](samples/TT5/tokens.json)
-	- [samples/TT5/styleguide.html](samples/TT5/styleguide.html)
+	- [samples/TT5/styleguide.html](https://htmlpreview.github.io/?https://github.com/soderlind/ps-design-system/blob/main/samples/TT5/styleguide.html)
 
 ## Features
 
