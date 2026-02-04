@@ -4,7 +4,7 @@ Tags: design-system, design-tokens, theme, css, ai, extraction
 Requires at least: 6.8
 Tested up to: 6.9
 Requires PHP: 8.3
-Stable tag: 0.1.1
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,19 @@ Yes. The plugin extracts tokens from CSS files regardless of theme type. Block t
 
 == Changelog ==
 
+= 0.2.0 =
+* Added: Block theme support with theme.json layout tokens
+* Added: Preset reference resolution (var:preset|color|base)
+* Added: Semantic color mapping from theme.json styles
+* Added: Improved font detection (mono, serif, sans families)
+* Added: clamp() CSS function parsing for fluid values
+* Fixed: "Cannot access offset" errors in Normalizer
+* Fixed: Download button labels showing "undefined"
+* Fixed: History page HTML button visibility
+* Fixed: Spacing/font size mixing CSS and theme.json sources
+* Changed: Primary color detection uses saturation scoring
+* Changed: Token normalization prioritizes theme.json values
+
 = 0.1.1 =
 * Fixed: Settings page "Cannot use object as array" error
 * Fixed: JavaScript i18n strings not loading (settingsSaved, etc.)
@@ -103,6 +116,9 @@ Yes. The plugin extracts tokens from CSS files regardless of theme type. Block t
 * JSON and HTML styleguide output formats
 
 == Upgrade Notice ==
+
+= 0.2.0 =
+Major improvements to block theme extraction and design token accuracy.
 
 = 0.1.1 =
 Fixes settings page errors and adds Azure OpenAI API version support.

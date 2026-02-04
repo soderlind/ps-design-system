@@ -211,24 +211,29 @@
 }
 
 .ps-ds-admin .wp-list-table .column-theme {
-	width: 20%;
+	width: 18%;
 }
 
 .ps-ds-admin .wp-list-table .column-scope,
 .ps-ds-admin .wp-list-table .column-provider {
-	width: 15%;
+	width: 14%;
 }
 
 .ps-ds-admin .wp-list-table .column-status {
-	width: 12%;
+	width: 10%;
 }
 
 .ps-ds-admin .wp-list-table .column-date {
-	width: 15%;
+	width: 14%;
 }
 
 .ps-ds-admin .wp-list-table .column-actions {
-	width: auto;
+	width: 150px;
+	white-space: nowrap;
+}
+
+.ps-ds-admin .wp-list-table .column-actions .button {
+	margin: 2px;
 }
 
 /* Status Badges */

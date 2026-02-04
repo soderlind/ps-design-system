@@ -247,36 +247,45 @@
 
 			$buttons.empty();
 
+			// Safely get i18n strings with fallbacks.
+			const i18n = (typeof psDesignSystem !== 'undefined' && psDesignSystem.i18n) ? psDesignSystem.i18n : {};
+
 			// Build download buttons
 			if (job.outputs) {
 				job.outputs.forEach((output) => {
 					let icon = 'media-code';
-					let label = output.file_type;
+					let label = output.type; // PHP returns 'type', not 'file_type'
 
-					switch (output.file_type) {
+					switch (output.type) {
 						case 'tokens':
 							icon = 'editor-code';
-							label = psDesignSystem.i18n.downloadTokens;
+							label = i18n.downloadTokens || 'Tokens';
 							break;
-						case 'design_system':
+						case 'design-system':
 							icon = 'media-document';
-							label = psDesignSystem.i18n.downloadFull;
+							label = i18n.downloadFull || 'Design System';
 							break;
 						case 'styleguide':
 							icon = 'welcome-view-site';
-							label = psDesignSystem.i18n.downloadStyleguide;
+							label = i18n.downloadStyleguide || 'Styleguide';
 							break;
+						case 'extraction':
+							icon = 'database';
+							label = i18n.downloadExtraction || 'Extraction';
+							break;
+						default:
+							label = output.type || 'Download';
 					}
 
 					const $btn = $('<a>')
 						.addClass('ps-ds-download-btn')
 						.attr('href', '#')
 						.data('job-id', job.id)
-						.data('file-type', output.file_type)
+						.data('file-type', output.type)
 						.html(`<span class="dashicons dashicons-${icon}"></span> ${label}`)
 						.on('click', (e) => {
 							e.preventDefault();
-							this.downloadFile(job.id, output.file_type);
+							this.downloadFile(job.id, output.type);
 						});
 
 					$buttons.append($btn);
@@ -335,28 +344,15 @@
 		 * @param {string} fileType
 		 */
 		downloadFile: function (jobId, fileType) {
-			$.post(psDesignSystem.ajaxUrl, {
-				action: 'ps_ds_download_file',
-				nonce: psDesignSystem.nonce,
-				job_id: jobId,
-				file_type: fileType
-			})
-				.done((response) => {
-					if (response.success && response.data.url) {
-						// Trigger download
-						const link = document.createElement('a');
-						link.href = response.data.url;
-						link.download = response.data.filename || 'download';
-						document.body.appendChild(link);
-						link.click();
-						document.body.removeChild(link);
-					} else {
-						alert(response.data?.message || psDesignSystem.i18n.downloadError);
-					}
-				})
-				.fail(() => {
-					alert(psDesignSystem.i18n.networkError);
-				});
+			// Build download URL with GET parameters (handler streams file directly)
+			const url = new URL(psDesignSystem.ajaxUrl);
+			url.searchParams.set('action', 'ps_ds_download_file');
+			url.searchParams.set('nonce', psDesignSystem.nonce);
+			url.searchParams.set('job_id', jobId);
+			url.searchParams.set('type', fileType);
+
+			// Open in new window to trigger download
+			window.location.href = url.toString();
 		},
 
 		/**

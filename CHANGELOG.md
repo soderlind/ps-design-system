@@ -14,6 +14,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CSS Custom Properties output
 - Design token validation against W3C DTCG spec
 
+## [0.2.0] - 2026-02-04
+
+### Added
+- Block theme support with theme.json layout tokens (contentSize, wideSize)
+- Preset reference resolution (var:preset|color|base → actual value)
+- Semantic color mapping from theme.json styles
+- Improved mono font detection (Fira Code, JetBrains, Inconsolata, etc.)
+- Improved serif font detection (Literata, Playfair, Merriweather, etc.)
+- clamp() CSS function parsing for fluid typography/spacing
+- Color saturation scoring for better primary color detection
+- Download button labels for Extraction files
+
+### Fixed
+- "Cannot access offset of type string" errors in Normalizer
+- Download button labels showing "undefined" (JS key mismatch: type vs file_type)
+- History page HTML button not showing (checking job_meta instead of job column)
+- Spacing values mixing CSS and theme.json sources
+- Font sizes not prioritizing theme.json values
+- Primary color defaulting to contrast color instead of accent
+
+### Changed
+- Primary color detection now scores all palette colors by saturation
+- Spacing normalization prioritizes theme.json spacingSizes when available
+- Font size normalization prioritizes theme.json fontSizes when available
+- Generic palette slug detection (primary, brand, link, accent-N patterns)
+
 ## [0.1.1] - 2026-02-04
 
 ### Fixed
@@ -82,6 +108,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Minimum WordPress: 6.8
 - Tested up to WordPress: 6.9
 
-[Unreleased]: https://github.com/soderlind/ps-design-system/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/soderlind/ps-design-system/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/soderlind/ps-design-system/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/soderlind/ps-design-system/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/soderlind/ps-design-system/releases/tag/v0.1.0

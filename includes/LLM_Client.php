@@ -114,6 +114,9 @@ class LLM_Client {
 			$job_manager->complete_job( $job_id );
 
 		} catch ( \Throwable $e ) {
+			// Log the full error for debugging.
+			error_log( 'PS Design System LLM_Client error: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() );
+			error_log( 'Stack trace: ' . $e->getTraceAsString() );
 			$job_manager->fail_job( $job_id, $e->getMessage() );
 		}
 	}

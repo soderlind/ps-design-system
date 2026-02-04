@@ -138,12 +138,68 @@ class Extractor {
 			$theme_json_path = $this->theme_dir . '/theme.json';
 		}
 
+		// Discover style variations (styles/*.json).
+		$style_variations = $this->discover_style_variations();
+
 		return array(
-			'chunks'     => $chunks,
-			'theme_json' => $theme_json_path,
-			'meta'       => $meta,
-			'css_files'  => $css_files,
+			'chunks'           => $chunks,
+			'theme_json'       => $theme_json_path,
+			'style_variations' => $style_variations,
+			'meta'             => $meta,
+			'css_files'        => $css_files,
 		);
+	}
+
+	/**
+	 * Discover style variation JSON files.
+	 *
+	 * @return array<string>
+	 */
+	private function discover_style_variations(): array {
+		$variations = array();
+
+		// Check styles directory in theme.
+		$styles_dir = $this->theme_dir . '/styles';
+		if ( is_dir( $styles_dir ) ) {
+			$variations = array_merge( $variations, $this->find_json_in_directory( $styles_dir ) );
+		}
+
+		// Check child theme styles directory.
+		if ( $this->child_theme_dir ) {
+			$child_styles_dir = $this->child_theme_dir . '/styles';
+			if ( is_dir( $child_styles_dir ) ) {
+				$variations = array_merge( $variations, $this->find_json_in_directory( $child_styles_dir ) );
+			}
+		}
+
+		return array_unique( $variations );
+	}
+
+	/**
+	 * Find JSON files in a directory (non-recursive for styles).
+	 *
+	 * @param string $directory Directory path.
+	 * @return array<string>
+	 */
+	private function find_json_in_directory( string $directory ): array {
+		$files = array();
+
+		if ( ! is_dir( $directory ) ) {
+			return $files;
+		}
+
+		$iterator = new \DirectoryIterator( $directory );
+		foreach ( $iterator as $file ) {
+			if ( $file->isDot() || $file->isDir() ) {
+				continue;
+			}
+
+			if ( 'json' === strtolower( $file->getExtension() ) ) {
+				$files[] = $file->getPathname();
+			}
+		}
+
+		return $files;
 	}
 
 	/**
@@ -253,10 +309,21 @@ class Extractor {
 			$raw_tokens = $meta['raw_tokens'] ?? array();
 			$raw_tokens = $extractor->merge_raw_tokens( $raw_tokens, $chunk_tokens );
 
-			// If first chunk, also process theme.json.
-			if ( 0 === $chunk_index && ! empty( $meta['theme_json'] ) ) {
-				$theme_json_tokens = $extractor->extract_from_theme_json( $meta['theme_json'] );
-				$raw_tokens        = $extractor->merge_raw_tokens( $raw_tokens, $theme_json_tokens );
+			// If first chunk, also process theme.json and style variations.
+			if ( 0 === $chunk_index ) {
+				// Process main theme.json.
+				if ( ! empty( $meta['theme_json'] ) ) {
+					$theme_json_tokens = $extractor->extract_from_theme_json( $meta['theme_json'] );
+					$raw_tokens        = $extractor->merge_raw_tokens( $raw_tokens, $theme_json_tokens );
+				}
+
+				// Process style variations (styles/*.json).
+				if ( ! empty( $meta['style_variations'] ) ) {
+					foreach ( $meta['style_variations'] as $variation_path ) {
+						$variation_tokens = $extractor->extract_from_style_variation( $variation_path );
+						$raw_tokens       = $extractor->merge_raw_tokens( $raw_tokens, $variation_tokens );
+					}
+				}
 			}
 
 			// Update meta with merged tokens.
@@ -267,6 +334,8 @@ class Extractor {
 			$job_manager->schedule_next_chunk( $job_id, $chunk_index );
 
 		} catch ( \Throwable $e ) {
+			error_log( 'PS Design System Extractor error: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() );
+			error_log( 'Stack trace: ' . $e->getTraceAsString() );
 			$job_manager->fail_job( $job_id, $e->getMessage() );
 		}
 	}
@@ -289,6 +358,8 @@ class Extractor {
 			'shadows'      => array(),
 			'borders'      => array(),
 			'breakpoints'  => array(),
+			'layout'       => array(),
+			'presets'      => array(),
 		);
 
 		foreach ( $files as $file_path ) {
@@ -329,6 +400,8 @@ class Extractor {
 			'shadows'      => array(),
 			'borders'      => array(),
 			'breakpoints'  => array(),
+			'layout'       => array(),
+			'presets'      => array(),
 		);
 
 		try {
@@ -587,6 +660,8 @@ class Extractor {
 			'shadows'      => array(),
 			'borders'      => array(),
 			'breakpoints'  => array(),
+			'layout'       => array(),
+			'presets'      => array(),
 		);
 
 		// Extract colors.
@@ -631,6 +706,8 @@ class Extractor {
 			'shadows'      => array(),
 			'borders'      => array(),
 			'breakpoints'  => array(),
+			'layout'       => array(),
+			'presets'      => array(),
 		);
 
 		if ( ! file_exists( $theme_json_path ) ) {
@@ -702,7 +779,328 @@ class Extractor {
 			}
 		}
 
+		// Extract layout settings (contentSize, wideSize).
+		$layout = $settings['layout'] ?? array();
+		if ( isset( $layout['contentSize'] ) ) {
+			$this->add_token(
+				$tokens['layout'],
+				$layout['contentSize'],
+				$relative_path,
+				'theme.json:settings.layout.contentSize'
+			);
+		}
+		if ( isset( $layout['wideSize'] ) ) {
+			$this->add_token(
+				$tokens['layout'],
+				$layout['wideSize'],
+				$relative_path,
+				'theme.json:settings.layout.wideSize'
+			);
+		}
+
+		// Build color preset resolution map (slug => hex value).
+		foreach ( $colors as $color ) {
+			if ( isset( $color['slug'], $color['color'] ) ) {
+				$tokens['presets']['color.' . $color['slug']] = $color['color'];
+			}
+		}
+
+		// Build font family preset resolution map.
+		foreach ( $families as $family ) {
+			if ( isset( $family['slug'], $family['fontFamily'] ) ) {
+				$tokens['presets']['font-family.' . $family['slug']] = $family['fontFamily'];
+			}
+		}
+
+		// Extract custom CSS properties from settings.custom.
+		$custom = $settings['custom'] ?? array();
+		$this->extract_custom_properties( $tokens, $custom, $relative_path, 'settings.custom' );
+
+		// Extract styles section (global styles, elements, blocks).
+		$styles = $theme_json['styles'] ?? array();
+		$this->extract_styles_section( $tokens, $styles, $relative_path );
+
 		return $tokens;
+	}
+
+	/**
+	 * Extract tokens from a style variation file.
+	 *
+	 * @param string $variation_path Path to style variation JSON file.
+	 * @return array<string, array<array{value: string, count: int, files: array<string>, sampleSelectors: array<string>}>>
+	 */
+	public function extract_from_style_variation( string $variation_path ): array {
+		$tokens = array(
+			'colors'       => array(),
+			'fontFamilies' => array(),
+			'fontSizes'    => array(),
+			'fontWeights'  => array(),
+			'lineHeights'  => array(),
+			'spacing'      => array(),
+			'radii'        => array(),
+			'shadows'      => array(),
+			'borders'      => array(),
+			'breakpoints'  => array(),
+			'layout'       => array(),
+			'presets'      => array(),
+		);
+
+		if ( ! file_exists( $variation_path ) ) {
+			return $tokens;
+		}
+
+		$content = file_get_contents( $variation_path );
+		if ( false === $content ) {
+			return $tokens;
+		}
+
+		$variation = json_decode( $content, true );
+		if ( ! is_array( $variation ) ) {
+			return $tokens;
+		}
+
+		$relative_path   = $this->get_relative_path( $variation_path );
+		$variation_title = $variation['title'] ?? basename( $variation_path, '.json' );
+
+		// Extract settings (same structure as theme.json).
+		$settings = $variation['settings'] ?? array();
+
+		// Color palette from variation.
+		$colors = $settings['color']['palette'] ?? array();
+		foreach ( $colors as $color ) {
+			if ( isset( $color['color'] ) ) {
+				$this->add_token(
+					$tokens['colors'],
+					$color['color'],
+					$relative_path,
+					"variation:{$variation_title}:color.palette." . ( $color['slug'] ?? 'unknown' )
+				);
+			}
+		}
+
+		// Font families from variation.
+		$families = $settings['typography']['fontFamilies'] ?? array();
+		foreach ( $families as $family ) {
+			if ( isset( $family['fontFamily'] ) ) {
+				$this->add_token(
+					$tokens['fontFamilies'],
+					$family['fontFamily'],
+					$relative_path,
+					"variation:{$variation_title}:typography.fontFamilies." . ( $family['slug'] ?? 'unknown' )
+				);
+			}
+		}
+
+		// Extract styles section from variation.
+		$styles = $variation['styles'] ?? array();
+		$this->extract_styles_section( $tokens, $styles, $relative_path, "variation:{$variation_title}" );
+
+		return $tokens;
+	}
+
+	/**
+	 * Extract tokens from styles section of theme.json.
+	 *
+	 * @param array<string, array> $tokens        Tokens array to populate.
+	 * @param array<string, mixed> $styles        Styles section from theme.json.
+	 * @param string               $relative_path Relative file path.
+	 * @param string               $prefix        Selector prefix for context.
+	 */
+	private function extract_styles_section( array &$tokens, array $styles, string $relative_path, string $prefix = 'styles' ): void {
+		// Global color values.
+		if ( isset( $styles['color']['background'] ) ) {
+			$this->add_token( $tokens['colors'], $styles['color']['background'], $relative_path, "{$prefix}:color.background" );
+		}
+		if ( isset( $styles['color']['text'] ) ) {
+			$this->add_token( $tokens['colors'], $styles['color']['text'], $relative_path, "{$prefix}:color.text" );
+		}
+
+		// Global typography.
+		if ( isset( $styles['typography']['fontFamily'] ) ) {
+			$this->add_token( $tokens['fontFamilies'], $styles['typography']['fontFamily'], $relative_path, "{$prefix}:typography.fontFamily" );
+		}
+		if ( isset( $styles['typography']['fontSize'] ) ) {
+			$this->add_token( $tokens['fontSizes'], $styles['typography']['fontSize'], $relative_path, "{$prefix}:typography.fontSize" );
+		}
+		if ( isset( $styles['typography']['fontWeight'] ) ) {
+			$this->add_token( $tokens['fontWeights'], $styles['typography']['fontWeight'], $relative_path, "{$prefix}:typography.fontWeight" );
+		}
+		if ( isset( $styles['typography']['lineHeight'] ) ) {
+			$this->add_token( $tokens['lineHeights'], $styles['typography']['lineHeight'], $relative_path, "{$prefix}:typography.lineHeight" );
+		}
+
+		// Global spacing.
+		if ( isset( $styles['spacing']['padding'] ) ) {
+			$this->extract_spacing_value( $tokens['spacing'], $styles['spacing']['padding'], $relative_path, "{$prefix}:spacing.padding" );
+		}
+		if ( isset( $styles['spacing']['margin'] ) ) {
+			$this->extract_spacing_value( $tokens['spacing'], $styles['spacing']['margin'], $relative_path, "{$prefix}:spacing.margin" );
+		}
+		if ( isset( $styles['spacing']['blockGap'] ) ) {
+			$this->add_token( $tokens['spacing'], $styles['spacing']['blockGap'], $relative_path, "{$prefix}:spacing.blockGap" );
+		}
+
+		// Border radius.
+		if ( isset( $styles['border']['radius'] ) ) {
+			$this->add_token( $tokens['radii'], $styles['border']['radius'], $relative_path, "{$prefix}:border.radius" );
+		}
+
+		// Shadow.
+		if ( isset( $styles['shadow'] ) ) {
+			$this->add_token( $tokens['shadows'], $styles['shadow'], $relative_path, "{$prefix}:shadow" );
+		}
+
+		// Elements (h1, h2, link, button, etc.).
+		$elements = $styles['elements'] ?? array();
+		foreach ( $elements as $element => $element_styles ) {
+			$this->extract_element_styles( $tokens, $element_styles, $relative_path, "{$prefix}:elements.{$element}" );
+		}
+
+		// Blocks.
+		$blocks = $styles['blocks'] ?? array();
+		foreach ( $blocks as $block => $block_styles ) {
+			$this->extract_element_styles( $tokens, $block_styles, $relative_path, "{$prefix}:blocks.{$block}" );
+		}
+	}
+
+	/**
+	 * Extract tokens from element/block styles.
+	 *
+	 * @param array<string, array> $tokens        Tokens array to populate.
+	 * @param array<string, mixed> $element_styles Element/block style definitions.
+	 * @param string               $relative_path Relative file path.
+	 * @param string               $selector      Selector context.
+	 */
+	private function extract_element_styles( array &$tokens, array $element_styles, string $relative_path, string $selector ): void {
+		// Color.
+		if ( isset( $element_styles['color']['background'] ) ) {
+			$this->add_token( $tokens['colors'], $element_styles['color']['background'], $relative_path, "{$selector}:color.background" );
+		}
+		if ( isset( $element_styles['color']['text'] ) ) {
+			$this->add_token( $tokens['colors'], $element_styles['color']['text'], $relative_path, "{$selector}:color.text" );
+		}
+
+		// Typography.
+		if ( isset( $element_styles['typography']['fontFamily'] ) ) {
+			$this->add_token( $tokens['fontFamilies'], $element_styles['typography']['fontFamily'], $relative_path, "{$selector}:typography.fontFamily" );
+		}
+		if ( isset( $element_styles['typography']['fontSize'] ) ) {
+			$this->add_token( $tokens['fontSizes'], $element_styles['typography']['fontSize'], $relative_path, "{$selector}:typography.fontSize" );
+		}
+		if ( isset( $element_styles['typography']['fontWeight'] ) ) {
+			$this->add_token( $tokens['fontWeights'], $element_styles['typography']['fontWeight'], $relative_path, "{$selector}:typography.fontWeight" );
+		}
+		if ( isset( $element_styles['typography']['lineHeight'] ) ) {
+			$this->add_token( $tokens['lineHeights'], $element_styles['typography']['lineHeight'], $relative_path, "{$selector}:typography.lineHeight" );
+		}
+
+		// Spacing.
+		if ( isset( $element_styles['spacing']['padding'] ) ) {
+			$this->extract_spacing_value( $tokens['spacing'], $element_styles['spacing']['padding'], $relative_path, "{$selector}:spacing.padding" );
+		}
+		if ( isset( $element_styles['spacing']['margin'] ) ) {
+			$this->extract_spacing_value( $tokens['spacing'], $element_styles['spacing']['margin'], $relative_path, "{$selector}:spacing.margin" );
+		}
+
+		// Border.
+		if ( isset( $element_styles['border']['radius'] ) ) {
+			$this->add_token( $tokens['radii'], $element_styles['border']['radius'], $relative_path, "{$selector}:border.radius" );
+		}
+		if ( isset( $element_styles['border']['width'] ) ) {
+			$this->add_token( $tokens['borders'], $element_styles['border']['width'], $relative_path, "{$selector}:border.width" );
+		}
+		if ( isset( $element_styles['border']['color'] ) ) {
+			$this->add_token( $tokens['colors'], $element_styles['border']['color'], $relative_path, "{$selector}:border.color" );
+		}
+
+		// Shadow.
+		if ( isset( $element_styles['shadow'] ) ) {
+			$this->add_token( $tokens['shadows'], $element_styles['shadow'], $relative_path, "{$selector}:shadow" );
+		}
+	}
+
+	/**
+	 * Extract spacing values (can be string or object with top/right/bottom/left).
+	 *
+	 * @param array<array>         $spacing_tokens Spacing tokens array.
+	 * @param string|array<string> $value          Spacing value or object.
+	 * @param string               $relative_path  Relative file path.
+	 * @param string               $selector       Selector context.
+	 */
+	private function extract_spacing_value( array &$spacing_tokens, $value, string $relative_path, string $selector ): void {
+		if ( is_string( $value ) ) {
+			$this->add_token( $spacing_tokens, $value, $relative_path, $selector );
+		} elseif ( is_array( $value ) ) {
+			foreach ( array( 'top', 'right', 'bottom', 'left' ) as $side ) {
+				if ( isset( $value[ $side ] ) ) {
+					$this->add_token( $spacing_tokens, $value[ $side ], $relative_path, "{$selector}.{$side}" );
+				}
+			}
+		}
+	}
+
+	/**
+	 * Extract custom properties from settings.custom section.
+	 *
+	 * @param array<string, array> $tokens        Tokens array to populate.
+	 * @param array<string, mixed> $custom        Custom properties section.
+	 * @param string               $relative_path Relative file path.
+	 * @param string               $path          Current path in custom object.
+	 */
+	private function extract_custom_properties( array &$tokens, array $custom, string $relative_path, string $path ): void {
+		foreach ( $custom as $key => $value ) {
+			$current_path = "{$path}.{$key}";
+
+			if ( is_array( $value ) ) {
+				// Recursively extract nested custom properties.
+				$this->extract_custom_properties( $tokens, $value, $relative_path, $current_path );
+			} elseif ( is_string( $value ) ) {
+				// Categorize the value based on its format.
+				$category = $this->categorize_value( $value );
+				if ( $category && isset( $tokens[ $category ] ) ) {
+					$this->add_token( $tokens[ $category ], $value, $relative_path, $current_path );
+				}
+			}
+		}
+	}
+
+	/**
+	 * Categorize a value into a token type.
+	 *
+	 * @param string $value Value to categorize.
+	 * @return string|null Token category or null if unknown.
+	 */
+	private function categorize_value( string $value ): ?string {
+		// Color patterns.
+		if ( preg_match( '/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/', $value ) ) {
+			return 'colors';
+		}
+		if ( preg_match( '/^(rgb|rgba|hsl|hsla|color-mix)\s*\(/', $value ) ) {
+			return 'colors';
+		}
+
+		// Font family.
+		if ( preg_match( '/^["\']?[\w\s-]+["\']?(,\s*["\']?[\w\s-]+["\']?)*$/', $value ) && ! preg_match( '/^\d/', $value ) ) {
+			// Check if it looks like a font stack.
+			if ( stripos( $value, 'sans' ) !== false || stripos( $value, 'serif' ) !== false || stripos( $value, 'mono' ) !== false ) {
+				return 'fontFamilies';
+			}
+		}
+
+		// Size values (spacing, font-size, etc.).
+		if ( preg_match( '/^(clamp|min|max|calc)\s*\(/', $value ) ) {
+			return 'spacing'; // Could be spacing or fontSize - AI will sort out.
+		}
+		if ( preg_match( '/^\d+(\.\d+)?(px|em|rem|%|vh|vw)$/', $value ) ) {
+			return 'spacing';
+		}
+
+		// Shadows.
+		if ( preg_match( '/^\d+px\s+\d+px/', $value ) || stripos( $value, 'shadow' ) !== false ) {
+			return 'shadows';
+		}
+
+		return null;
 	}
 
 	/**
@@ -718,7 +1116,31 @@ class Extractor {
 				$existing[ $category ] = array();
 			}
 
+			// Special handling for presets (key-value map, not array of token objects).
+			if ( 'presets' === $category ) {
+				if ( is_array( $tokens ) ) {
+					foreach ( $tokens as $preset_key => $preset_value ) {
+						// Only add if not already set (first wins - main theme.json).
+						if ( ! isset( $existing[ $category ][ $preset_key ] ) ) {
+							$existing[ $category ][ $preset_key ] = $preset_value;
+						}
+					}
+				}
+				continue;
+			}
+
+			// Special handling for layout tokens (similar structure to regular tokens).
+			if ( 'layout' === $category && ! is_array( reset( $tokens ) ) ) {
+				// Skip malformed layout data.
+				continue;
+			}
+
 			foreach ( $tokens as $token ) {
+				// Skip malformed tokens.
+				if ( ! is_array( $token ) || ! isset( $token['value'] ) ) {
+					continue;
+				}
+
 				$found = false;
 				$normalized = $this->normalize_value( $token['value'] );
 

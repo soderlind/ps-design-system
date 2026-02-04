@@ -144,10 +144,11 @@ final class Job_Manager {
 			return;
 		}
 
-		$completed = $chunk_index + 1;
-		$this->update_job_chunks( $job_id, $job->total_chunks, $completed );
+		$completed    = $chunk_index + 1;
+		$total_chunks = (int) $job->total_chunks;
+		$this->update_job_chunks( $job_id, $total_chunks, $completed );
 
-		if ( $completed >= $job->total_chunks ) {
+		if ( $completed >= $total_chunks ) {
 			// All chunks done, schedule normalization.
 			$this->update_job_status( $job_id, self::STATUS_NORMALIZING );
 			as_enqueue_async_action(

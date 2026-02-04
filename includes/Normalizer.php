@@ -34,6 +34,13 @@ class Normalizer {
 	private array $meta;
 
 	/**
+	 * Preset resolution map (slug => value).
+	 *
+	 * @var array<string, string>
+	 */
+	private array $presets = array();
+
+	/**
 	 * Selector patterns for component detection.
 	 */
 	private const BUTTON_SELECTORS = array( '.btn', '.button', '.wp-block-button__link', 'button', '[type="submit"]' );
@@ -52,6 +59,9 @@ class Normalizer {
 		$this->job_id     = $job_id;
 		$this->raw_tokens = $raw_tokens;
 		$this->meta       = $meta;
+		// Extract presets map from raw tokens (ensure it's an array).
+		$presets = $raw_tokens['presets'] ?? array();
+		$this->presets = is_array( $presets ) ? $presets : array();
 	}
 
 	/**
@@ -96,6 +106,8 @@ class Normalizer {
 			$job_manager->schedule_synthesis( $job_id );
 
 		} catch ( \Throwable $e ) {
+			error_log( 'PS Design System Normalizer error: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() );
+			error_log( 'Stack trace: ' . $e->getTraceAsString() );
 			$job_manager->fail_job( $job_id, $e->getMessage() );
 		}
 	}
@@ -216,7 +228,47 @@ class Normalizer {
 			'shadow'     => $this->normalize_shadows(),
 			'border'     => $this->normalize_borders(),
 			'breakpoint' => $this->normalize_breakpoints(),
+			'layout'     => $this->normalize_layout(),
 		);
+	}
+
+	/**
+	 * Normalize layout tokens (content width, wide width).
+	 *
+	 * @return array<string, array>
+	 */
+	private function normalize_layout(): array {
+		$layout     = $this->raw_tokens['layout'] ?? array();
+		$normalized = array();
+
+		foreach ( $layout as $token ) {
+			// Skip malformed tokens.
+			if ( ! is_array( $token ) || ! isset( $token['sampleSelectors'] ) || ! is_array( $token['sampleSelectors'] ) ) {
+				continue;
+			}
+
+			foreach ( $token['sampleSelectors'] as $selector ) {
+				// contentSize => maxContentWidth.
+				if ( strpos( $selector, 'contentSize' ) !== false ) {
+					$normalized['maxContentWidth'] = array(
+						'value'      => $token['value'],
+						'confidence' => 0.95,
+						'sources'    => $this->build_sources_array( $token ),
+					);
+				}
+
+				// wideSize => maxWideWidth.
+				if ( strpos( $selector, 'wideSize' ) !== false ) {
+					$normalized['maxWideWidth'] = array(
+						'value'      => $token['value'],
+						'confidence' => 0.95,
+						'sources'    => $this->build_sources_array( $token ),
+					);
+				}
+			}
+		}
+
+		return $normalized;
 	}
 
 	/**
@@ -228,25 +280,44 @@ class Normalizer {
 		$colors     = $this->raw_tokens['colors'] ?? array();
 		$normalized = array();
 
-		// Sort by count (most frequent first).
+		// First, try to find colors from theme.json semantic mapping.
+		// In block themes, styles.color.background and styles.color.text are authoritative.
+		$normalized = $this->find_semantic_colors_from_theme_json( $colors );
+
+		// If we found background and text from theme.json, we have a solid foundation.
+		// Now find primary from accent colors.
+		if ( empty( $normalized['primary'] ) ) {
+			$primary = $this->find_primary_from_palette( $colors );
+			if ( $primary ) {
+				$normalized['primary'] = $primary;
+			}
+		}
+
+		// Fallback: sort by count and use heuristics.
 		usort( $colors, fn( $a, $b ) => $b['count'] <=> $a['count'] );
 
-		// Find background (light color on body/html).
-		$background = $this->find_color_for_role( $colors, array( 'body', 'html', '.site', '.wp-site-blocks' ), 'light' );
-		if ( $background ) {
-			$normalized['background'] = $background;
+		// Find background (light color on body/html) if not found.
+		if ( empty( $normalized['background'] ) ) {
+			$background = $this->find_color_for_role( $colors, array( 'body', 'html', '.site', '.wp-site-blocks' ), 'light' );
+			if ( $background ) {
+				$normalized['background'] = $background;
+			}
 		}
 
-		// Find text (dark color on body/p).
-		$text = $this->find_color_for_role( $colors, array( 'body', 'p', '.wp-block-paragraph' ), 'dark' );
-		if ( $text ) {
-			$normalized['text'] = $text;
+		// Find text (dark color on body/p) if not found.
+		if ( empty( $normalized['text'] ) ) {
+			$text = $this->find_color_for_role( $colors, array( 'body', 'p', '.wp-block-paragraph' ), 'dark' );
+			if ( $text ) {
+				$normalized['text'] = $text;
+			}
 		}
 
-		// Find primary (non-gray color on links/buttons).
-		$primary = $this->find_color_for_role( $colors, array_merge( self::BUTTON_SELECTORS, array( 'a' ) ), 'primary' );
-		if ( $primary ) {
-			$normalized['primary'] = $primary;
+		// Find primary (non-gray color on links/buttons) if not found.
+		if ( empty( $normalized['primary'] ) ) {
+			$primary = $this->find_color_for_role( $colors, array_merge( self::BUTTON_SELECTORS, array( 'a' ) ), 'primary' );
+			if ( $primary ) {
+				$normalized['primary'] = $primary;
+			}
 		}
 
 		// Find primaryHover (hover state of primary).
@@ -262,9 +333,11 @@ class Normalizer {
 		}
 
 		// Find surface (card/panel background).
-		$surface = $this->find_color_for_role( $colors, self::CARD_SELECTORS, 'light' );
-		if ( $surface ) {
-			$normalized['surface'] = $surface;
+		if ( empty( $normalized['surface'] ) ) {
+			$surface = $this->find_color_for_role( $colors, self::CARD_SELECTORS, 'light' );
+			if ( $surface ) {
+				$normalized['surface'] = $surface;
+			}
 		}
 
 		// Find muted text.
@@ -274,6 +347,164 @@ class Normalizer {
 		}
 
 		return $normalized;
+	}
+
+	/**
+	 * Find semantic colors from theme.json styles section.
+	 *
+	 * Block themes define background/text in styles.color.background/text,
+	 * often as preset references (var:preset|color|base).
+	 *
+	 * @param array<array> $colors Available colors.
+	 * @return array<string, array>
+	 */
+	private function find_semantic_colors_from_theme_json( array $colors ): array {
+		$normalized = array();
+
+		foreach ( $colors as $color ) {
+			foreach ( $color['sampleSelectors'] as $selector ) {
+				// Only process main theme.json selectors, not variations.
+				if ( ! $this->is_main_theme_selector( $selector ) ) {
+					continue;
+				}
+
+				// styles:color.background => background role.
+				if ( preg_match( '/^styles:color\.background$/', $selector ) ) {
+					$value = $this->resolve_preset( $color['value'] );
+					$normalized['background'] = array(
+						'value'      => $value,
+						'confidence' => 0.95,
+						'sources'    => $this->build_sources_array( $color ),
+					);
+				}
+
+				// styles:color.text => text role.
+				if ( preg_match( '/^styles:color\.text$/', $selector ) ) {
+					$value = $this->resolve_preset( $color['value'] );
+					$normalized['text'] = array(
+						'value'      => $value,
+						'confidence' => 0.95,
+						'sources'    => $this->build_sources_array( $color ),
+					);
+				}
+
+				// styles:elements.button:color.background => primary role.
+				if ( preg_match( '/elements\.button:color\.background/', $selector ) ) {
+					$value = $this->resolve_preset( $color['value'] );
+					if ( empty( $normalized['primary'] ) ) {
+						$normalized['primary'] = array(
+							'value'      => $value,
+							'confidence' => 0.85,
+							'sources'    => $this->build_sources_array( $color ),
+						);
+					}
+				}
+			}
+		}
+
+		return $normalized;
+	}
+
+	/**
+	 * Find primary color from accent palette entries.
+	 *
+	 * In block themes, accent-1 or accent-2 are typically primary colors.
+	 *
+	 * @param array<array> $colors Available colors.
+	 * @return array{value: string, confidence: float, sources: array}|null
+	 */
+	private function find_primary_from_palette( array $colors ): ?array {
+		// First pass: look for explicitly named primary/brand colors.
+		$primary_slugs = array( 'primary', 'brand', 'link', 'action', 'cta' );
+		// Second pass: look for accent colors (common in block themes).
+		$accent_pattern = '/^accent[-_]?\d*$/i';
+
+		// Collect candidates with scores.
+		$candidates = array();
+
+		foreach ( $colors as $color ) {
+			$selectors = $color['sampleSelectors'] ?? array();
+			if ( ! is_array( $selectors ) ) {
+				continue;
+			}
+
+			foreach ( $selectors as $selector ) {
+				// Only check main theme.json palette.
+				if ( ! $this->is_main_theme_selector( $selector ) ) {
+					continue;
+				}
+
+				// Extract slug from selector (e.g., theme.json:settings.color.palette.primary).
+				if ( ! preg_match( '/\\.palette\\.([a-z0-9_-]+)$/i', $selector, $m ) ) {
+					continue;
+				}
+
+				$slug = strtolower( $m[1] );
+
+				// Skip base/contrast/background/foreground (these are semantic, not accent).
+				if ( in_array( $slug, array( 'base', 'contrast', 'background', 'foreground', 'white', 'black' ), true ) ) {
+					continue;
+				}
+
+				// Make sure it's a visible, saturated color.
+				if ( ! $this->is_primary_color( $color['value'] ) ) {
+					continue;
+				}
+
+				$saturation = $this->get_color_saturation( $color['value'] );
+				$score      = $saturation * 100;
+
+				// Boost explicitly named primary colors.
+				if ( in_array( $slug, $primary_slugs, true ) ) {
+					$score += 50;
+				} elseif ( preg_match( $accent_pattern, $slug ) ) {
+					// Accent colors get moderate boost, lower numbers preferred.
+					$accent_num = (int) preg_replace( '/[^0-9]/', '', $slug ) ?: 1;
+					$score     += 20 - ( $accent_num * 2 );
+				}
+
+				$candidates[] = array(
+					'color' => $color,
+					'score' => $score,
+					'slug'  => $slug,
+				);
+			}
+		}
+
+		// Return highest scoring candidate.
+		if ( ! empty( $candidates ) ) {
+			usort( $candidates, fn( $a, $b ) => $b['score'] <=> $a['score'] );
+			$best = $candidates[0]['color'];
+			return array(
+				'value'      => $best['value'],
+				'confidence' => 0.75,
+				'sources'    => $this->build_sources_array( $best ),
+			);
+		}
+
+		return null;
+	}
+
+	/**
+	 * Get color saturation (0-1).
+	 *
+	 * @param string $color Color value.
+	 * @return float Saturation value.
+	 */
+	private function get_color_saturation( string $color ): float {
+		$rgb = $this->color_to_rgb( $color );
+		if ( ! $rgb ) {
+			return 0.0;
+		}
+
+		$max = max( $rgb['r'], $rgb['g'], $rgb['b'] );
+		$min = min( $rgb['r'], $rgb['g'], $rgb['b'] );
+
+		if ( 0 === $max ) {
+			return 0.0;
+		}
+
+		return ( $max - $min ) / $max;
 	}
 
 	/**
@@ -463,6 +694,53 @@ class Normalizer {
 	}
 
 	/**
+	 * Resolve WordPress preset reference to actual value.
+	 *
+	 * Handles formats like:
+	 * - var:preset|color|base
+	 * - var:preset|font-family|manrope
+	 * - var(--wp--preset--color--base)
+	 *
+	 * @param string $value Value that might be a preset reference.
+	 * @return string Resolved value or original if not a preset.
+	 */
+	private function resolve_preset( string $value ): string {
+		// Handle var:preset|type|slug format.
+		if ( preg_match( '/^var:preset\|([^|]+)\|([^|]+)$/', $value, $matches ) ) {
+			$type = $matches[1];
+			$slug = $matches[2];
+			$key  = "{$type}.{$slug}";
+
+			if ( isset( $this->presets[ $key ] ) ) {
+				return $this->presets[ $key ];
+			}
+		}
+
+		// Handle var(--wp--preset--type--slug) format.
+		if ( preg_match( '/var\(--wp--preset--([^-]+)--([^)]+)\)/', $value, $matches ) ) {
+			$type = $matches[1];
+			$slug = $matches[2];
+			$key  = "{$type}.{$slug}";
+
+			if ( isset( $this->presets[ $key ] ) ) {
+				return $this->presets[ $key ];
+			}
+		}
+
+		return $value;
+	}
+
+	/**
+	 * Check if a selector is from the main theme.json (not a variation).
+	 *
+	 * @param string $selector Selector string.
+	 * @return bool True if from main theme.json.
+	 */
+	private function is_main_theme_selector( string $selector ): bool {
+		return strpos( $selector, 'variation:' ) === false;
+	}
+
+	/**
 	 * Normalize typography tokens.
 	 *
 	 * @return array<string, array>
@@ -470,15 +748,26 @@ class Normalizer {
 	private function normalize_typography(): array {
 		$normalized = array();
 
-		// Font families.
+		// Font families - prioritize main theme.json over variations.
 		$families = $this->raw_tokens['fontFamilies'] ?? array();
+
+		// First, find the main theme.json default font family.
+		$main_body_font = $this->find_main_body_font( $families );
+		if ( $main_body_font ) {
+			$normalized['fontFamily.sans'] = $main_body_font;
+		}
+
+		// Sort remaining by count.
 		usort( $families, fn( $a, $b ) => $b['count'] <=> $a['count'] );
 
 		foreach ( $families as $family ) {
-			$type = $this->detect_font_type( $family['value'] );
+			// Resolve preset references.
+			$resolved_value = $this->resolve_preset( $family['value'] );
+			$type = $this->detect_font_type( $resolved_value );
+
 			if ( $type && ! isset( $normalized["fontFamily.{$type}"] ) ) {
 				$normalized["fontFamily.{$type}"] = array(
-					'value'      => $family['value'],
+					'value'      => $resolved_value,
 					'confidence' => $this->calculate_confidence( $family ),
 					'sources'    => $this->build_sources_array( $family ),
 				);
@@ -511,6 +800,35 @@ class Normalizer {
 	}
 
 	/**
+	 * Find the main body font from theme.json styles.typography.fontFamily.
+	 *
+	 * @param array<array> $families Available font families.
+	 * @return array{value: string, confidence: float, sources: array}|null
+	 */
+	private function find_main_body_font( array $families ): ?array {
+		foreach ( $families as $family ) {
+			foreach ( $family['sampleSelectors'] as $selector ) {
+				// Only check main theme.json.
+				if ( ! $this->is_main_theme_selector( $selector ) ) {
+					continue;
+				}
+
+				// styles:typography.fontFamily is the global body font.
+				if ( preg_match( '/^styles:typography\.fontFamily$/', $selector ) ) {
+					$resolved = $this->resolve_preset( $family['value'] );
+					return array(
+						'value'      => $resolved,
+						'confidence' => 0.95,
+						'sources'    => $this->build_sources_array( $family ),
+					);
+				}
+			}
+		}
+
+		return null;
+	}
+
+	/**
 	 * Detect font type (sans, serif, mono).
 	 *
 	 * @param string $family Font family string.
@@ -519,11 +837,12 @@ class Normalizer {
 	private function detect_font_type( string $family ): ?string {
 		$lower = strtolower( $family );
 
-		if ( preg_match( '/(mono|consolas|courier|menlo|source code)/i', $lower ) ) {
+		// Check for mono/code fonts first (most specific).
+		if ( preg_match( '/(mono|consolas|courier|menlo|fira\s*code|source\s*code|jetbrains|inconsolata|monaco|ibm\s*plex\s*mono)/i', $lower ) ) {
 			return 'mono';
 		}
 
-		if ( preg_match( '/(serif|georgia|times|palatino|garamond)/i', $lower ) ) {
+		if ( preg_match( '/(serif|georgia|times|palatino|garamond|literata|playfair|merriweather|lora)/i', $lower ) ) {
 			// Check if it's sans-serif.
 			if ( preg_match( '/sans-serif/i', $lower ) ) {
 				return 'sans';
@@ -531,7 +850,7 @@ class Normalizer {
 			return 'serif';
 		}
 
-		if ( preg_match( '/(sans|arial|helvetica|roboto|inter|system-ui)/i', $lower ) ) {
+		if ( preg_match( '/(sans|arial|helvetica|roboto|inter|system-ui|manrope|open\s*sans|lato|poppins|nunito)/i', $lower ) ) {
 			return 'sans';
 		}
 
@@ -545,9 +864,36 @@ class Normalizer {
 	 * @return array<array>
 	 */
 	private function build_font_scale( array $sizes ): array {
+		// Prioritize theme.json fontSizes over CSS values.
+		$theme_json_sizes = array();
+		$css_sizes        = array();
+
+		foreach ( $sizes as $size ) {
+			$is_theme_json = false;
+			$selectors     = $size['sampleSelectors'] ?? array();
+
+			if ( is_array( $selectors ) ) {
+				foreach ( $selectors as $selector ) {
+					if ( strpos( $selector, 'theme.json:settings.typography.fontSizes' ) !== false ) {
+						$is_theme_json = true;
+						break;
+					}
+				}
+			}
+
+			if ( $is_theme_json ) {
+				$theme_json_sizes[] = $size;
+			} else {
+				$css_sizes[] = $size;
+			}
+		}
+
+		// Use theme.json sizes if we have enough, otherwise fall back to all.
+		$use_sizes = count( $theme_json_sizes ) >= 3 ? $theme_json_sizes : $sizes;
+
 		// Convert to numeric values for sorting.
 		$numeric_sizes = array();
-		foreach ( $sizes as $size ) {
+		foreach ( $use_sizes as $size ) {
 			$numeric = $this->size_to_px( $size['value'] );
 			if ( null !== $numeric ) {
 				$numeric_sizes[] = array(
@@ -618,6 +964,19 @@ class Normalizer {
 		// em value (assume 16px base).
 		if ( preg_match( '/^([\d.]+)em$/', $value, $m ) ) {
 			return (float) $m[1] * 16;
+		}
+
+		// clamp(min, preferred, max) - use middle (preferred) value.
+		if ( preg_match( '/clamp\s*\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\s*\)/i', $value, $m ) ) {
+			// Try preferred value first, then max.
+			$preferred = trim( $m[2] );
+			$max       = trim( $m[3] );
+
+			// If preferred is vw-based, use max instead.
+			if ( preg_match( '/vw/', $preferred ) ) {
+				return $this->size_to_px( $max );
+			}
+			return $this->size_to_px( $preferred );
 		}
 
 		return null;
@@ -697,9 +1056,36 @@ class Normalizer {
 	private function normalize_spacing(): array {
 		$spacing = $this->raw_tokens['spacing'] ?? array();
 
+		// Prioritize theme.json spacingSizes over CSS values.
+		$theme_json_spacing = array();
+		$css_spacing        = array();
+
+		foreach ( $spacing as $space ) {
+			$is_theme_json = false;
+			$selectors     = $space['sampleSelectors'] ?? array();
+
+			if ( is_array( $selectors ) ) {
+				foreach ( $selectors as $selector ) {
+					if ( strpos( $selector, 'theme.json:settings.spacing.spacingSizes' ) !== false ) {
+						$is_theme_json = true;
+						break;
+					}
+				}
+			}
+
+			if ( $is_theme_json ) {
+				$theme_json_spacing[] = $space;
+			} else {
+				$css_spacing[] = $space;
+			}
+		}
+
+		// Use theme.json spacing if we have enough, otherwise fall back to all.
+		$use_spacing = count( $theme_json_spacing ) >= 5 ? $theme_json_spacing : $spacing;
+
 		// Convert to numeric and sort.
 		$numeric = array();
-		foreach ( $spacing as $space ) {
+		foreach ( $use_spacing as $space ) {
 			$px = $this->size_to_px( $space['value'] );
 			if ( null !== $px && $px > 0 ) {
 				$numeric[] = array(
@@ -904,10 +1290,25 @@ class Normalizer {
 		$seen      = array();
 
 		foreach ( $this->raw_tokens as $category => $tokens ) {
+			// Skip presets and layout - they have different structure.
+			if ( in_array( $category, array( 'presets', 'layout' ), true ) ) {
+				continue;
+			}
+
+			// Ensure tokens is an array.
+			if ( ! is_array( $tokens ) ) {
+				continue;
+			}
+
 			foreach ( $tokens as $token ) {
+				// Skip malformed tokens.
+				if ( ! is_array( $token ) || ! isset( $token['sampleSelectors'] ) || ! is_array( $token['sampleSelectors'] ) ) {
+					continue;
+				}
+
 				foreach ( $token['sampleSelectors'] as $selector ) {
 					if ( isset( $seen[ $selector ] ) ) {
-						$selectors[ $seen[ $selector ] ]['count'] += $token['count'];
+						$selectors[ $seen[ $selector ] ]['count'] += $token['count'] ?? 1;
 						continue;
 					}
 
@@ -916,8 +1317,8 @@ class Normalizer {
 					$seen[ $selector ]    = count( $selectors );
 					$selectors[] = array(
 						'selector'   => $selector,
-						'count'      => $token['count'],
-						'files'      => $token['files'],
+						'count'      => $token['count'] ?? 1,
+						'files'      => $token['files'] ?? array(),
 						'likelyRole' => $role,
 					);
 				}
@@ -1032,12 +1433,25 @@ class Normalizer {
 		$properties = 0;
 
 		foreach ( $this->raw_tokens as $category => $tokens ) {
+			// Skip presets and layout - different structure.
+			if ( in_array( $category, array( 'presets', 'layout' ), true ) ) {
+				continue;
+			}
+
+			if ( ! is_array( $tokens ) ) {
+				continue;
+			}
+
 			foreach ( $tokens as $token ) {
+				if ( ! is_array( $token ) || ! isset( $token['sampleSelectors'] ) || ! is_array( $token['sampleSelectors'] ) ) {
+					continue;
+				}
+
 				foreach ( $token['sampleSelectors'] as $selector ) {
 					foreach ( $patterns as $pattern ) {
 						if ( stripos( $selector, $pattern ) !== false ) {
 							++$matches;
-							$properties += $token['count'];
+							$properties += $token['count'] ?? 1;
 							break 2;
 						}
 					}
@@ -1064,8 +1478,21 @@ class Normalizer {
 	private function find_matching_selectors( array $patterns ): array {
 		$matches = array();
 
-		foreach ( $this->raw_tokens as $tokens ) {
+		foreach ( $this->raw_tokens as $category => $tokens ) {
+			// Skip presets - different structure.
+			if ( 'presets' === $category ) {
+				continue;
+			}
+
+			if ( ! is_array( $tokens ) ) {
+				continue;
+			}
+
 			foreach ( $tokens as $token ) {
+				if ( ! is_array( $token ) || ! isset( $token['sampleSelectors'] ) || ! is_array( $token['sampleSelectors'] ) ) {
+					continue;
+				}
+
 				foreach ( $token['sampleSelectors'] as $selector ) {
 					foreach ( $patterns as $pattern ) {
 						if ( stripos( $selector, $pattern ) !== false && ! in_array( $selector, $matches, true ) ) {
@@ -1104,7 +1531,12 @@ class Normalizer {
 		$confidence = 0.5;
 
 		// Boost for theme.json source.
-		foreach ( $token['sampleSelectors'] as $selector ) {
+		$selectors = $token['sampleSelectors'] ?? array();
+		if ( ! is_array( $selectors ) ) {
+			return $confidence;
+		}
+
+		foreach ( $selectors as $selector ) {
 			if ( str_starts_with( $selector, 'theme.json:' ) ) {
 				return min( 0.95, $confidence + 0.4 );
 			}
@@ -1132,9 +1564,14 @@ class Normalizer {
 	 * @return array<array{type: string, path: string, locator: string}>
 	 */
 	private function build_sources_array( array $token ): array {
-		$sources = array();
+		$sources   = array();
+		$selectors = $token['sampleSelectors'] ?? array();
 
-		foreach ( $token['sampleSelectors'] as $selector ) {
+		if ( ! is_array( $selectors ) ) {
+			return $sources;
+		}
+
+		foreach ( $selectors as $selector ) {
 			if ( str_starts_with( $selector, 'theme.json:' ) ) {
 				$sources[] = array(
 					'type'    => 'theme.json',

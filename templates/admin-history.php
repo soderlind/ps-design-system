@@ -31,7 +31,7 @@ use Soderlind\DesignSystem\Enums\Provider;
 			</p>
 		</div>
 	<?php else : ?>
-		<table class="wp-list-table widefat fixed striped">
+		<table class="wp-list-table widefat striped">
 			<thead>
 				<tr>
 					<th scope="col" class="column-id"><?php esc_html_e( 'ID', 'ps-design-system' ); ?></th>
@@ -56,7 +56,9 @@ use Soderlind\DesignSystem\Enums\Provider;
 					$provider       = Provider::tryFrom( $job->provider );
 					$provider_label = $provider?->label() ?? $job->provider;
 
-					$meta = json_decode( $job->meta, true ) ?? [];
+					// Safely get job_meta - handles both object property and potential array access.
+					$job_meta_raw = property_exists( $job, 'job_meta' ) ? $job->job_meta : '';
+					$meta = json_decode( $job_meta_raw ?: '', true ) ?? [];
 					?>
 					<tr id="job-row-<?php echo esc_attr( $job->id ); ?>">
 						<td class="column-id"><?php echo esc_html( $job->id ); ?></td>
@@ -69,7 +71,7 @@ use Soderlind\DesignSystem\Enums\Provider;
 							<span class="ps-ds-status-badge <?php echo esc_attr( $status_class ); ?>">
 								<?php echo esc_html( $status_label ); ?>
 							</span>
-							<?php if ( Job_Manager::STATUS_FAILED === $job->status && ! empty( $meta['error'] ) ) : ?>
+							<?php if ( JobStatus::Failed->value === $job->status && ! empty( $meta['error'] ) ) : ?>
 								<span class="ps-ds-error-hint" title="<?php echo esc_attr( $meta['error'] ); ?>">ⓘ</span>
 							<?php endif; ?>
 						</td>
@@ -98,11 +100,11 @@ use Soderlind\DesignSystem\Enums\Provider;
 										type="button"
 										class="button button-small ps-ds-download"
 										data-job-id="<?php echo esc_attr( $job->id ); ?>"
-										data-file-type="design_system"
+										data-file-type="design-system"
 									>
 										<?php esc_html_e( 'Full', 'ps-design-system' ); ?>
 									</button>
-									<?php if ( ! empty( $meta['include_styleguide'] ) ) : ?>
+									<?php if ( ! empty( $job->include_styleguide ) ) : ?>
 										<button
 											type="button"
 											class="button button-small ps-ds-download"
@@ -119,7 +121,7 @@ use Soderlind\DesignSystem\Enums\Provider;
 								type="button"
 								class="button button-small button-link-delete ps-ds-delete"
 								data-job-id="<?php echo esc_attr( $job->id ); ?>"
-								data-nonce="<?php echo esc_attr( wp_create_nonce( 'ps_ds_delete_job' ) ); ?>"
+								data-nonce="<?php echo esc_attr( wp_create_nonce( 'ps_ds_nonce' ) ); ?>"
 							>
 								<?php esc_html_e( 'Delete', 'ps-design-system' ); ?>
 							</button>

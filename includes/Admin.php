@@ -136,9 +136,10 @@ class Admin {
 					'statusComplete'    => __( 'Complete!', 'ps-design-system' ),
 					'chunkProgress'     => __( 'Chunk %1$d of %2$d', 'ps-design-system' ),
 					'aiProcessing'      => __( 'Processing with AI...', 'ps-design-system' ),
-					'downloadTokens'    => __( 'Download Tokens', 'ps-design-system' ),
-					'downloadFull'      => __( 'Download Full System', 'ps-design-system' ),
-					'downloadStyleguide' => __( 'Download Styleguide', 'ps-design-system' ),
+					'downloadTokens'    => __( 'Tokens', 'ps-design-system' ),
+					'downloadFull'      => __( 'Design System', 'ps-design-system' ),
+					'downloadStyleguide' => __( 'Styleguide', 'ps-design-system' ),
+					'downloadExtraction' => __( 'Extraction', 'ps-design-system' ),
 					'downloadError'     => __( 'Download failed.', 'ps-design-system' ),
 					'confirmDelete'     => __( 'Are you sure you want to delete this job?', 'ps-design-system' ),
 					'deleteError'       => __( 'Failed to delete job.', 'ps-design-system' ),
@@ -274,7 +275,7 @@ class Admin {
 			wp_send_json_error( array( 'message' => 'Unauthorized' ), 403 );
 		}
 
-		$job_id = absint( $_GET['job_id'] ?? 0 );
+		$job_id = absint( $_POST['job_id'] ?? 0 );
 
 		if ( ! $job_id ) {
 			wp_send_json_error( array( 'message' => 'Job ID is required.' ), 400 );
@@ -350,17 +351,29 @@ class Admin {
 		}
 
 		// Save general settings.
+		// Note: Template uses shorter field names, we map them to internal storage names.
 		$general = array(
 			'default_provider'        => sanitize_text_field( wp_unslash( $_POST['default_provider'] ?? 'openai' ) ),
 			'default_scope'           => sanitize_text_field( wp_unslash( $_POST['default_scope'] ?? 'tokens-components' ) ),
 			'include_styleguide'      => ! empty( $_POST['include_styleguide'] ),
-			'azure_openai_endpoint'   => esc_url_raw( wp_unslash( $_POST['azure_openai_endpoint'] ?? '' ) ),
-			'azure_openai_deployment' => sanitize_text_field( wp_unslash( $_POST['azure_openai_deployment'] ?? '' ) ),
+			'azure_openai_endpoint'   => esc_url_raw( wp_unslash( $_POST['azure_endpoint'] ?? '' ) ),
+			'azure_openai_deployment' => sanitize_text_field( wp_unslash( $_POST['azure_deployment'] ?? '' ) ),
+			'azure_api_version'       => sanitize_text_field( wp_unslash( $_POST['azure_api_version'] ?? '2024-10-21' ) ),
 		);
 
 		update_option( 'ps_ds_general_settings', $general );
 
-		wp_send_json_success( array( 'message' => 'Settings saved successfully.' ) );
+		// Return provider configuration status for UI updates.
+		$providers_status = array(
+			'openai'       => $settings->has_api_key( 'openai' ),
+			'azure_openai' => $settings->has_api_key( 'azure_openai' ),
+			'anthropic'    => $settings->has_api_key( 'anthropic' ),
+		);
+
+		wp_send_json_success( array(
+			'message'   => 'Settings saved successfully.',
+			'providers' => $providers_status,
+		) );
 	}
 
 	/**

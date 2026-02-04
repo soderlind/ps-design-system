@@ -72,8 +72,33 @@ Generate:
     - token references.
 
 - Layout:
-  - Use breakpoints from tokens.
+  - **CRITICAL**: Check `EXTRACTION_JSON.tokens.normalized.layout` for `maxContentWidth` and `maxWideWidth`.
+  - Use these values for max content width in the Layout section.
+  - Use breakpoints from tokens if available.
   - If max width or grid information is not present, set it to `unknown` and recommend defaults.
+
+## Block Theme Handling (WordPress 5.9+)
+
+Modern WordPress block themes use `theme.json` as the source of truth. When processing block theme extractions:
+
+1. **Color priority**: 
+   - `EXTRACTION_JSON.tokens.normalized.color.background` and `.text` are the authoritative values.
+   - These have been resolved from WordPress preset references (e.g., `var:preset|color|base` → actual hex).
+   - Do NOT pick colors from style variations unless the main values are missing.
+
+2. **Typography priority**:
+   - The main theme font family is in `EXTRACTION_JSON.tokens.normalized.typography.fontFamily.sans`.
+   - This has already been resolved from preset references.
+   - Style variations may use different fonts; these are alternatives, not primaries.
+
+3. **Layout tokens**:
+   - Block themes define `contentSize` (default content width) and `wideSize` (wide block width).
+   - These are in `EXTRACTION_JSON.tokens.normalized.layout.maxContentWidth` and `.maxWideWidth`.
+   - Use these for the Layout section's "Max content width" instead of marking as `unknown`.
+
+4. **Spacing scale**:
+   - Block themes use numbered slugs (20, 30, 40, etc.) for spacing presets.
+   - Map these to semantic space.1, space.2, etc. based on size order.
 
 ## Step-by-step approach (internal)
 
