@@ -27,43 +27,43 @@ class Figma_Generator {
 		$global = array();
 
 		// Colors.
-		if ( ! empty( $tokens['color'] ) && is_array( $tokens['color'] ) ) {
-			$global['color'] = self::build_color_group( $tokens['color'] );
+		if ( ! empty( $tokens[ 'color' ] ) && is_array( $tokens[ 'color' ] ) ) {
+			$global[ 'color' ] = self::build_color_group( $tokens[ 'color' ] );
 		}
 
 		// Typography → font.
-		if ( ! empty( $tokens['typography'] ) && is_array( $tokens['typography'] ) ) {
-			$global['font'] = self::build_font_group( $tokens['typography'] );
+		if ( ! empty( $tokens[ 'typography' ] ) && is_array( $tokens[ 'typography' ] ) ) {
+			$global[ 'font' ] = self::build_font_group( $tokens[ 'typography' ] );
 		}
 
 		// Spacing.
-		if ( ! empty( $tokens['space'] ) && is_array( $tokens['space'] ) ) {
-			$global['space'] = self::build_dimension_group( $tokens['space'] );
+		if ( ! empty( $tokens[ 'space' ] ) && is_array( $tokens[ 'space' ] ) ) {
+			$global[ 'space' ] = self::build_dimension_group( $tokens[ 'space' ] );
 		}
 
 		// Border radius.
-		if ( ! empty( $tokens['radius'] ) && is_array( $tokens['radius'] ) ) {
-			$global['radius'] = self::build_radius_group( $tokens['radius'] );
+		if ( ! empty( $tokens[ 'radius' ] ) && is_array( $tokens[ 'radius' ] ) ) {
+			$global[ 'radius' ] = self::build_radius_group( $tokens[ 'radius' ] );
 		}
 
 		// Shadows.
-		if ( ! empty( $tokens['shadow'] ) && is_array( $tokens['shadow'] ) ) {
-			$global['shadow'] = self::build_shadow_group( $tokens['shadow'] );
+		if ( ! empty( $tokens[ 'shadow' ] ) && is_array( $tokens[ 'shadow' ] ) ) {
+			$global[ 'shadow' ] = self::build_shadow_group( $tokens[ 'shadow' ] );
 		}
 
 		// Borders.
-		if ( ! empty( $tokens['border'] ) && is_array( $tokens['border'] ) ) {
-			$global['border'] = self::build_border_group( $tokens['border'] );
+		if ( ! empty( $tokens[ 'border' ] ) && is_array( $tokens[ 'border' ] ) ) {
+			$global[ 'border' ] = self::build_border_group( $tokens[ 'border' ] );
 		}
 
 		// Layout.
-		if ( ! empty( $tokens['layout'] ) && is_array( $tokens['layout'] ) ) {
-			$global['layout'] = self::build_dimension_group( $tokens['layout'] );
+		if ( ! empty( $tokens[ 'layout' ] ) && is_array( $tokens[ 'layout' ] ) ) {
+			$global[ 'layout' ] = self::build_dimension_group( $tokens[ 'layout' ] );
 		}
 
 		// Breakpoints.
-		if ( ! empty( $tokens['breakpoint'] ) && is_array( $tokens['breakpoint'] ) ) {
-			$global['breakpoint'] = self::build_dimension_group( $tokens['breakpoint'] );
+		if ( ! empty( $tokens[ 'breakpoint' ] ) && is_array( $tokens[ 'breakpoint' ] ) ) {
+			$global[ 'breakpoint' ] = self::build_dimension_group( $tokens[ 'breakpoint' ] );
 		}
 
 		$output = array( 'global' => $global );
@@ -106,9 +106,9 @@ class Figma_Generator {
 	private static function build_font_group( array $typography ): array {
 		$group = array();
 
-		if ( ! empty( $typography['fontFamily'] ) && is_array( $typography['fontFamily'] ) ) {
+		if ( ! empty( $typography[ 'fontFamily' ] ) && is_array( $typography[ 'fontFamily' ] ) ) {
 			$family = array();
-			foreach ( $typography['fontFamily'] as $key => $value ) {
+			foreach ( $typography[ 'fontFamily' ] as $key => $value ) {
 				if ( ! is_string( $value ) ) {
 					continue;
 				}
@@ -118,13 +118,13 @@ class Figma_Generator {
 				);
 			}
 			if ( ! empty( $family ) ) {
-				$group['family'] = $family;
+				$group[ 'family' ] = $family;
 			}
 		}
 
-		if ( ! empty( $typography['fontSize'] ) && is_array( $typography['fontSize'] ) ) {
+		if ( ! empty( $typography[ 'fontSize' ] ) && is_array( $typography[ 'fontSize' ] ) ) {
 			$size = array();
-			foreach ( $typography['fontSize'] as $key => $value ) {
+			foreach ( $typography[ 'fontSize' ] as $key => $value ) {
 				if ( ! is_string( $value ) ) {
 					continue;
 				}
@@ -134,13 +134,13 @@ class Figma_Generator {
 				);
 			}
 			if ( ! empty( $size ) ) {
-				$group['size'] = $size;
+				$group[ 'size' ] = $size;
 			}
 		}
 
-		if ( ! empty( $typography['fontWeight'] ) && is_array( $typography['fontWeight'] ) ) {
+		if ( ! empty( $typography[ 'fontWeight' ] ) && is_array( $typography[ 'fontWeight' ] ) ) {
 			$weight = array();
-			foreach ( $typography['fontWeight'] as $key => $value ) {
+			foreach ( $typography[ 'fontWeight' ] as $key => $value ) {
 				if ( ! is_string( $value ) ) {
 					continue;
 				}
@@ -150,13 +150,13 @@ class Figma_Generator {
 				);
 			}
 			if ( ! empty( $weight ) ) {
-				$group['weight'] = $weight;
+				$group[ 'weight' ] = $weight;
 			}
 		}
 
-		if ( ! empty( $typography['lineHeight'] ) && is_array( $typography['lineHeight'] ) ) {
+		if ( ! empty( $typography[ 'lineHeight' ] ) && is_array( $typography[ 'lineHeight' ] ) ) {
 			$line_height = array();
-			foreach ( $typography['lineHeight'] as $key => $value ) {
+			foreach ( $typography[ 'lineHeight' ] as $key => $value ) {
 				if ( ! is_string( $value ) ) {
 					continue;
 				}
@@ -166,7 +166,7 @@ class Figma_Generator {
 				);
 			}
 			if ( ! empty( $line_height ) ) {
-				$group['lineHeight'] = $line_height;
+				$group[ 'lineHeight' ] = $line_height;
 			}
 		}
 
