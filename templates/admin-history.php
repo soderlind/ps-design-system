@@ -112,6 +112,12 @@ use Soderlind\DesignSystem\Enums\Provider;
 											<?php esc_html_e( 'HTML', 'ps-design-system' ); ?>
 										</button>
 									<?php endif; ?>
+									<?php if ( ! empty( $outputs_by_job[ $job->id ]['figma-tokens'] ) ) : ?>
+										<button type="button" class="button button-small ps-ds-download"
+											data-job-id="<?php echo esc_attr( $job->id ); ?>" data-file-type="figma-tokens">
+											<?php esc_html_e( 'Figma', 'ps-design-system' ); ?>
+										</button>
+									<?php endif; ?>
 								</div>
 							<?php endif; ?>
 

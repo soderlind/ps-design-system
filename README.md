@@ -21,6 +21,7 @@ PS Design System is a WordPress plugin that extracts design tokens and patterns 
    Example: 
     - [samples/TT5/design-system.md](samples/TT5/design-system.md)
 	- [samples/TT5/tokens.json](samples/TT5/tokens.json)
+	- [samples/TT5/figma-tokens.json](samples/TT5/figma-tokens.json)
 	- [samples/TT5/styleguide.html](https://htmlpreview.github.io/?https://github.com/soderlind/ps-design-system/blob/main/samples/TT5/styleguide.html)
 
 ## Features
@@ -31,7 +32,8 @@ PS Design System is a WordPress plugin that extracts design tokens and patterns 
 - 🔐 **Secure API Keys** — Sodium encryption for stored API credentials
 - ⚡ **Background Processing** — Action Scheduler for chunked extraction of large themes
 - 📊 **Progress Tracking** — Real-time job status updates in the admin UI
-- 📥 **Multiple Outputs** — Export as JSON tokens, full design system, or HTML styleguide
+- 📥 **Multiple Outputs** — Export as JSON tokens, full design system, HTML styleguide, or Figma Tokens Studio file
+- 🎯 **Figma Integration** — Import tokens directly into Figma via [Tokens Studio](https://tokens.studio/) plugin
 
 ## Requirements
 
@@ -96,7 +98,10 @@ composer require soderlind/ps-design-system
 ├──────────────┬──────────────────┬───────────────────────────┤
 │   Extractor  │    Normalizer    │      LLM Client           │
 │  (CSS/JSON)  │  (Dedupe/Score)  │  (AI Synthesis)           │
-├──────────────┴──────────────────┴───────────────────────────┤
+├──────────────┴──────────────────┼───────────────────────────┤
+│                                 │    Figma Generator        │
+│                                 │  (Tokens Studio format)   │
+├─────────────────────────────────┴───────────────────────────┤
 │                      Providers                               │
 │    OpenAI    │    Anthropic     │    Azure OpenAI           │
 └─────────────────────────────────────────────────────────────┘

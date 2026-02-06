@@ -143,6 +143,7 @@ class Admin {
 					'downloadFull'       => __( 'Design System', 'ps-design-system' ),
 					'downloadStyleguide' => __( 'Styleguide', 'ps-design-system' ),
 					'downloadExtraction' => __( 'Extraction', 'ps-design-system' ),
+					'downloadFigma'      => __( 'Figma Tokens', 'ps-design-system' ),
 					'downloadError'      => __( 'Download failed.', 'ps-design-system' ),
 					'confirmDelete'      => __( 'Are you sure you want to delete this job?', 'ps-design-system' ),
 					'deleteError'        => __( 'Failed to delete job.', 'ps-design-system' ),

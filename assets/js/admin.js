@@ -277,6 +277,10 @@
 							icon = 'database';
 							label = i18n.downloadExtraction || 'Extraction';
 							break;
+						case 'figma-tokens':
+							icon = 'admin-customizer';
+							label = i18n.downloadFigma || 'Figma Tokens';
+							break;
 						default:
 							label = output.type || 'Download';
 					}

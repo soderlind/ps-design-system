@@ -1,0 +1,140 @@
+{
+    "global": {
+        "color": {
+            "background": {
+                "$type": "color",
+                "$value": "#ffffff"
+            },
+            "text": {
+                "$type": "color",
+                "$value": "#000000"
+            },
+            "primary": {
+                "$type": "color",
+                "$value": "#9DFF20"
+            }
+        },
+        "font": {
+            "family": {
+                "sans": {
+                    "$type": "fontFamily",
+                    "$value": "var(--wp--preset--font-family--system-font)"
+                },
+                "serif": {
+                    "$type": "fontFamily",
+                    "$value": "\"Source Serif Pro\", serif"
+                },
+                "mono": {
+                    "$type": "fontFamily",
+                    "$value": "'IBM Plex Mono', monospace"
+                }
+            },
+            "size": {
+                "1": {
+                    "$type": "dimension",
+                    "$value": "1rem"
+                },
+                "2": {
+                    "$type": "dimension",
+                    "$value": "1.125rem"
+                },
+                "3": {
+                    "$type": "dimension",
+                    "$value": "1.75rem"
+                },
+                "4": {
+                    "$type": "dimension",
+                    "$value": "2.25rem"
+                },
+                "5": {
+                    "$type": "dimension",
+                    "$value": "10rem"
+                }
+            },
+            "weight": {
+                "regular": {
+                    "$type": "fontWeight",
+                    "$value": "400"
+                },
+                "medium": {
+                    "$type": "fontWeight",
+                    "$value": "500"
+                },
+                "semibold": {
+                    "$type": "fontWeight",
+                    "$value": "600"
+                },
+                "bold": {
+                    "$type": "fontWeight",
+                    "$value": "700"
+                }
+            },
+            "lineHeight": {
+                "body": {
+                    "$type": "number",
+                    "$value": "1.6"
+                },
+                "heading": {
+                    "$type": "number",
+                    "$value": "1.2"
+                }
+            }
+        },
+        "space": {
+            "1": {
+                "$type": "dimension",
+                "$value": "clamp(1.5rem, 5vw, 2rem)"
+            },
+            "2": {
+                "$type": "dimension",
+                "$value": "clamp(1.8rem, 1.8rem + ((1vw - 0.48rem) * 2.885), 3rem)"
+            },
+            "3": {
+                "$type": "dimension",
+                "$value": "clamp(2.5rem, 8vw, 4.5rem)"
+            },
+            "4": {
+                "$type": "dimension",
+                "$value": "clamp(3.75rem, 10vw, 7rem)"
+            },
+            "5": {
+                "$type": "dimension",
+                "$value": "clamp(5rem, 5.25rem + ((1vw - 0.48rem) * 9.096), 8rem)"
+            },
+            "6": {
+                "$type": "dimension",
+                "$value": "clamp(7rem, 14vw, 11rem)"
+            }
+        },
+        "radius": {
+            "sm": {
+                "$type": "borderRadius",
+                "$value": "8px"
+            },
+            "md": {
+                "$type": "borderRadius",
+                "$value": "0"
+            },
+            "lg": {
+                "$type": "borderRadius",
+                "$value": "99999px"
+            }
+        },
+        "border": {
+            "default": {
+                "$type": "border",
+                "$value": "2px"
+            }
+        },
+        "layout": {
+            "maxContentWidth": {
+                "$type": "dimension",
+                "$value": "650px"
+            },
+            "maxWideWidth": {
+                "$type": "dimension",
+                "$value": "1200px"
+            }
+        }
+    }
+}
