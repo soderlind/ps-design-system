@@ -143,6 +143,7 @@ class Admin {
 					'downloadFull'       => __( 'Design System', 'ps-design-system' ),
 					'downloadStyleguide' => __( 'Styleguide', 'ps-design-system' ),
 					'downloadExtraction' => __( 'Extraction', 'ps-design-system' ),
+					'downloadFigma'      => __( 'Figma Tokens', 'ps-design-system' ),
 					'downloadError'      => __( 'Download failed.', 'ps-design-system' ),
 					'confirmDelete'      => __( 'Are you sure you want to delete this job?', 'ps-design-system' ),
 					'deleteError'        => __( 'Failed to delete job.', 'ps-design-system' ),
@@ -170,8 +171,8 @@ class Admin {
 	 * Render history page.
 	 */
 	public function render_history_page(): void {
-		$job_manager = Job_Manager::get_instance();
-		$jobs        = $job_manager->get_jobs( array( 'limit' => 50 ) );
+		$job_manager    = Job_Manager::get_instance();
+		$jobs           = $job_manager->get_jobs( array( 'limit' => 50 ) );
 		$outputs_by_job = array();
 
 		foreach ( $jobs as $job ) {
@@ -335,7 +336,7 @@ class Admin {
 
 		wp_send_json_success(
 			array(
-				'job_id'          => $job_id,
+				'job_id'           => $job_id,
 				'status'           => $job->status,
 				'progress'         => round( $progress ),
 				'completed_chunks' => $job->completed_chunks,
@@ -375,12 +376,12 @@ class Admin {
 		// Save general settings.
 		// Note: Template uses shorter field names, we map them to internal storage names.
 		$general = array(
-			'default_provider'        => sanitize_text_field( wp_unslash( $_POST['default_provider'] ?? 'openai' ) ),
-			'default_scope'           => sanitize_text_field( wp_unslash( $_POST['default_scope'] ?? 'tokens-components' ) ),
-			'include_styleguide'      => ! empty( $_POST['include_styleguide'] ),
-			'azure_openai_endpoint'   => esc_url_raw( wp_unslash( $_POST['azure_endpoint'] ?? '' ) ),
-			'azure_openai_deployment' => sanitize_text_field( wp_unslash( $_POST['azure_deployment'] ?? '' ) ),
-			'azure_api_version'       => sanitize_text_field( wp_unslash( $_POST['azure_api_version'] ?? '2024-10-21' ) ),
+			'default_provider'        => sanitize_text_field( wp_unslash( $_POST[ 'default_provider' ] ?? 'openai' ) ),
+			'default_scope'           => sanitize_text_field( wp_unslash( $_POST[ 'default_scope' ] ?? 'tokens-components' ) ),
+			'include_styleguide'      => ! empty( $_POST[ 'include_styleguide' ] ),
+			'azure_openai_endpoint'   => esc_url_raw( wp_unslash( $_POST[ 'azure_endpoint' ] ?? '' ) ),
+			'azure_openai_deployment' => sanitize_text_field( wp_unslash( $_POST[ 'azure_deployment' ] ?? '' ) ),
+			'azure_api_version'       => sanitize_text_field( wp_unslash( $_POST[ 'azure_api_version' ] ?? '2024-10-21' ) ),
 		);
 
 		update_option( 'ps_ds_general_settings', $general );

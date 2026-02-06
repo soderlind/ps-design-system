@@ -4,7 +4,7 @@ Tags: design-system, design-tokens, theme, css, ai, extraction
 Requires at least: 6.8
 Tested up to: 6.9
 Requires PHP: 8.3
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,7 +27,8 @@ PS Design System is a powerful tool that extracts design tokens and patterns fro
 * 🔐 **Secure API Keys** — Sodium encryption for stored API credentials
 * ⚡ **Background Processing** — Chunked extraction for large themes
 * 📊 **Progress Tracking** — Real-time job status updates
-* 📥 **Multiple Outputs** — Export as JSON tokens, full design system, or HTML styleguide
+* 📥 **Multiple Outputs** — Export as JSON tokens, full design system, HTML styleguide, or Figma Tokens Studio file
+* 🎯 **Figma Integration** — Import tokens directly into Figma via Tokens Studio plugin
 
 = Use Cases =
 
@@ -77,6 +78,7 @@ Yes. Select the child theme from the dropdown, and the plugin will extract token
 * **JSON Tokens** — Raw design tokens in JSON format
 * **Design System** — Full structured design system document
 * **HTML Styleguide** — Visual styleguide for documentation
+* **Figma Tokens** — Tokens Studio compatible file for direct Figma import
 
 = Does this work with classic themes? =
 
@@ -84,6 +86,12 @@ Yes. The plugin extracts tokens from CSS files regardless of theme type. Block t
 
 
 == Changelog ==
+
+= 0.4.0 =
+* Added: Figma Tokens Studio export (figma-tokens.json) generated automatically with every job
+* Added: Figma download button on History page and completion screen
+* Added: `Figma_Generator` class converts flat tokens into W3C DTCG / Tokens Studio format
+* Added: Sample figma-tokens.json files for TT2, TT3, TT4, and TT5 themes
 
 = 0.3.0 =
 * Added: Extraction download button on History page when outputs are available
@@ -127,6 +135,9 @@ Yes. The plugin extracts tokens from CSS files regardless of theme type. Block t
 * JSON and HTML styleguide output formats
 
 == Upgrade Notice ==
+
+= 0.4.0 =
+Adds Figma Tokens Studio export for direct import into Figma via Tokens Studio plugin.
 
 = 0.3.0 =
 Improves extraction download reliability, typography normalization, and synthesis output safety.

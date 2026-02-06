@@ -10,9 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Planned
 - WP-CLI integration for command-line generation
 - REST API endpoints for headless usage
-- Figma export format
 - CSS Custom Properties output
 - Design token validation against W3C DTCG spec
+
+## [0.4.0] - 2026-02-06
+
+### Added
+- Figma Tokens Studio export (`figma-tokens.json`) generated automatically with every job
+- Figma download button on History page and completion screen
+- `Figma_Generator` class converts flat tokens into W3C DTCG / Tokens Studio format
+- Sample `figma-tokens.json` files for TT2, TT3, TT4, and TT5 themes
 
 ## [0.3.0] - 2026-02-04
 
@@ -125,7 +132,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Minimum WordPress: 6.8
 - Tested up to WordPress: 6.9
 
-[Unreleased]: https://github.com/soderlind/ps-design-system/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/soderlind/ps-design-system/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/soderlind/ps-design-system/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/soderlind/ps-design-system/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/soderlind/ps-design-system/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/soderlind/ps-design-system/compare/v0.1.0...v0.1.1

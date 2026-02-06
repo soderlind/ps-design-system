@@ -110,6 +110,17 @@ class LLM_Client {
 				$job_manager->save_output( $job_id, 'styleguide', $styleguide_path );
 			}
 
+			// Generate and save figma-tokens.json.
+			if ( ! empty( $result[ 'tokens' ] ) ) {
+				$tokens_array = json_decode( $result[ 'tokens' ], true );
+				if ( is_array( $tokens_array ) ) {
+					$figma_json = Figma_Generator::generate( $tokens_array );
+					$figma_path = $output_dir . '/figma-tokens.json';
+					file_put_contents( $figma_path, $figma_json );
+					$job_manager->save_output( $job_id, 'figma-tokens', $figma_path );
+				}
+			}
+
 			// Mark job complete.
 			$job_manager->complete_job( $job_id );
 

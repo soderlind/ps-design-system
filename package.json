@@ -1,6 +1,6 @@
 {
 	"name": "ps-design-system",
-	"version": "0.3.0",
+	"version": "0.4.0",
 	"description": "WordPress plugin for extracting design systems from themes",
 	"private": true,
 	"type": "module",
